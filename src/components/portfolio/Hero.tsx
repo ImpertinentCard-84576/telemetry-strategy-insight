@@ -1,0 +1,176 @@
+import { motion } from "framer-motion";
+import { ArrowRight, MessageSquare } from "lucide-react";
+import profileImg from "@/assets/profile.jpg";
+
+const techs = [
+  "SQL", "Python", "Power BI", "Tableau", "Excel",
+  "Machine Learning", "Statistics", "Data Visualization",
+];
+
+export function Hero() {
+  return (
+    <section id="home" className="relative pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 lg:grid-cols-2 lg:gap-8 lg:px-8">
+        {/* LEFT */}
+        <div className="min-w-0">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/70 backdrop-blur"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inset-0 animate-ping rounded-full bg-[#00FF88] opacity-75" />
+              <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
+            </span>
+            Live · Pit Wall Online
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.95] tracking-tight text-white"
+          >
+            TURNING
+            <br />
+            <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">
+              DATA
+            </span>{" "}
+            INTO
+            <br />
+            <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">
+              WINNING
+            </span>{" "}
+            DECISIONS
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+          >
+            I transform raw data into strategic business decisions using{" "}
+            <span className="text-white">SQL, Python, Power BI, Tableau,</span> and{" "}
+            <span className="text-white">Machine Learning</span>. Engineered for precision. Tuned for performance.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="mt-8 flex flex-wrap gap-3"
+          >
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_0_30px_rgba(255,24,1,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(255,24,1,0.7)]"
+            >
+              View Projects
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all hover:border-[#00E5FF]/50 hover:bg-white/10 hover:shadow-[0_0_25px_rgba(0,229,255,0.25)]"
+            >
+              <MessageSquare className="h-4 w-4" />
+              Contact Me
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-8 flex flex-wrap gap-2"
+          >
+            {techs.map((t, i) => (
+              <span
+                key={t}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[#00E5FF]/50 hover:bg-white/10 hover:text-white hover:shadow-[0_0_20px_rgba(0,229,255,0.25)]"
+                style={{ animationDelay: `${i * 60}ms` }}
+              >
+                {t}
+              </span>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* RIGHT — Telemetry Scanner */}
+        <TelemetryScanner />
+      </div>
+    </section>
+  );
+}
+
+function TelemetryScanner() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+      className="relative mx-auto aspect-square w-full max-w-[480px]"
+    >
+      {/* Outer ring */}
+      <div className="absolute inset-0 animate-spin-slower rounded-full border border-dashed border-white/15" />
+      {/* Mid ring with ticks */}
+      <svg className="absolute inset-4 animate-spin-slow" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="96" stroke="rgba(0,229,255,0.4)" strokeWidth="0.6" strokeDasharray="2 4" />
+        {Array.from({ length: 60 }).map((_, i) => (
+          <line
+            key={i}
+            x1="100" y1="4" x2="100" y2={i % 5 === 0 ? "12" : "8"}
+            stroke={i % 5 === 0 ? "#FF1801" : "rgba(255,255,255,0.3)"}
+            strokeWidth={i % 5 === 0 ? "1.2" : "0.6"}
+            transform={`rotate(${i * 6} 100 100)`}
+          />
+        ))}
+      </svg>
+      {/* Inner counter-rotating */}
+      <div className="absolute inset-10 animate-spin-reverse rounded-full border border-[#FF1801]/30" />
+      {/* Radar sweep */}
+      <div
+        className="absolute inset-4 rounded-full"
+        style={{
+          background:
+            "conic-gradient(from 0deg, transparent 0deg, rgba(0,229,255,0.35) 30deg, transparent 60deg, transparent 360deg)",
+          animation: "scan 4s linear infinite",
+          maskImage: "radial-gradient(circle, black 60%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(circle, black 60%, transparent 75%)",
+        }}
+      />
+      {/* Profile image */}
+      <div className="absolute inset-[18%] overflow-hidden rounded-full border border-white/20 shadow-[0_0_60px_rgba(255,24,1,0.35)]">
+        <img
+          src={profileImg}
+          alt="Data Analyst portrait"
+          width={768}
+          height={768}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FF1801]/20 via-transparent to-[#00E5FF]/10" />
+      </div>
+
+      {/* HUD labels */}
+      {[
+        { t: "RPM 14.2K", top: "8%", left: "50%", color: "text-ferrari" },
+        { t: "v 318 km/h", top: "50%", left: "92%", color: "text-telemetry" },
+        { t: "ERS 86%", top: "92%", left: "50%", color: "text-neon" },
+        { t: "GEAR 7", top: "50%", left: "2%", color: "text-white" },
+      ].map((l) => (
+        <div
+          key={l.t}
+          className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-md border border-white/15 bg-black/70 px-2 py-1 font-mono text-[10px] tracking-wider backdrop-blur ${l.color}`}
+          style={{ top: l.top, left: l.left }}
+        >
+          {l.t}
+        </div>
+      ))}
+
+      {/* Corner brackets */}
+      {["top-0 left-0 border-l-2 border-t-2", "top-0 right-0 border-r-2 border-t-2", "bottom-0 left-0 border-l-2 border-b-2", "bottom-0 right-0 border-r-2 border-b-2"].map((c) => (
+        <span key={c} className={`absolute h-6 w-6 border-[#FF1801]/60 ${c}`} />
+      ))}
+    </motion.div>
+  );
+}
