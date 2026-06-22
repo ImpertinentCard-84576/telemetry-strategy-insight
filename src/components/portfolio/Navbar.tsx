@@ -1,0 +1,102 @@
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Download, Menu, X } from "lucide-react";
+
+const items = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "dashboards", label: "Dashboards" },
+  { id: "blog", label: "Blog" },
+  { id: "contact", label: "Contact" },
+];
+
+export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -40, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      className="fixed inset-x-0 top-4 z-50 flex justify-center px-3"
+    >
+      <nav
+        className={`glass-strong flex w-full max-w-6xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 transition-all duration-500 ${
+          scrolled ? "glow-ferrari border-[#FF1801]/30" : ""
+        }`}
+      >
+        <a href="#home" className="flex items-center gap-2">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF1801] to-[#7a0a00] text-xs font-display font-black text-white shadow-[0_0_20px_rgba(255,24,1,0.5)]">
+            DA
+          </span>
+          <span className="font-display text-sm font-bold tracking-widest text-white">
+            MISSION<span className="text-ferrari">.</span>CTRL
+          </span>
+        </a>
+
+        <ul className="hidden items-center gap-1 lg:flex">
+          {items.map((it) => (
+            <li key={it.id}>
+              <a
+                href={`#${it.id}`}
+                className="relative rounded-md px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-white/70 transition-colors hover:text-white after:absolute after:left-3 after:right-3 after:bottom-1 after:h-px after:scale-x-0 after:bg-ferrari after:transition-transform hover:after:scale-x-100"
+              >
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="group hidden items-center gap-2 rounded-xl border border-[#FF1801]/40 bg-gradient-to-r from-[#FF1801] to-[#c01400] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(255,24,1,0.4)] transition-all hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(255,24,1,0.7)] sm:flex"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Resume
+          </a>
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-white lg:hidden"
+            aria-label="Toggle menu"
+          >
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {open && (
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="glass-strong absolute top-full mt-2 w-[calc(100%-1.5rem)] max-w-6xl rounded-2xl p-3 lg:hidden"
+        >
+          <ul className="grid grid-cols-2 gap-1">
+            {items.map((it) => (
+              <li key={it.id}>
+                <a
+                  onClick={() => setOpen(false)}
+                  href={`#${it.id}`}
+                  className="block rounded-lg px-3 py-2 text-xs uppercase tracking-wider text-white/80 hover:bg-white/5 hover:text-white"
+                >
+                  {it.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+      )}
+    </motion.header>
+  );
+}
