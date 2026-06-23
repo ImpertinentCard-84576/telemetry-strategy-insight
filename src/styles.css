@@ -239,27 +239,28 @@
 /* Premium hover utilities (additive — opt-in via class) */
 @utility lift {
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.4s ease;
-}
-@utility lift:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-depth-3);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-depth-3);
+  }
 }
 
 @utility btn-shine {
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+  &:hover::after { transform: translateX(120%); }
 }
-@utility btn-shine::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-@utility btn-shine:hover::after { transform: translateX(120%); }
+
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
