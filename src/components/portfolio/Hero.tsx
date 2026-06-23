@@ -64,16 +64,16 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_0_30px_rgba(255,24,1,0.45)] transition-all hover:scale-[1.03] hover:shadow-[0_0_45px_rgba(255,24,1,0.7)]"
+              className="group btn-shine inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_10px_30px_-8px_rgba(255,24,1,0.55),0_0_30px_rgba(255,24,1,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_20px_50px_-10px_rgba(255,24,1,0.7),0_0_55px_rgba(255,24,1,0.6)] active:scale-[0.98]"
             >
               View Projects
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all hover:border-[#00E5FF]/50 hover:bg-white/10 hover:shadow-[0_0_25px_rgba(0,229,255,0.25)]"
+              className="group btn-shine inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00E5FF]/60 hover:bg-white/10 hover:shadow-[0_0_30px_rgba(0,229,255,0.3)]"
             >
-              <MessageSquare className="h-4 w-4" />
+              <MessageSquare className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
               Contact Me
             </a>
           </motion.div>
