@@ -144,15 +144,16 @@ function TelemetryScanner() {
         }}
       />
       {/* Profile image */}
-      <div className="absolute inset-[18%] overflow-hidden rounded-full border border-white/20 shadow-[0_0_60px_rgba(255,24,1,0.35)]">
+      <div className="absolute inset-[18%] overflow-hidden rounded-full border border-white/20 shadow-[0_0_80px_rgba(255,24,1,0.4),inset_0_0_30px_rgba(0,0,0,0.6)]">
         <img
           src={profileImg}
           alt="Data Analyst portrait"
           width={768}
           height={768}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FF1801]/20 via-transparent to-[#00E5FF]/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FF1801]/25 via-transparent to-[#00E5FF]/15" />
+        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10" />
       </div>
 
       {/* HUD labels */}
