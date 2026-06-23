@@ -111,10 +111,12 @@
     letter-spacing: -0.02em;
     font-feature-settings: "ss01";
   }
-  h1 { letter-spacing: -0.035em; }
-  p { letter-spacing: -0.005em; }
+  h1 { letter-spacing: -0.038em; line-height: 1.02; }
+  h2 { letter-spacing: -0.028em; line-height: 1.08; }
+  h3 { letter-spacing: -0.02em; line-height: 1.18; }
+  p { letter-spacing: -0.005em; line-height: 1.65; }
   .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
-  .font-mono { font-family: var(--font-mono); font-feature-settings: "zero", "ss01"; }
+  .font-mono { font-family: var(--font-mono); font-feature-settings: "zero", "ss01"; letter-spacing: 0.02em; }
   ::selection { background: rgba(255,24,1,0.35); color: #fff; }
 }
 
