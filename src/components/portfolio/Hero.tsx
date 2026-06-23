@@ -111,6 +111,10 @@ function TelemetryScanner() {
       transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
       className="relative mx-auto aspect-square w-full max-w-[480px]"
     >
+      {/* Soft outer halo */}
+      <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(255,24,1,0.18),transparent_60%)] blur-2xl" />
+      {/* Pulsing ambient ring */}
+      <div className="absolute -inset-2 rounded-full border border-[#FF1801]/20 animate-ring-pulse" />
       {/* Outer ring */}
       <div className="absolute inset-0 animate-spin-slower rounded-full border border-dashed border-white/15" />
       {/* Mid ring with ticks */}
