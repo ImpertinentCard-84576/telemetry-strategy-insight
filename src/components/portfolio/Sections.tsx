@@ -3,6 +3,7 @@ import { useRef } from "react";
 import {
   Award, Briefcase, ExternalLink, Github, GraduationCap, Mail,
   MapPin, Send, Trophy, User, Linkedin, Twitter,
+  Target, Database, Wrench, Lightbulb, ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
 
@@ -124,31 +125,94 @@ export function Skills() {
   );
 }
 
-/* ============ Projects ============ */
-const projects = [
+/* ============ Projects — Case Studies ============ */
+type Project = {
+  t: string;
+  tagline: string;
+  problem: string;
+  dataset: string;
+  tools: string[];
+  analysis: string;
+  insight: string;
+  impact: { v: string; l: string }[];
+  domain: string;
+  accent: string;
+  g: string;
+  viz: "line" | "bar" | "area" | "scatter";
+};
+
+const projects: Project[] = [
   {
     t: "Revenue Forecasting Engine",
-    d: "Time-series forecasting platform predicting quarterly revenue across 12 product lines with 96.9% accuracy.",
-    s: ["Python", "Prophet", "SQL", "Airflow"],
+    tagline: "Quarterly revenue prediction across 12 SKUs",
+    problem: "Finance lacked a reliable 90-day forward view, leading to inventory overspend and missed quarterly guidance.",
+    dataset: "4.2M order rows · 36 months · 12 product lines · 8 regions",
+    tools: ["Python", "Prophet", "SQL", "Airflow", "dbt"],
+    analysis: "Built seasonal decomposition models with holiday regressors; backtested 24 weekly cohorts; deployed via Airflow with drift monitoring.",
+    insight: "Promo-driven demand peaks were under-forecast by 18% — a one-week pull-forward signal predicted 73% of stockouts.",
+    impact: [
+      { v: "96.9%", l: "Accuracy" },
+      { v: "$2.4M", l: "Inventory saved" },
+      { v: "-31%", l: "Stockouts" },
+    ],
+    domain: "FINANCE · FORECASTING",
+    accent: "#FF1801",
     g: "linear-gradient(135deg,#FF1801,#7a0a00)",
+    viz: "line",
   },
   {
     t: "Executive Sales Dashboard",
-    d: "Real-time Power BI dashboard consolidating 14 data sources for C-suite decisions. Cut reporting time 87%.",
-    s: ["Power BI", "DAX", "SQL Server"],
+    tagline: "Real-time C-suite reporting across 14 sources",
+    problem: "Weekly executive packs took 16 analyst-hours to assemble and were stale by Monday morning.",
+    dataset: "14 source systems · 220 measures · 5-year history · refreshed hourly",
+    tools: ["Power BI", "DAX", "SQL Server", "Azure"],
+    analysis: "Modeled a star schema in Azure, wrote 80+ DAX measures, designed role-based row-level security for 9 business units.",
+    insight: "Two regions accounted for 64% of margin variance — a previously unmeasured channel-mix effect.",
+    impact: [
+      { v: "-87%", l: "Reporting time" },
+      { v: "9", l: "BU rollouts" },
+      { v: "<2s", l: "Query p95" },
+    ],
+    domain: "BI · EXECUTIVE",
+    accent: "#00E5FF",
     g: "linear-gradient(135deg,#00E5FF,#0a4a5a)",
+    viz: "bar",
   },
   {
     t: "Customer Churn ML",
-    d: "Production gradient-boosted classifier surfacing at-risk accounts. Retained $1.2M ARR in first quarter.",
-    s: ["Python", "XGBoost", "MLflow"],
+    tagline: "Production classifier surfacing at-risk accounts",
+    problem: "Account managers found out about churn after it happened, with no early-warning system on a $40M ARR base.",
+    dataset: "1.1M customer-months · 180 features · 24-month label window",
+    tools: ["Python", "XGBoost", "MLflow", "FastAPI"],
+    analysis: "Engineered behavioral and billing features; tuned gradient-boosted classifier; deployed scoring API with SHAP explanations.",
+    insight: "Support-ticket sentiment in the last 14 days outperformed usage decay as the strongest churn signal.",
+    impact: [
+      { v: "$1.2M", l: "ARR retained" },
+      { v: "0.91", l: "ROC-AUC" },
+      { v: "+34%", l: "Save rate" },
+    ],
+    domain: "MACHINE LEARNING",
+    accent: "#3B82F6",
     g: "linear-gradient(135deg,#3B82F6,#1a3a7a)",
+    viz: "area",
   },
   {
     t: "Supply Chain Telemetry",
-    d: "Tableau control tower tracking 220+ KPIs across global logistics. Live latency under 30 seconds.",
-    s: ["Tableau", "Snowflake", "dbt"],
+    tagline: "Global logistics control tower · 220+ KPIs",
+    problem: "Operations had no single view of in-transit risk across 6 carriers and 40 distribution centers.",
+    dataset: "9M shipment events · 6 carrier feeds · 40 DCs · 30s refresh",
+    tools: ["Tableau", "Snowflake", "dbt", "Kafka"],
+    analysis: "Built event-stream models in dbt; designed an exception-first Tableau workspace with drill-paths to shipment level.",
+    insight: "73% of late deliveries clustered into 4 lane-carrier pairs — a fixable contractual problem, not a network one.",
+    impact: [
+      { v: "-22%", l: "Late shipments" },
+      { v: "30s", l: "Latency" },
+      { v: "220+", l: "KPIs tracked" },
+    ],
+    domain: "OPERATIONS · LOGISTICS",
+    accent: "#00FF88",
     g: "linear-gradient(135deg,#00FF88,#0a5a3a)",
+    viz: "scatter",
   },
 ];
 
@@ -158,53 +222,108 @@ export function Projects() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="RACE LOG"
-          title="Featured Projects"
-          subtitle="Selected work from the pit lane."
+          title="Featured Case Studies"
+          subtitle="Problem · Dataset · Analysis · Insight · Business Impact."
         />
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {projects.map((p, i) => (
             <motion.article
               key={p.t}
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="glass group overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,24,1,0.15)]"
+              className="glass group flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/20 hover:shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85)]"
             >
-              <div className="relative p-2.5">
+              {/* Dashboard preview — hero */}
+              <div className="relative p-3">
                 <div
-                  className="relative aspect-[16/9] w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-12px_rgba(0,0,0,0.7)]"
+                  className="relative aspect-[16/10] w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-14px_rgba(0,0,0,0.8)]"
                   style={{ background: p.g }}
                 >
-                  <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.25),transparent_50%)]" />
-                    <div className="absolute inset-0 bg-blueprint opacity-20" />
-                    <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 200" fill="none">
-                      <path d="M0 150 Q 80 40 160 110 T 320 80 T 400 130" stroke="white" strokeWidth="1.5" fill="none" />
-                    </svg>
+                  <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                    <DashboardPreview viz={p.viz} accent={p.accent} />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/40 to-transparent" />
-                  <div className="absolute left-3 top-3 rounded-md border border-white/20 bg-black/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">
-                    Lap {String(i + 1).padStart(2, "0")}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
+                  {/* Top chrome */}
+                  <div className="absolute inset-x-3 top-3 flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 rounded-md border border-white/20 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88] shadow-[0_0_8px_rgba(0,255,136,0.9)]" />
+                      {p.domain}
+                    </div>
+                    <div className="rounded-md border border-white/20 bg-black/55 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">
+                      Case {String(i + 1).padStart(2, "0")}
+                    </div>
                   </div>
                 </div>
               </div>
-              <div className="px-6 pb-6 pt-3">
-                <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-ferrari">{p.t}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-white/65">{p.d}</p>
+
+              {/* Body */}
+              <div className="flex flex-1 flex-col px-6 pb-6 pt-2">
+                <h3 className="font-display text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-ferrari">
+                  {p.t}
+                </h3>
+                <p className="mt-1.5 text-sm text-white/55">{p.tagline}</p>
+
+                {/* KPI strip */}
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {p.impact.map((k) => (
+                    <div
+                      key={k.l}
+                      className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                    >
+                      <div
+                        className="font-display text-lg font-black tabular-nums leading-none"
+                        style={{ color: p.accent }}
+                      >
+                        {k.v}
+                      </div>
+                      <div className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-white/45">
+                        {k.l}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Case study rows */}
+                <dl className="mt-5 space-y-3 border-t border-white/5 pt-5 text-sm">
+                  <CaseRow icon={Target} label="Problem" color={p.accent}>{p.problem}</CaseRow>
+                  <CaseRow icon={Database} label="Dataset" color={p.accent}>{p.dataset}</CaseRow>
+                  <CaseRow icon={Wrench} label="Analysis" color={p.accent}>{p.analysis}</CaseRow>
+                  <CaseRow icon={Lightbulb} label="Insight" color={p.accent}>{p.insight}</CaseRow>
+                </dl>
+
+                {/* Tools */}
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {p.s.map((tag) => (
-                    <span key={tag} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10px] font-medium tracking-wide text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                  {p.tools.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10px] font-medium tracking-wide text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                    >
                       {tag}
                     </span>
                   ))}
                 </div>
-                <div className="mt-6 flex gap-2">
-                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]" href="#">
-                    <Github className="h-3.5 w-3.5" /> GitHub
+
+                {/* CTAs */}
+                <div className="mt-6 flex items-center gap-2 border-t border-white/5 pt-5">
+                  <a
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]"
+                    href="#"
+                  >
+                    <Github className="h-3.5 w-3.5" /> Code
                   </a>
-                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF1801]/40 bg-[#FF1801]/10 px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#FF1801]/20" href="#">
-                    <ExternalLink className="h-3.5 w-3.5" /> Live Demo
+                  <a
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]"
+                    href="#"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" /> Live Dashboard
+                  </a>
+                  <a
+                    className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-[#FF1801]/40 bg-[#FF1801]/10 px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#FF1801]/20"
+                    href="#"
+                  >
+                    Read case study <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -215,6 +334,87 @@ export function Projects() {
     </section>
   );
 }
+
+function CaseRow({
+  icon: Icon, label, color, children,
+}: { icon: typeof Target; label: string; color: string; children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[88px_1fr] items-start gap-3">
+      <dt className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+        <Icon className="h-3 w-3" style={{ color }} />
+        {label}
+      </dt>
+      <dd className="text-[13px] leading-relaxed text-white/75">{children}</dd>
+    </div>
+  );
+}
+
+function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string }) {
+  return (
+    <div className="absolute inset-0">
+      {/* grid */}
+      <div
+        className="absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.08) 1px,transparent 1px)",
+          backgroundSize: "40px 40px",
+        }}
+      />
+      {/* axis */}
+      <div className="absolute inset-x-6 bottom-8 h-px bg-white/25" />
+      <div className="absolute bottom-8 left-6 top-12 w-px bg-white/25" />
+
+      {viz === "line" && (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+          <path d="M30 170 L 70 150 L 110 155 L 150 120 L 190 130 L 230 95 L 270 100 L 310 70 L 350 60 L 380 45"
+                stroke="white" strokeOpacity="0.55" strokeWidth="1.5" fill="none" strokeDasharray="3 3" />
+          <path d="M30 180 L 70 160 L 110 165 L 150 130 L 190 140 L 230 105 L 270 110 L 310 78 L 350 65 L 380 52"
+                stroke={accent} strokeWidth="2.5" fill="none" />
+        </svg>
+      )}
+      {viz === "bar" && (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+          {[60, 90, 75, 120, 100, 145, 130, 170, 155, 190].map((h, i) => (
+            <rect key={i} x={30 + i * 36} y={200 - h} width="22" height={h} rx="3"
+                  fill={accent} fillOpacity={0.85} />
+          ))}
+        </svg>
+      )}
+      {viz === "area" && (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id={`a-${accent}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={accent} stopOpacity="0.55" />
+              <stop offset="100%" stopColor={accent} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M30 180 L 70 150 L 110 165 L 150 110 L 190 130 L 230 80 L 270 95 L 310 60 L 350 75 L 380 50 L 380 200 L 30 200 Z"
+                fill={`url(#a-${accent})`} />
+          <path d="M30 180 L 70 150 L 110 165 L 150 110 L 190 130 L 230 80 L 270 95 L 310 60 L 350 75 L 380 50"
+                stroke={accent} strokeWidth="2" fill="none" />
+        </svg>
+      )}
+      {viz === "scatter" && (
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+          {Array.from({ length: 28 }).map((_, i) => {
+            const x = 40 + ((i * 53) % 330);
+            const y = 40 + ((i * 91) % 150);
+            const r = 3 + ((i * 7) % 6);
+            return <circle key={i} cx={x} cy={y} r={r} fill={accent} fillOpacity={0.55 + (i % 4) * 0.1} />;
+          })}
+        </svg>
+      )}
+
+      {/* floating KPI tile */}
+      <div className="absolute right-4 top-4 rounded-md border border-white/20 bg-black/55 px-2.5 py-1.5 backdrop-blur">
+        <div className="font-mono text-[9px] uppercase tracking-widest text-white/55">Trend</div>
+        <div className="font-display text-sm font-bold text-white tabular-nums">+18.4%</div>
+      </div>
+    </div>
+  );
+}
+
 
 /* ============ Experience / Timeline ============ */
 const timeline = [
