@@ -161,7 +161,7 @@ export function Projects() {
           title="Featured Projects"
           subtitle="Selected work from the pit lane."
         />
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
             <motion.article
               key={p.t}
@@ -169,36 +169,41 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="glass group overflow-hidden p-0 transition-all hover:-translate-y-1.5 hover:border-[#FF1801]/40 hover:shadow-[0_25px_60px_-20px_rgba(255,24,1,0.4)]"
+              className="glass group overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_30px_80px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,24,1,0.15)]"
             >
-              <div
-                className="relative aspect-[16/9] w-full overflow-hidden"
-                style={{ background: p.g }}
-              >
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.25),transparent_50%)]" />
-                <div className="absolute inset-0 bg-blueprint opacity-20" />
-                <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 200" fill="none">
-                  <path d="M0 150 Q 80 40 160 110 T 320 80 T 400 130" stroke="white" strokeWidth="1.5" fill="none" />
-                </svg>
-                <div className="absolute left-4 top-4 rounded-md border border-white/30 bg-black/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">
-                  Lap {String(i + 1).padStart(2, "0")}
+              <div className="relative p-2.5">
+                <div
+                  className="relative aspect-[16/9] w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_24px_-12px_rgba(0,0,0,0.7)]"
+                  style={{ background: p.g }}
+                >
+                  <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.25),transparent_50%)]" />
+                    <div className="absolute inset-0 bg-blueprint opacity-20" />
+                    <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 400 200" fill="none">
+                      <path d="M0 150 Q 80 40 160 110 T 320 80 T 400 130" stroke="white" strokeWidth="1.5" fill="none" />
+                    </svg>
+                  </div>
+                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/40 to-transparent" />
+                  <div className="absolute left-3 top-3 rounded-md border border-white/20 bg-black/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-white backdrop-blur">
+                    Lap {String(i + 1).padStart(2, "0")}
+                  </div>
                 </div>
               </div>
-              <div className="p-5">
-                <h3 className="font-display text-lg font-bold text-white transition-colors group-hover:text-ferrari">{p.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-white/65">{p.d}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="px-6 pb-6 pt-3">
+                <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-ferrari">{p.t}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-white/65">{p.d}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
                   {p.s.map((tag) => (
-                    <span key={tag} className="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-[10px] text-white/70">
+                    <span key={tag} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[10px] font-medium tracking-wide text-white/75 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
                       {tag}
                     </span>
                   ))}
                 </div>
-                <div className="mt-5 flex gap-2">
-                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/10" href="#">
+                <div className="mt-6 flex gap-2">
+                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.08]" href="#">
                     <Github className="h-3.5 w-3.5" /> GitHub
                   </a>
-                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF1801]/40 bg-[#FF1801]/10 px-3 py-2 text-xs font-semibold text-white transition-all hover:bg-[#FF1801]/20 hover:shadow-[0_0_20px_rgba(255,24,1,0.4)]" href="#">
+                  <a className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF1801]/40 bg-[#FF1801]/10 px-3 py-2 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#FF1801]/20" href="#">
                     <ExternalLink className="h-3.5 w-3.5" /> Live Demo
                   </a>
                 </div>
