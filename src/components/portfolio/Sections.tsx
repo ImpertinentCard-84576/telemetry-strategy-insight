@@ -3,7 +3,7 @@ import { useRef } from "react";
 import {
   Award, Briefcase, ExternalLink, Github, GraduationCap, Mail,
   MapPin, Send, Trophy, User, Linkedin, Twitter,
-  Target, Database, Wrench, Lightbulb, TrendingUp, ArrowUpRight,
+  Target, Database, Wrench, Lightbulb, ArrowUpRight,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
 
