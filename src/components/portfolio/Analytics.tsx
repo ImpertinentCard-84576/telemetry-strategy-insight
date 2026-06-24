@@ -235,13 +235,16 @@ function ChartCard({
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6 }}
-      className={`glass p-4 ${className}`}
+      className={`glass group p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] ${className}`}
     >
-      <div className="mb-2 flex items-center justify-between">
-        <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">{title}</h3>
+      <div className="mb-3 flex items-center justify-between border-b border-white/5 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88] shadow-[0_0_8px_rgba(0,255,136,0.8)]" />
+          <h3 className="font-display text-sm font-bold uppercase tracking-wider text-white">{title}</h3>
+        </div>
         {badge && (
           <span
-            className="rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold"
+            className="rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider"
             style={{
               borderColor: `${badgeColor}55`,
               background: `${badgeColor}15`,
@@ -252,7 +255,9 @@ function ChartCard({
           </span>
         )}
       </div>
-      {children}
+      <div className="transition-transform duration-500 ease-out group-hover:scale-[1.01]">
+        {children}
+      </div>
     </motion.div>
   );
 }

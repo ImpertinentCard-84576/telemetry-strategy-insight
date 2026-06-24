@@ -9,8 +9,13 @@ const techs = [
 
 export function Hero() {
   return (
-    <section id="home" className="relative pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 lg:grid-cols-2 lg:gap-8 lg:px-8">
+    <section id="home" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      {/* Ambient lighting */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute left-[8%] top-[18%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(255,24,1,0.10),transparent_65%)] blur-3xl" />
+        <div className="absolute right-[6%] bottom-[8%] h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(0,229,255,0.08),transparent_65%)] blur-3xl" />
+      </div>
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 lg:grid-cols-2 lg:gap-10 lg:px-8">
         {/* LEFT */}
         <div className="min-w-0">
           <motion.div
@@ -64,14 +69,14 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="group btn-shine inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[0_10px_30px_-8px_rgba(255,24,1,0.55),0_0_30px_rgba(255,24,1,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_20px_50px_-10px_rgba(255,24,1,0.7),0_0_55px_rgba(255,24,1,0.6)] active:scale-[0.98]"
+              className="group btn-shine inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_24px_-8px_rgba(255,24,1,0.55),0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_40px_-10px_rgba(255,24,1,0.7),0_2px_6px_rgba(0,0,0,0.5)] active:translate-y-0 active:scale-[0.98]"
             >
               View Projects
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
               href="#contact"
-              className="group btn-shine inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-[#00E5FF]/60 hover:bg-white/10 hover:shadow-[0_0_30px_rgba(0,229,255,0.3)]"
+              className="group btn-shine inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]"
             >
               <MessageSquare className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
               Contact Me
@@ -143,16 +148,16 @@ function TelemetryScanner() {
           WebkitMaskImage: "radial-gradient(circle, black 60%, transparent 75%)",
         }}
       />
-      {/* Profile image */}
-      <div className="absolute inset-[18%] overflow-hidden rounded-full border border-white/20 shadow-[0_0_80px_rgba(255,24,1,0.4),inset_0_0_30px_rgba(0,0,0,0.6)]">
+      {/* Profile image — telemetry frame */}
+      <div className="group absolute inset-[18%] overflow-hidden rounded-full border border-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_30px_rgba(0,0,0,0.55),0_0_60px_rgba(255,24,1,0.25)] transition-all duration-500 hover:border-white/25 hover:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_30px_rgba(0,0,0,0.5),0_0_80px_rgba(255,24,1,0.35)]">
         <img
           src={profileImg}
           alt="Data Analyst portrait"
           width={768}
           height={768}
-          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#FF1801]/25 via-transparent to-[#00E5FF]/15" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FF1801]/20 via-transparent to-[#00E5FF]/10" />
         <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/10" />
       </div>
 
