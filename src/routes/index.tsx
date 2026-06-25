@@ -27,6 +27,7 @@ function Index() {
         <About />
         <LiveAnalytics />
         <Skills />
+        <SkillsEvidence />
         <Experience />
         <Projects />
         <Dashboards />
