@@ -1,9 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  Award, Briefcase, ExternalLink, Github, GraduationCap, Mail,
-  MapPin, Send, Trophy, User, Linkedin, Twitter,
-  Target, Database, Wrench, Lightbulb, ArrowUpRight,
+  Award, BarChart3, Briefcase, Code, Database, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
+  MapPin, Send, Table, Trophy, User, Linkedin, Twitter, ArrowUpRight, Target, Wrench,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
 
@@ -119,6 +118,81 @@ export function Skills() {
               </div>
             </motion.div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============ Skills Evidence ============ */
+const skillsEvidence = [
+  {
+    skill: "SQL",
+    icon: Database,
+    color: "#FF1801",
+    evidence: ["Joins", "CTEs", "Window Functions", "Aggregations", "Data Cleaning"],
+  },
+  {
+    skill: "Power BI",
+    icon: BarChart3,
+    color: "#00E5FF",
+    evidence: ["DAX", "Power Query", "Data Modeling", "Interactive Dashboards"],
+  },
+  {
+    skill: "Excel",
+    icon: Table,
+    color: "#3B82F6",
+    evidence: ["Pivot Tables", "XLOOKUP", "Power Query", "Dashboarding"],
+  },
+  {
+    skill: "Python",
+    icon: Code,
+    color: "#00FF88",
+    evidence: ["Pandas", "Data Cleaning", "EDA", "Visualization"],
+  },
+];
+
+export function SkillsEvidence() {
+  return (
+    <section id="skills-evidence" className="relative px-5 py-20 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="TECHNICAL EVIDENCE"
+          title="Skills Evidence"
+          subtitle="Demonstrated capabilities through the specific techniques, tools, and methods applied in production."
+        />
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {skillsEvidence.map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <motion.div
+                key={s.skill}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="glass group flex flex-col p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)]"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5"
+                    style={{ boxShadow: `0 0 20px ${s.color}33` }}
+                  >
+                    <Icon className="h-4 w-4" style={{ color: s.color }} />
+                  </div>
+                  <div className="font-display text-base font-bold uppercase tracking-wider text-white">{s.skill}</div>
+                </div>
+                <ul className="mt-5 space-y-2.5">
+                  {s.evidence.map((e) => (
+                    <li key={e} className="flex items-start gap-2 text-sm text-white/70">
+                      <span className="mt-1.5 h-1 w-1 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
+                      <span>{e}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>
