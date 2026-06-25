@@ -1,9 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  Award, Briefcase, ExternalLink, Github, GraduationCap, Mail,
-  MapPin, Send, Trophy, User, Linkedin, Twitter,
-  Target, Database, Wrench, Lightbulb, ArrowUpRight,
+  Award, BarChart3, Briefcase, Code, Database, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
+  MapPin, Send, Table, Trophy, User, Linkedin, Twitter, ArrowUpRight, Target, Wrench,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
 
