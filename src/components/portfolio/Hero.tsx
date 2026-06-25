@@ -1,6 +1,13 @@
 import { motion } from "framer-motion";
-import { ArrowRight, MessageSquare } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import profileImg from "@/assets/profile.jpg";
+
+const quickFacts = [
+  { label: "Role", value: "Senior Data Analyst" },
+  { label: "Experience", value: "6+ years" },
+  { label: "Location", value: "Remote / Worldwide" },
+  { label: "Focus", value: "BI · ML · Strategy" },
+];
 
 const techs = [
   "SQL", "Python", "Power BI", "Tableau", "Excel",
@@ -22,44 +29,56 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/70 backdrop-blur"
+            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-white/70 backdrop-blur"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inset-0 animate-ping rounded-full bg-[#00FF88] opacity-75" />
-              <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
-            </span>
-            Live · Pit Wall Online
+            <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
+            Available for Data & Analytics roles
           </motion.div>
 
-          <motion.h1
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.95] tracking-tight text-white"
+            transition={{ duration: 0.8, delay: 0.05 }}
+            className="mb-4"
           >
-            TURNING
-            <br />
-            <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">
-              DATA
-            </span>{" "}
-            INTO
-            <br />
-            <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">
-              WINNING
-            </span>{" "}
-            DECISIONS
-          </motion.h1>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">Senior Data Analyst</p>
+            <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.95] tracking-tight text-white">
+              TURNING
+              <br />
+              <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">DATA</span> INTO
+              <br />
+              <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">WINNING</span> DECISIONS
+            </h1>
+          </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+            className="max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
             I transform raw data into strategic business decisions using{" "}
             <span className="text-white">SQL, Python, Power BI, Tableau,</span> and{" "}
             <span className="text-white">Machine Learning</span>. Engineered for precision. Tuned for performance.
           </motion.p>
+
+          {/* Quick facts */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4"
+          >
+            {quickFacts.map((f) => (
+              <div
+                key={f.label}
+                className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 backdrop-blur"
+              >
+                <div className="font-mono text-[10px] uppercase tracking-widest text-white/45">{f.label}</div>
+                <div className="mt-0.5 text-sm font-semibold text-white">{f.value}</div>
+              </div>
+            ))}
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -69,31 +88,67 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="group btn-shine inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_24px_-8px_rgba(255,24,1,0.55),0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_40px_-10px_rgba(255,24,1,0.7),0_2px_6px_rgba(0,0,0,0.5)] active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_24px_-8px_rgba(255,24,1,0.55),0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_40px_-10px_rgba(255,24,1,0.7),0_2px_6px_rgba(0,0,0,0.5)] active:translate-y-0 active:scale-[0.98]"
             >
               View Projects
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </a>
             <a
               href="#contact"
-              className="group btn-shine inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] hover:shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]"
+              className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
             >
-              <MessageSquare className="h-4 w-4 transition-transform duration-300 group-hover:-rotate-12" />
+              <MessageSquare className="h-4 w-4" />
               Contact Me
+            </a>
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+              aria-label="Download resume"
+            >
+              <Download className="h-4 w-4" />
+              Resume
             </a>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.55 }}
+            className="mt-6 flex flex-wrap items-center gap-3"
+          >
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-[#0A66C2]/50 hover:text-white"
+            >
+              <Linkedin className="h-4 w-4 text-[#0A66C2]" />
+              LinkedIn
+            </a>
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
+            >
+              <Github className="h-4 w-4" />
+              GitHub
+            </a>
+            <a
+              href="mailto:hello@missionctrl.io"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/50 hover:text-white"
+            >
+              <Mail className="h-4 w-4" />
+              hello@missionctrl.io
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
             className="mt-8 flex flex-wrap gap-2"
           >
-            {techs.map((t, i) => (
+            {techs.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-[#00E5FF]/50 hover:bg-white/10 hover:text-white hover:shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                style={{ animationDelay: `${i * 60}ms` }}
+                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/80 backdrop-blur"
               >
                 {t}
               </span>
@@ -117,13 +172,13 @@ function TelemetryScanner() {
       className="relative mx-auto aspect-square w-full max-w-[480px]"
     >
       {/* Soft outer halo */}
-      <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(255,24,1,0.18),transparent_60%)] blur-2xl" />
-      {/* Pulsing ambient ring */}
-      <div className="absolute -inset-2 rounded-full border border-[#FF1801]/20 animate-ring-pulse" />
-      {/* Outer ring */}
-      <div className="absolute inset-0 animate-spin-slower rounded-full border border-dashed border-white/15" />
-      {/* Mid ring with ticks */}
-      <svg className="absolute inset-4 animate-spin-slow" viewBox="0 0 200 200" fill="none">
+      <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(255,24,1,0.12),transparent_60%)] blur-2xl" />
+      {/* Static ring */}
+      <div className="absolute -inset-2 rounded-full border border-[#FF1801]/20" />
+      {/* Slow outer ring */}
+      <div className="absolute inset-0 rounded-full border border-dashed border-white/15" style={{ animation: "spin-slow 90s linear infinite" }} />
+      {/* Mid ring with ticks — static */}
+      <svg className="absolute inset-4" viewBox="0 0 200 200" fill="none">
         <circle cx="100" cy="100" r="96" stroke="rgba(0,229,255,0.4)" strokeWidth="0.6" strokeDasharray="2 4" />
         {Array.from({ length: 60 }).map((_, i) => (
           <line
@@ -135,19 +190,8 @@ function TelemetryScanner() {
           />
         ))}
       </svg>
-      {/* Inner counter-rotating */}
-      <div className="absolute inset-10 animate-spin-reverse rounded-full border border-[#FF1801]/30" />
-      {/* Radar sweep */}
-      <div
-        className="absolute inset-4 rounded-full"
-        style={{
-          background:
-            "conic-gradient(from 0deg, transparent 0deg, rgba(0,229,255,0.35) 30deg, transparent 60deg, transparent 360deg)",
-          animation: "scan 4s linear infinite",
-          maskImage: "radial-gradient(circle, black 60%, transparent 75%)",
-          WebkitMaskImage: "radial-gradient(circle, black 60%, transparent 75%)",
-        }}
-      />
+      {/* Inner static ring */}
+      <div className="absolute inset-10 rounded-full border border-[#FF1801]/30" />
       {/* Profile image — telemetry frame */}
       <div className="group absolute inset-[18%] overflow-hidden rounded-full border border-white/15 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08),inset_0_0_30px_rgba(0,0,0,0.55),0_0_60px_rgba(255,24,1,0.25)] transition-all duration-500 hover:border-white/25 hover:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.12),inset_0_0_30px_rgba(0,0,0,0.5),0_0_80px_rgba(255,24,1,0.35)]">
         <img
