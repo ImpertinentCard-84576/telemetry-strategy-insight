@@ -1,7 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
-  Award, BarChart3, Briefcase, Code, Database, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
+  Award, BarChart3, Briefcase, Code, Database, Download, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
   MapPin, Send, Table, Trophy, User, Linkedin, Twitter, ArrowUpRight, Target, Wrench,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
@@ -39,14 +39,14 @@ export function About() {
               ))}
             </div>
           </div>
-          <div className="glass p-6">
+          <div className="glass flex flex-col p-6">
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-ferrari">
-              <User className="h-3.5 w-3.5" /> Bio Card
+              <User className="h-3.5 w-3.5" /> Recruiter Snapshot
             </div>
             <ul className="mt-5 space-y-4 text-sm text-white/80">
               {[
                 { i: MapPin, l: "Location", v: "Remote · Worldwide" },
-                { i: Briefcase, l: "Role", v: "Sr. Data Analyst" },
+                { i: Briefcase, l: "Role", v: "Senior Data Analyst" },
                 { i: GraduationCap, l: "Education", v: "MSc Data Science" },
                 { i: Mail, l: "Email", v: "hello@missionctrl.io" },
               ].map(({ i: Icon, l, v }) => (
@@ -59,6 +59,26 @@ export function About() {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <a
+                href="#"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-[#0A66C2]/50 hover:text-white"
+              >
+                <Linkedin className="h-4 w-4 text-[#0A66C2]" /> LinkedIn
+              </a>
+              <a
+                href="#"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
+              >
+                <Github className="h-4 w-4" /> GitHub
+              </a>
+            </div>
+            <a
+              href="#contact"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(255,24,1,0.4)] transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,24,1,0.6)]"
+            >
+              <Download className="h-3.5 w-3.5" /> Download Resume
+            </a>
           </div>
         </div>
       </div>
@@ -299,7 +319,20 @@ export function Projects() {
           title="Featured Case Studies"
           subtitle="Problem · Dataset · Analysis · Insight · Business Impact."
         />
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { v: "4", l: "Case Studies" },
+            { v: "$3.6M+", l: "Business Impact" },
+            { v: "96.9%", l: "Peak Accuracy" },
+            { v: "220+", l: "KPIs Tracked" },
+          ].map((s) => (
+            <div key={s.l} className="glass p-4">
+              <div className="font-display text-2xl font-black text-ferrari tabular-nums">{s.v}</div>
+              <div className="mt-1 text-[10px] uppercase tracking-widest text-white/50">{s.l}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {projects.map((p, i) => (
             <motion.article
               key={p.t}
@@ -592,6 +625,13 @@ export function Blog() {
 }
 
 /* ============ Contact ============ */
+const contactChannels = [
+  { icon: Mail, label: "Email", value: "hello@missionctrl.io", href: "mailto:hello@missionctrl.io" },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/missionctrl", href: "#" },
+  { icon: Github, label: "GitHub", value: "github.com/missionctrl", href: "#" },
+  { icon: Download, label: "Resume", value: "Download PDF", href: "#contact" },
+];
+
 export function Contact() {
   return (
     <section id="contact" className="relative px-5 py-20 lg:px-8">
@@ -599,15 +639,39 @@ export function Contact() {
         <SectionHeading
           eyebrow="RADIO CHECK"
           title="Open the Comms"
-          subtitle="Have a project, role, or strategy challenge? Send a transmission."
+          subtitle="Have a project, role, or strategy challenge? Send a transmission or reach out directly."
         />
+
+        <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {contactChannels.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <motion.a
+                key={c.label}
+                href={c.href}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.4, delay: i * 0.05 }}
+                className="glass flex flex-col p-4 transition-all hover:-translate-y-0.5 hover:border-white/20"
+              >
+                <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest text-white/50">
+                  <Icon className="h-3.5 w-3.5 text-ferrari" />
+                  {c.label}
+                </div>
+                <div className="mt-2 text-sm font-semibold text-white">{c.value}</div>
+              </motion.a>
+            );
+          })}
+        </div>
+
         <motion.form
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
           onSubmit={(e) => e.preventDefault()}
-          className="glass-strong mt-12 grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8"
+          className="glass-strong mt-8 grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8"
         >
           <Field label="Name" placeholder="Lewis Hamilton" />
           <Field label="Email" type="email" placeholder="you@team.com" />
@@ -658,20 +722,22 @@ export function Footer() {
             © {new Date().getFullYear()} Mission Control · Built for Speed
           </span>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
           {[
-            { i: Linkedin, l: "LinkedIn" },
-            { i: Github, l: "GitHub" },
-            { i: Twitter, l: "X" },
-            { i: Mail, l: "Email" },
-          ].map(({ i: Icon, l }) => (
+            { i: Linkedin, l: "LinkedIn", href: "#" },
+            { i: Github, l: "GitHub", href: "#" },
+            { i: Twitter, l: "X", href: "#" },
+            { i: Mail, l: "Email", href: "mailto:hello@missionctrl.io" },
+            { i: Download, l: "Resume", href: "#contact" },
+          ].map(({ i: Icon, l, href }) => (
             <a
               key={l}
-              href="#"
+              href={href}
               aria-label={l}
-              className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5" />
+              {l}
             </a>
           ))}
         </div>
