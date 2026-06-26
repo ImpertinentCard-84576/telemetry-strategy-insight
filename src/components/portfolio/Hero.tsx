@@ -41,13 +41,12 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.05 }}
             className="mb-4"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">Senior Data Analyst</p>
-            <h1 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-black leading-[0.95] tracking-tight text-white">
-              TURNING
-              <br />
-              <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">DATA</span> INTO
-              <br />
-              <span className="text-ferrari drop-shadow-[0_0_30px_rgba(255,24,1,0.6)]">WINNING</span> DECISIONS
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">Senior Data Analyst · Open to Work</p>
+            <h1 className="font-display text-[clamp(2.25rem,6vw,4.75rem)] font-black leading-[1.02] tracking-tight text-white">
+              Turning{" "}
+              <span className="text-ferrari drop-shadow-[0_0_18px_rgba(255,24,1,0.35)]">data</span> into
+              <br className="hidden sm:block" />{" "}
+              measurable business outcomes.
             </h1>
           </motion.div>
 
@@ -57,9 +56,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
           >
-            I transform raw data into strategic business decisions using{" "}
+            I help product, finance, and operations teams make confident decisions with{" "}
             <span className="text-white">SQL, Python, Power BI, Tableau,</span> and{" "}
-            <span className="text-white">Machine Learning</span>. Engineered for precision. Tuned for performance.
+            <span className="text-white">Machine Learning</span> — shipping dashboards and models that move revenue, cost, and risk.
           </motion.p>
 
           {/* Quick facts */}

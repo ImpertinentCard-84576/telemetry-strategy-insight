@@ -74,8 +74,8 @@ export function About() {
               </a>
             </div>
             <a
-              href="#contact"
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(255,24,1,0.4)] transition-all hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,24,1,0.6)]"
+              href="#"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-10px_rgba(255,24,1,0.5)] transition-all duration-300 hover:-translate-y-0.5"
             >
               <Download className="h-3.5 w-3.5" /> Download Resume
             </a>
@@ -132,55 +132,50 @@ export function QuickFacts() {
   );
 }
 
-/* ============ Skills (telemetry bars) ============ */
-const skills = [
-  { n: "SQL", v: 95, c: "#FF1801" },
-  { n: "Python", v: 92, c: "#00E5FF" },
-  { n: "Power BI", v: 90, c: "#3B82F6" },
-  { n: "Tableau", v: 88, c: "#00FF88" },
-  { n: "Excel", v: 94, c: "#FF1801" },
-  { n: "Machine Learning", v: 85, c: "#00E5FF" },
-  { n: "Statistics", v: 89, c: "#3B82F6" },
+/* ============ Skills (grouped) ============ */
+const skillGroups: { category: string; accent: string; items: string[] }[] = [
+  { category: "Data Analysis", accent: "#FF1801", items: ["Exploratory Analysis", "Statistical Testing", "A/B Testing", "Forecasting", "Cohort Analysis"] },
+  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "Tableau", "Looker", "Data Modeling", "DAX"] },
+  { category: "Programming", accent: "#3B82F6", items: ["Python", "Pandas", "NumPy", "scikit-learn", "R"] },
+  { category: "Database", accent: "#00FF88", items: ["SQL", "PostgreSQL", "Snowflake", "BigQuery", "dbt"] },
+  { category: "Visualization", accent: "#FF1801", items: ["Matplotlib", "Plotly", "Seaborn", "Dashboard Design", "Storytelling"] },
+  { category: "Workflow & Tools", accent: "#00E5FF", items: ["Excel", "Git", "Airflow", "Jupyter", "Notion"] },
 ];
 
 export function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
   return (
-    <section ref={ref} id="skills" className="relative px-5 py-20 lg:px-8">
+    <section id="skills" className="relative px-5 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="POWER UNIT"
-          title="Skills · Telemetry Output"
-          subtitle="Calibrated performance across the analytics stack."
+          eyebrow="CORE STACK"
+          title="Skills by Discipline"
+          subtitle="Grouped by the practical work each tool delivers — not rated, but applied."
         />
-        <div className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-2">
-          {skills.map((s, i) => (
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map((g, i) => (
             <motion.div
-              key={s.n}
-              initial={{ opacity: 0, x: -20 }}
-              animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="glass group p-4"
+              key={g.category}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: i * 0.05 }}
+              className="glass p-5 transition-colors duration-300 hover:border-white/15"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold uppercase tracking-wider text-white">{s.n}</span>
-                <span className="font-mono text-xs font-semibold tabular-nums" style={{ color: s.c }}>
-                  {s.v}%
-                </span>
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: g.accent }} />
+                <h3 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-white">
+                  {g.category}
+                </h3>
               </div>
-              <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-white/5">
-                <div className="absolute inset-0 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.05)_0_1px,transparent_1px_10%)]" />
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={inView ? { width: `${s.v}%` } : {}}
-                  transition={{ duration: 1.2, delay: 0.2 + i * 0.06, ease: "easeOut" }}
-                  className="relative h-full rounded-full transition-all group-hover:brightness-125"
-                  style={{
-                    background: `linear-gradient(90deg, ${s.c}, ${s.c}aa)`,
-                    boxShadow: `0 0 18px ${s.c}88`,
-                  }}
-                />
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {g.items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[12px] font-medium text-white/80"
+                  >
+                    {item}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
@@ -733,10 +728,10 @@ export function Contact() {
           <div className="sm:col-span-2 flex justify-end">
             <button
               type="submit"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#FF1801] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[0_0_30px_rgba(255,24,1,0.5)] transition-all hover:scale-[1.03] hover:shadow-[0_0_50px_rgba(255,24,1,0.8)]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-10px_rgba(255,24,1,0.55)] transition-all duration-300 hover:-translate-y-0.5"
             >
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              Send Transmission
+              Send Message
             </button>
           </div>
         </motion.form>
