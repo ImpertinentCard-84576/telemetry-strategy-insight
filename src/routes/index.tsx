@@ -3,7 +3,7 @@ import { MissionBackground } from "@/components/portfolio/Background";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { LiveAnalytics, Dashboards } from "@/components/portfolio/Analytics";
-import { About, Skills, SkillsEvidence, Projects, Experience, Blog, Contact, Footer } from "@/components/portfolio/Sections";
+import { About, QuickFacts, Skills, SkillsEvidence, Projects, Experience, Blog, Contact, Footer } from "@/components/portfolio/Sections";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,6 +24,7 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+        <QuickFacts />
         <About />
         <LiveAnalytics />
         <Skills />
