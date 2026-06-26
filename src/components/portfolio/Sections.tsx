@@ -86,6 +86,52 @@ export function About() {
   );
 }
 
+/* ============ Recruiter Quick Facts ============ */
+const quickFactsData: { label: string; value: string; sub?: string }[] = [
+  { label: "Target Role", value: "Data Analyst", sub: "BI · Analytics · ML" },
+  { label: "Experience", value: "6+ years", sub: "Full-time analytics" },
+  { label: "Internship Experience", value: "2 internships", sub: "Fintech · E-commerce" },
+  { label: "Previous Roles", value: "Analyst II → Senior", sub: "Apex · Northwind" },
+  { label: "Core Skills", value: "SQL · Python · Stats", sub: "Modeling · Forecasting" },
+  { label: "Tools", value: "Power BI · Tableau", sub: "Excel · dbt · Airflow" },
+  { label: "Availability", value: "2 weeks notice", sub: "Remote · Hybrid · Onsite" },
+  { label: "Status", value: "Open to Work", sub: "Full-time · Contract", isStatus: true } as never,
+];
+
+export function QuickFacts() {
+  return (
+    <section id="quick-facts" className="relative px-5 py-16 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeading
+          eyebrow="RECRUITER BRIEF"
+          title="Quick Facts"
+          subtitle="Everything a hiring team needs to evaluate fit — in five seconds."
+        />
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {quickFactsData.map((f) => {
+            const isStatus = (f as { isStatus?: boolean }).isStatus;
+            return (
+              <div
+                key={f.label}
+                className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-white/20"
+              >
+                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                  {isStatus && <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />}
+                  {f.label}
+                </div>
+                <div className="mt-2 text-sm font-semibold text-white sm:text-[15px]">{f.value}</div>
+                {f.sub && (
+                  <div className="mt-1 text-[11px] text-white/50">{f.sub}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ============ Skills (telemetry bars) ============ */
 const skills = [
   { n: "SQL", v: 95, c: "#FF1801" },
