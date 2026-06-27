@@ -34,31 +34,32 @@ export function Navbar() {
       className="fixed inset-x-0 top-4 z-50 flex justify-center px-3"
     >
       <nav
-        className={`glass-strong flex w-full max-w-6xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 transition-all duration-500 ${
-          scrolled ? "glow-ferrari border-[#FF1801]/30" : ""
+        className={`glass-strong flex w-full max-w-6xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 transition-[border-color,box-shadow] duration-300 ${
+          scrolled ? "border-white/15" : "border-white/10"
         }`}
       >
-        <a href="#home" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF1801] to-[#7a0a00] text-xs font-display font-black text-white shadow-[0_0_20px_rgba(255,24,1,0.5)]">
+        <a href="#home" className="flex items-center gap-2.5">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF1801] to-[#7a0a00] text-xs font-display font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_8px_rgba(0,0,0,0.4)]">
             DA
           </span>
-          <span className="font-display text-sm font-bold tracking-widest text-white">
+          <span className="font-display text-sm font-bold tracking-[0.18em] text-white">
             MISSION<span className="text-ferrari">.</span>CTRL
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {items.map((it) => (
             <li key={it.id}>
               <a
                 href={`#${it.id}`}
-                className="relative rounded-md px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-white/70 transition-colors hover:text-white after:absolute after:left-3 after:right-3 after:bottom-1 after:h-px after:scale-x-0 after:bg-ferrari after:transition-transform hover:after:scale-x-100"
+                className="relative rounded-md px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65 transition-colors hover:text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-px after:scale-x-0 after:bg-white/60 after:transition-transform hover:after:scale-x-100"
               >
                 {it.label}
               </a>
             </li>
           ))}
         </ul>
+
 
         <div className="flex items-center gap-2">
           <a
