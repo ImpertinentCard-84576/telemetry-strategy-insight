@@ -105,20 +105,37 @@
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
     font-feature-settings: "ss01", "cv11";
+    font-size: 15.5px;
   }
   h1, h2, h3, h4, h5 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
     font-feature-settings: "ss01";
+    color: rgb(255 255 255 / 0.96);
   }
-  h1 { letter-spacing: -0.038em; line-height: 1.02; }
-  h2 { letter-spacing: -0.028em; line-height: 1.08; }
-  h3 { letter-spacing: -0.02em; line-height: 1.18; }
-  p { letter-spacing: -0.005em; line-height: 1.65; }
+  h1 { letter-spacing: -0.038em; line-height: 1.04; }
+  h2 { letter-spacing: -0.028em; line-height: 1.1; }
+  h3 { letter-spacing: -0.018em; line-height: 1.22; }
+  p { letter-spacing: -0.003em; line-height: 1.68; }
   .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
   .font-mono { font-family: var(--font-mono); font-feature-settings: "zero", "ss01"; letter-spacing: 0.02em; }
   ::selection { background: rgba(255,24,1,0.35); color: #fff; }
+
+  /* Calmer, consistent interactive transitions */
+  a, button {
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease,
+                transform 220ms cubic-bezier(0.16,1,0.3,1), box-shadow 240ms ease, opacity 200ms ease;
+  }
+
+  /* Comfortable reading width for body copy */
+  .prose-readable { max-width: 68ch; }
+
+  /* Ensure comfortable tap targets on small screens */
+  @media (max-width: 640px) {
+    a[class*="rounded-"], button { min-height: 40px; }
+  }
 }
+
 
 /* ============ Backgrounds ============ */
 @utility bg-carbon {
