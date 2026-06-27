@@ -87,11 +87,12 @@ export function Hero() {
           >
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_24px_-8px_rgba(255,24,1,0.55),0_2px_4px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_16px_40px_-10px_rgba(255,24,1,0.7),0_2px_6px_rgba(0,0,0,0.5)] active:translate-y-0 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_12px_-2px_rgba(255,24,1,0.35),0_2px_4px_rgba(0,0,0,0.35)] transition-[transform,box-shadow,background] duration-300 hover:-translate-y-0.5 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_8px_20px_-4px_rgba(255,24,1,0.45),0_2px_6px_rgba(0,0,0,0.4)] active:translate-y-0 active:scale-[0.99]"
             >
               View Projects
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
+
             <a
               href="#contact"
               className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
