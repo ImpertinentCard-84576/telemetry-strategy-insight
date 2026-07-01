@@ -178,24 +178,21 @@ export function QuickFacts() {
           subtitle="Everything a hiring team needs to evaluate fit — in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {quickFactsData.map((f) => {
-            const isStatus = (f as { isStatus?: boolean }).isStatus;
-            return (
-              <div
-                key={f.label}
-                className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-white/20"
-              >
-                <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-                  {isStatus && <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />}
-                  {f.label}
-                </div>
-                <div className="mt-2 text-sm font-semibold text-white sm:text-[15px]">{f.value}</div>
-                {f.sub && (
-                  <div className="mt-1 text-[11px] text-white/50">{f.sub}</div>
-                )}
+          {quickFactsData.map((f) => (
+            <div
+              key={f.label}
+              className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-white/20"
+            >
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+                {f.isStatus && <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />}
+                {f.label}
               </div>
-            );
-          })}
+              <div className="mt-2 text-sm font-semibold text-white sm:text-[15px]">{f.value}</div>
+              {f.sub && (
+                <div className="mt-1 text-[11px] text-white/50">{f.sub}</div>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </section>
