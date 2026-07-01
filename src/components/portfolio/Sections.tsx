@@ -157,15 +157,15 @@ export function About() {
 }
 
 /* ============ Recruiter Quick Facts ============ */
-const quickFactsData: { label: string; value: string; sub?: string }[] = [
-  { label: "Target Role", value: "Data Analyst", sub: "BI · Analytics · ML" },
-  { label: "Experience", value: "6+ years", sub: "Full-time analytics" },
-  { label: "Internship Experience", value: "2 internships", sub: "Fintech · E-commerce" },
-  { label: "Previous Roles", value: "Analyst II → Senior", sub: "Apex · Northwind" },
-  { label: "Core Skills", value: "SQL · Python · Stats", sub: "Modeling · Forecasting" },
-  { label: "Tools", value: "Power BI · Tableau", sub: "Excel · dbt · Airflow" },
-  { label: "Availability", value: "2 weeks notice", sub: "Remote · Hybrid · Onsite" },
-  { label: "Status", value: "Open to Work", sub: "Full-time · Contract", isStatus: true } as never,
+const quickFactsData: { label: string; value: string; sub?: string; isStatus?: boolean }[] = [
+  { label: "Target Role", value: "Data Analyst", sub: "BI · Analytics · Reporting" },
+  { label: "Experience Level", value: "Fresher", sub: "Entry-level analyst" },
+  { label: "Internship", value: "7 Months", sub: "Data Analyst Intern" },
+  { label: "Previous Experience", value: "3 Years", sub: "Presentation Specialist" },
+  { label: "Core Skills", value: "SQL · Python · Power BI", sub: "Excel · Pandas · NumPy" },
+  { label: "Tools", value: "Excel · Power Query · DAX", sub: "Matplotlib · Jupyter" },
+  { label: "Availability", value: "Immediate", sub: "Remote · Hybrid · Onsite" },
+  { label: "Status", value: "Open to Work", sub: "Full-time opportunities", isStatus: true },
 ];
 
 export function QuickFacts() {
