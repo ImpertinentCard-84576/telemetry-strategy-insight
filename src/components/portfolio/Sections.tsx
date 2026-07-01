@@ -6,80 +6,150 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
 
-/* ============ About ============ */
+const careerProfile = [
+  { icon: Target, label: "Target Role", value: "Data Analyst" },
+  { icon: User, label: "Experience Level", value: "Fresher" },
+  { icon: Briefcase, label: "Internship", value: "7 Months — Data Analyst Intern" },
+  { icon: Briefcase, label: "Previous Experience", value: "3 Years — Presentation Specialist" },
+  { icon: Award, label: "Status", value: "Open to Full-Time Opportunities", highlight: true },
+];
+
+const technicalStack = [
+  { category: "Programming", accent: "#FF1801", items: ["Python", "SQL"] },
+  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "Excel"] },
+  { category: "Data Analysis", accent: "#3B82F6", items: ["Pandas", "NumPy"] },
+  { category: "Visualization", accent: "#00FF88", items: ["Power BI", "Matplotlib"] },
+];
+
+const coreCapabilities = [
+  "Data Cleaning",
+  "Exploratory Data Analysis",
+  "Dashboard Development",
+  "KPI Reporting",
+  "Data Visualization",
+  "Business Reporting",
+  "SQL Query Writing",
+  "Power Query",
+  "DAX",
+];
+
+const portfolioSummary = [
+  { icon: Trophy, label: "Projects Completed", value: "—" },
+  { icon: BarChart3, label: "Dashboards Created", value: "—" },
+  { icon: Database, label: "SQL Practice Projects", value: "—" },
+  { icon: Table, label: "Excel Analysis Projects", value: "—" },
+  { icon: Briefcase, label: "Business Case Studies", value: "—" },
+];
+
 export function About() {
   return (
     <section id="about" className="relative px-5 py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow="DRIVER PROFILE" title="About the Engineer" />
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="glass lg:col-span-2 p-6 sm:p-8">
-            <p className="text-base leading-relaxed text-white/80 sm:text-lg">
-              I'm a Data Analyst with a Formula 1 mindset — every decision is a millisecond,
-              every dataset a strategic asset. I build production-grade pipelines, ship
-              executive dashboards that ship revenue, and translate noisy telemetry into
-              clear, defensible business strategy.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">
-              From SQL warehouses to ML forecasting, I work across the full analytics stack —
-              architecting data models, designing visual systems, and partnering with
-              executives to turn information into competitive advantage.
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {[
-                { l: "Experience", v: "6+ yrs" },
-                { l: "Industries", v: "8" },
-                { l: "Stakeholders", v: "120+" },
-                { l: "Models Shipped", v: "40+" },
-              ].map((s) => (
-                <div key={s.l} className="rounded-xl border border-white/10 bg-white/5 p-4">
-                  <div className="font-display text-xl font-bold text-white">{s.v}</div>
-                  <div className="mt-1 text-[11px] uppercase tracking-widest text-white/50">{s.l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="glass flex flex-col p-6">
+        <SectionHeading
+          eyebrow="DRIVER PROFILE"
+          title="Analytics Profile"
+          subtitle="Professional summary and technical foundation for entry-level Data Analyst roles."
+        />
+
+        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {/* Career Profile */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+            className="glass flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+          >
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-ferrari">
-              <User className="h-3.5 w-3.5" /> Recruiter Snapshot
+              <User className="h-3.5 w-3.5" /> Career Profile
             </div>
-            <ul className="mt-5 space-y-4 text-sm text-white/80">
-              {[
-                { i: MapPin, l: "Location", v: "Remote · Worldwide" },
-                { i: Briefcase, l: "Role", v: "Senior Data Analyst" },
-                { i: GraduationCap, l: "Education", v: "MSc Data Science" },
-                { i: Mail, l: "Email", v: "hello@missionctrl.io" },
-              ].map(({ i: Icon, l, v }) => (
-                <li key={l} className="flex items-center gap-3 border-b border-white/5 pb-3 last:border-0">
-                  <Icon className="h-4 w-4 shrink-0 text-telemetry" />
+            <ul className="mt-5 flex-1 space-y-3">
+              {careerProfile.map(({ icon: Icon, label, value, highlight }) => (
+                <li key={label} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                  <div className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 ${highlight ? "text-[#00FF88]" : "text-telemetry"}`}>
+                    <Icon className="h-3.5 w-3.5" />
+                  </div>
                   <div className="min-w-0">
-                    <div className="text-[11px] uppercase tracking-widest text-white/40">{l}</div>
-                    <div className="truncate text-white">{v}</div>
+                    <div className="text-[10px] uppercase tracking-widest text-white/45">{label}</div>
+                    <div className={`mt-0.5 text-sm font-medium leading-snug ${highlight ? "text-[#00FF88]" : "text-white"}`}>{value}</div>
                   </div>
                 </li>
               ))}
             </ul>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <a
-                href="#"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-[#0A66C2]/50 hover:text-white"
-              >
-                <Linkedin className="h-4 w-4 text-[#0A66C2]" /> LinkedIn
-              </a>
-              <a
-                href="#"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/25 hover:text-white"
-              >
-                <Github className="h-4 w-4" /> GitHub
-              </a>
+          </motion.div>
+
+          {/* Technical Stack */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="glass flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+          >
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-telemetry">
+              <Database className="h-3.5 w-3.5" /> Technical Stack
             </div>
-            <a
-              href="#"
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_8px_20px_-10px_rgba(255,24,1,0.5)] transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <Download className="h-3.5 w-3.5" /> Download Resume
-            </a>
-          </div>
+            <div className="mt-5 flex-1 space-y-4">
+              {technicalStack.map((g) => (
+                <div key={g.category}>
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: g.accent }} />
+                    <h3 className="text-[11px] font-semibold uppercase tracking-widest text-white/70">{g.category}</h3>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {g.items.map((item) => (
+                      <span key={item} className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[12px] font-medium text-white/80">
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Core Capabilities */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="glass flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+          >
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00FF88]">
+              <Target className="h-3.5 w-3.5" /> Core Capabilities
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {coreCapabilities.map((cap) => (
+                <span key={cap} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[12px] font-medium text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.08]">
+                  <span className="h-1 w-1 rounded-full bg-[#00FF88]" />
+                  {cap}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Portfolio Summary */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.15 }}
+            className="glass flex flex-col p-5 lg:col-span-3 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+          >
+            <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/60">
+              <BarChart3 className="h-3.5 w-3.5" /> Portfolio Summary
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {portfolioSummary.map(({ icon: Icon, label, value }) => (
+                <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/20">
+                  <Icon className="h-4 w-4 text-ferrari" />
+                  <div className="mt-2 font-display text-xl font-bold text-white tabular-nums">{value}</div>
+                  <div className="mt-1 text-[10px] uppercase tracking-widest text-white/50">{label}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
