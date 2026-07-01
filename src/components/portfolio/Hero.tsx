@@ -3,15 +3,15 @@ import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "luc
 import profileImg from "@/assets/profile.jpg";
 
 const quickFacts = [
-  { label: "Role", value: "Senior Data Analyst" },
-  { label: "Experience", value: "6+ years" },
+  { label: "Role", value: "Data Analyst" },
+  { label: "Experience", value: "Fresher" },
   { label: "Location", value: "Remote / Worldwide" },
-  { label: "Focus", value: "BI · ML · Strategy" },
+  { label: "Focus", value: "BI · Reporting · EDA" },
 ];
 
 const techs = [
-  "SQL", "Python", "Power BI", "Tableau", "Excel",
-  "Machine Learning", "Statistics", "Data Visualization",
+  "SQL", "Python", "Power BI", "Excel",
+  "Pandas", "NumPy", "Data Visualization", "DAX",
 ];
 
 export function Hero() {
