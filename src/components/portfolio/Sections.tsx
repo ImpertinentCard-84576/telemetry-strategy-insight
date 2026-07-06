@@ -363,6 +363,8 @@ const projects: Project[] = [
     accent: "#FF1801",
     g: "linear-gradient(135deg,#FF1801,#7a0a00)",
     viz: "line",
+    featured: true,
+    headline: "Saved $2.4M in inventory at 96.9% forecast accuracy",
   },
   {
     t: "Executive Sales Dashboard",
