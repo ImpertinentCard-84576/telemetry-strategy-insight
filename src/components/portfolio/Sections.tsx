@@ -421,6 +421,7 @@ const projects: Project[] = [
     accent: "#00FF88",
     g: "linear-gradient(135deg,#00FF88,#0a5a3a)",
     viz: "scatter",
+    headline: "Reduced late shipments by 22% across 40 distribution centers",
   },
 ];
 
