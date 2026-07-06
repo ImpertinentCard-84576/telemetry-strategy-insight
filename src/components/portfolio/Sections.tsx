@@ -341,6 +341,8 @@ type Project = {
   accent: string;
   g: string;
   viz: "line" | "bar" | "area" | "scatter";
+  featured?: boolean;
+  headline?: string;
 };
 
 const projects: Project[] = [
@@ -361,6 +363,8 @@ const projects: Project[] = [
     accent: "#FF1801",
     g: "linear-gradient(135deg,#FF1801,#7a0a00)",
     viz: "line",
+    featured: true,
+    headline: "Saved $2.4M in inventory at 96.9% forecast accuracy",
   },
   {
     t: "Executive Sales Dashboard",
@@ -379,6 +383,7 @@ const projects: Project[] = [
     accent: "#00E5FF",
     g: "linear-gradient(135deg,#00E5FF,#0a4a5a)",
     viz: "bar",
+    headline: "Cut executive reporting time by 87% across 9 business units",
   },
   {
     t: "Customer Churn ML",
@@ -397,6 +402,7 @@ const projects: Project[] = [
     accent: "#3B82F6",
     g: "linear-gradient(135deg,#3B82F6,#1a3a7a)",
     viz: "area",
+    headline: "Retained $1.2M ARR with a 0.91 ROC-AUC churn classifier",
   },
   {
     t: "Supply Chain Telemetry",
@@ -415,6 +421,7 @@ const projects: Project[] = [
     accent: "#00FF88",
     g: "linear-gradient(135deg,#00FF88,#0a5a3a)",
     viz: "scatter",
+    headline: "Reduced late shipments by 22% across 40 distribution centers",
   },
 ];
 
@@ -440,7 +447,7 @@ export function Projects() {
             </div>
           ))}
         </div>
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {projects.map((p, i) => (
             <motion.article
               key={p.t}
@@ -448,13 +455,21 @@ export function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className="glass group flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]"
+              className={`glass group relative flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${p.featured ? "lg:col-span-2" : ""}`}
               style={{ "--project-accent": p.accent } as React.CSSProperties}
             >
-              {/* Dashboard preview */}
-              <div className="relative p-2.5">
+              {p.featured && (
                 <div
-                  className="relative aspect-[16/10] w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-14px_rgba(0,0,0,0.75)]"
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px"
+                  style={{ background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)` }}
+                />
+              )}
+              <div className={p.featured ? "flex flex-col lg:flex-row" : "contents"}>
+              {/* Dashboard preview */}
+              <div className={`relative p-2.5 ${p.featured ? "lg:w-1/2 lg:shrink-0" : ""}`}>
+                <div
+                  className={`relative w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-14px_rgba(0,0,0,0.75)] ${p.featured ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]" : "aspect-[16/10]"}`}
                   style={{ background: p.g }}
                 >
                   <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
@@ -462,39 +477,62 @@ export function Projects() {
                   </div>
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
                   {/* Top chrome */}
-                  <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between">
+                  <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 rounded-md border border-white/15 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/90 backdrop-blur">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]/80" />
                       {p.domain}
                     </div>
-                    <div className="rounded-md border border-white/15 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/60 backdrop-blur">
-                      Case {String(i + 1).padStart(2, "0")}
+                    <div className="flex items-center gap-1.5">
+                      {p.featured && (
+                        <div
+                          className="rounded-md border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest backdrop-blur"
+                          style={{
+                            borderColor: `${p.accent}66`,
+                            background: `${p.accent}1f`,
+                            color: p.accent,
+                          }}
+                        >
+                          ★ Featured
+                        </div>
+                      )}
+                      <div className="rounded-md border border-white/15 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/60 backdrop-blur">
+                        Case {String(i + 1).padStart(2, "0")}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Body */}
-              <div className="flex flex-1 flex-col px-6 pb-6 pt-1">
+              <div className={`flex flex-1 flex-col px-6 pb-6 pt-1 ${p.featured ? "lg:pt-5" : ""}`}>
                 {/* Title */}
                 <div>
                   <h3 className="font-display text-xl font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[var(--project-accent)]">
                     {p.t}
                   </h3>
                   <p className="mt-1 text-sm leading-snug text-white/55">{p.tagline}</p>
+                  {p.headline && (
+                    <p
+                      className="mt-3 rounded-lg border-l-2 bg-white/[0.02] px-3 py-2 text-sm font-medium leading-snug text-white/85"
+                      style={{ borderColor: p.accent }}
+                    >
+                      {p.headline}
+                    </p>
+                  )}
                 </div>
 
                 {/* Impact */}
                 <div className="mt-5">
                   <SectionLabel icon={Trophy} label="Business Impact" />
                   <div className="mt-2.5 grid grid-cols-3 gap-2">
-                    {p.impact.map((k) => (
+                    {p.impact.map((k, ki) => (
                       <div
                         key={k.l}
-                        className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                        className={`rounded-lg border px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${ki === 0 ? "" : "border-white/10 bg-white/[0.03]"}`}
+                        style={ki === 0 ? { borderColor: `${p.accent}55`, background: `${p.accent}12` } : undefined}
                       >
                         <div
-                          className="font-display text-lg font-black tabular-nums leading-none"
+                          className={`font-display font-black tabular-nums leading-none ${ki === 0 ? "text-xl" : "text-lg"}`}
                           style={{ color: p.accent }}
                         >
                           {k.v}
@@ -506,6 +544,7 @@ export function Projects() {
                     ))}
                   </div>
                 </div>
+
 
                 {/* Business case */}
                 <div className="mt-5 border-t border-white/5 pt-5">
@@ -554,6 +593,7 @@ export function Projects() {
                     Case Study <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
+              </div>
               </div>
             </motion.article>
           ))}
