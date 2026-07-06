@@ -402,6 +402,7 @@ const projects: Project[] = [
     accent: "#3B82F6",
     g: "linear-gradient(135deg,#3B82F6,#1a3a7a)",
     viz: "area",
+    headline: "Retained $1.2M ARR with a 0.91 ROC-AUC churn classifier",
   },
   {
     t: "Supply Chain Telemetry",
