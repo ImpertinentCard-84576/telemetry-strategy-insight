@@ -383,6 +383,7 @@ const projects: Project[] = [
     accent: "#00E5FF",
     g: "linear-gradient(135deg,#00E5FF,#0a4a5a)",
     viz: "bar",
+    headline: "Cut executive reporting time by 87% across 9 business units",
   },
   {
     t: "Customer Churn ML",
