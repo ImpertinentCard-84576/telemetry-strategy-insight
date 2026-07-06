@@ -594,6 +594,7 @@ export function Projects() {
                   </a>
                 </div>
               </div>
+              </div>
             </motion.article>
           ))}
         </div>
