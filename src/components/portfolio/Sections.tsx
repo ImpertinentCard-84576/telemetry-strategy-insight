@@ -341,6 +341,8 @@ type Project = {
   accent: string;
   g: string;
   viz: "line" | "bar" | "area" | "scatter";
+  featured?: boolean;
+  headline?: string;
 };
 
 const projects: Project[] = [
