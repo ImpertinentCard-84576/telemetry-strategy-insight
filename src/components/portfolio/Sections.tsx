@@ -798,14 +798,61 @@ export function Blog() {
 }
 
 /* ============ Contact ============ */
-const contactChannels = [
-  { icon: Mail, label: "Email", value: "hello@missionctrl.io", href: "mailto:hello@missionctrl.io" },
-  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/missionctrl", href: "#" },
-  { icon: Github, label: "GitHub", value: "github.com/missionctrl", href: "#" },
-  { icon: Download, label: "Resume", value: "Download PDF", href: "#contact" },
+const EMAIL = "hello@missionctrl.io";
+
+const contactChannels: {
+  icon: typeof Mail; label: string; value: string; href: string; download?: string; external?: boolean;
+}[] = [
+  { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/missionctrl", href: "https://www.linkedin.com/", external: true },
+  { icon: Github, label: "GitHub", value: "github.com/missionctrl", href: "https://github.com/", external: true },
+  { icon: Download, label: "Resume", value: "Download PDF", href: "/resume.pdf", download: "Resume.pdf" },
 ];
 
+type FormStatus = "idle" | "submitting" | "success" | "error";
+
 export function Contact() {
+  const [values, setValues] = useState({ name: "", email: "", subject: "", message: "" });
+  const [errors, setErrors] = useState<Partial<Record<keyof typeof values, string>>>({});
+  const [status, setStatus] = useState<FormStatus>("idle");
+
+  const update = (k: keyof typeof values) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    if (errors[k]) setErrors((prev) => ({ ...prev, [k]: undefined }));
+  };
+
+  const validate = () => {
+    const next: Partial<Record<keyof typeof values, string>> = {};
+    if (!values.name.trim()) next.name = "Please enter your name.";
+    if (!values.email.trim()) next.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = "Enter a valid email address.";
+    if (!values.message.trim()) next.message = "Please write a short message.";
+    else if (values.message.trim().length < 10) next.message = "Message should be at least 10 characters.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "submitting") return;
+    if (!validate()) return;
+    setStatus("submitting");
+    try {
+      const subject = encodeURIComponent(values.subject.trim() || `Message from ${values.name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`
+      );
+      // Open the user's mail client as a reliable, dependency-free transport.
+      window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+      setTimeout(() => {
+        setStatus("success");
+        setValues({ name: "", email: "", subject: "", message: "" });
+      }, 400);
+    } catch {
+      setStatus("error");
+    }
+  };
+
   return (
     <section id="contact" className="relative px-5 py-20 lg:px-8">
       <div className="mx-auto max-w-4xl">
@@ -822,6 +869,8 @@ export function Contact() {
               <motion.a
                 key={c.label}
                 href={c.href}
+                {...(c.download ? { download: c.download } : {})}
+                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -843,27 +892,52 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSubmit}
+          noValidate
           className="glass-strong mt-8 grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 sm:p-8"
         >
-          <Field label="Name" placeholder="Lewis Hamilton" />
-          <Field label="Email" type="email" placeholder="you@team.com" />
-          <Field label="Subject" placeholder="Strategy debrief" className="sm:col-span-2" />
+          <Field label="Name" name="name" required value={values.name} onChange={update("name")} error={errors.name} placeholder="Lewis Hamilton" />
+          <Field label="Email" name="email" type="email" required value={values.email} onChange={update("email")} error={errors.email} placeholder="you@team.com" />
+          <Field label="Subject" name="subject" value={values.subject} onChange={update("subject")} placeholder="Strategy debrief" className="sm:col-span-2" />
           <div className="sm:col-span-2">
-            <label className="font-mono text-[11px] uppercase tracking-widest text-white/50">Message</label>
+            <label htmlFor="message" className="font-mono text-[11px] uppercase tracking-widest text-white/50">
+              Message <span className="text-ferrari">*</span>
+            </label>
             <textarea
+              id="message"
+              name="message"
               rows={5}
+              required
+              value={values.message}
+              onChange={update("message")}
+              aria-invalid={!!errors.message}
               placeholder="Tell me about the race you're trying to win…"
-              className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#FF1801]/60 focus:bg-white/10 focus:shadow-[0_0_30px_rgba(255,24,1,0.2)]"
+              className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+                errors.message ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_30px_rgba(255,24,1,0.2)]"
+              }`}
             />
+            {errors.message && (
+              <p className="mt-1.5 text-xs text-ferrari" role="alert">{errors.message}</p>
+            )}
           </div>
-          <div className="sm:col-span-2 flex justify-end">
+          <div className="sm:col-span-2 flex flex-wrap items-center justify-end gap-4">
+            {status === "success" && (
+              <p className="mr-auto text-xs font-medium text-[#00FF88]" role="status">
+                Message ready in your mail client — thanks for reaching out.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="mr-auto text-xs font-medium text-ferrari" role="alert">
+                Something went wrong. Please email {EMAIL} directly.
+              </p>
+            )}
             <button
               type="submit"
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-10px_rgba(255,24,1,0.55)] transition-all duration-300 hover:-translate-y-0.5"
+              disabled={status === "submitting"}
+              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-10px_rgba(255,24,1,0.55)] transition-all duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
             >
-              <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              Send Message
+              <Send className={`h-4 w-4 transition-transform ${status === "submitting" ? "animate-pulse" : "group-hover:translate-x-0.5"}`} />
+              {status === "submitting" ? "Sending…" : "Send Message"}
             </button>
           </div>
         </motion.form>
@@ -872,14 +946,24 @@ export function Contact() {
   );
 }
 
-function Field({ label, className = "", ...rest }: React.InputHTMLAttributes<HTMLInputElement> & { label: string; className?: string }) {
+function Field({
+  label, className = "", error, name, ...rest
+}: React.InputHTMLAttributes<HTMLInputElement> & { label: string; className?: string; error?: string; name: string }) {
   return (
     <div className={className}>
-      <label className="font-mono text-[11px] uppercase tracking-widest text-white/50">{label}</label>
+      <label htmlFor={name} className="font-mono text-[11px] uppercase tracking-widest text-white/50">
+        {label} {rest.required && <span className="text-ferrari">*</span>}
+      </label>
       <input
+        id={name}
+        name={name}
+        aria-invalid={!!error}
         {...rest}
-        className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:border-[#FF1801]/60 focus:bg-white/10 focus:shadow-[0_0_24px_rgba(255,24,1,0.2)]"
+        className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+          error ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_24px_rgba(255,24,1,0.2)]"
+        }`}
       />
+      {error && <p className="mt-1.5 text-xs text-ferrari" role="alert">{error}</p>}
     </div>
   );
 }
