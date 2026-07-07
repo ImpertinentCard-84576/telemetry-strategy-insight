@@ -63,7 +63,8 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href="/resume.pdf"
+            download="Resume.pdf"
             className="group hidden items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:bg-white/[0.08] hover:text-white sm:flex"
           >
             <Download className="h-3.5 w-3.5" />
