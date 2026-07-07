@@ -100,7 +100,8 @@ export function Hero() {
               Contact Me
             </a>
             <a
-              href="#contact"
+              href="/resume.pdf"
+              download="Resume.pdf"
               className="group inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
               aria-label="Download resume"
             >
