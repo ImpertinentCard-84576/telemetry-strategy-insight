@@ -716,8 +716,11 @@ export function Experience() {
           title="Experience & Milestones"
           subtitle="Career timeline · education · certifications · achievements."
         />
-        <div className="relative mt-12 pl-8 sm:pl-12">
-          <div className="absolute left-2 top-0 h-full w-px bg-gradient-to-b from-[#FF1801] via-[#00E5FF] to-transparent sm:left-4" />
+        <div className="relative mt-12 pl-10 sm:pl-14">
+          {/* Vertical rail — centered under icons (icon w-6, centered at 12px from its box).
+              pl-10 = 40px content edge; icon left-[-28px] => icon-left = 12px absolute; center = 24px.
+              sm:pl-14 = 56px; icon-left sm:-left-[38px] => 18px absolute; center = 30px. */}
+          <div className="absolute left-[24px] top-2 bottom-2 w-px bg-gradient-to-b from-[#FF1801] via-[#00E5FF] to-transparent sm:left-[30px]" />
           {timeline.map((t, i) => {
             const Icon = t.i;
             return (
@@ -730,7 +733,7 @@ export function Experience() {
                 className="relative mb-8 last:mb-0"
               >
                 <div
-                  className="absolute -left-[26px] grid h-6 w-6 place-items-center rounded-full border-2 bg-[#0a0a0a] sm:-left-[34px]"
+                  className="absolute top-1 -left-[28px] grid h-6 w-6 place-items-center rounded-full border-2 bg-[#0a0a0a] sm:-left-[38px]"
                   style={{ borderColor: t.c, boxShadow: `0 0 16px ${t.c}88` }}
                 >
                   <Icon className="h-3 w-3" style={{ color: t.c }} />
@@ -744,7 +747,7 @@ export function Experience() {
                     <span className="text-xs text-white/60">{t.o}</span>
                   </div>
                   <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
-                  <p className="mt-2 text-sm text-white/65">{t.d}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{t.d}</p>
                 </div>
               </motion.div>
             );
