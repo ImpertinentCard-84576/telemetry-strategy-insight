@@ -981,16 +981,18 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {[
-            { i: Linkedin, l: "LinkedIn", href: "#" },
-            { i: Github, l: "GitHub", href: "#" },
-            { i: Twitter, l: "X", href: "#" },
+            { i: Linkedin, l: "LinkedIn", href: "https://www.linkedin.com/", external: true },
+            { i: Github, l: "GitHub", href: "https://github.com/", external: true },
+            { i: Twitter, l: "X", href: "https://x.com/", external: true },
             { i: Mail, l: "Email", href: "mailto:hello@missionctrl.io" },
-            { i: Download, l: "Resume", href: "#contact" },
-          ].map(({ i: Icon, l, href }) => (
+            { i: Download, l: "Resume", href: "/resume.pdf", download: "Resume.pdf" },
+          ].map(({ i: Icon, l, href, external, download }) => (
             <a
               key={l}
               href={href}
               aria-label={l}
+              {...(download ? { download } : {})}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
             >
               <Icon className="h-3.5 w-3.5" />
