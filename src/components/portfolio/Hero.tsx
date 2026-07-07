@@ -54,20 +54,11 @@ export function Hero() {
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-white">
               [Your Name]
             </h1>
-            <p className="max-w-xl text-lg leading-relaxed text-white/80 sm:text-xl">
-              Turning data into clear business decisions with SQL, Python, Power BI, and Excel.
+            <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
+              Data Analyst specializing in <span className="text-white">SQL, Python, Power BI, and Excel</span>.
+              I clean messy data, build clear dashboards, and turn numbers into business insights teams can act on.
             </p>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/60"
-          >
-            I support product, finance, and operations teams by cleaning data, building dashboards,
-            and delivering reports that translate into better decisions.
-          </motion.p>
 
           {/* Quick facts */}
           <motion.div
