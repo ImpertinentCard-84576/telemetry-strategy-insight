@@ -785,25 +785,24 @@ export function Blog() {
         <SectionHeading eyebrow="DEBRIEF" title="Field Notes & Articles" />
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {posts.map((p, i) => (
-            <motion.a
+            <motion.div
               key={p.t}
-              href="#"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="glass group block p-5 transition-all hover:-translate-y-1 hover:border-[#00E5FF]/40 hover:shadow-[0_0_30px_rgba(0,229,255,0.18)]"
+              className="glass block p-5"
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-telemetry">Article {i + 1}</span>
                 <span className="text-[10px] text-white/40">{p.r} read</span>
               </div>
-              <h3 className="mt-3 font-display text-base font-bold text-white group-hover:text-telemetry">{p.t}</h3>
+              <h3 className="mt-3 font-display text-base font-bold text-white">{p.t}</h3>
               <p className="mt-2 text-sm text-white/60">{p.d}</p>
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-white/80">
-                Read more <ExternalLink className="h-3 w-3" />
+              <span className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white/50">
+                Coming soon
               </span>
-            </motion.a>
+            </motion.div>
           ))}
         </div>
       </div>
