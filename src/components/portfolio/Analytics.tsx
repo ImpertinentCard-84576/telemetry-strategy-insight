@@ -223,6 +223,8 @@ const tipStyle: React.CSSProperties = {
   fontSize: 12,
   color: "white",
 };
+const tipItemStyle: React.CSSProperties = { color: "white" };
+const tipLabelStyle: React.CSSProperties = { color: "rgba(255,255,255,0.6)" };
 
 function ChartCard({
   children, title, badge, badgeColor, className = "",
