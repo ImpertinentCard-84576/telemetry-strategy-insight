@@ -716,42 +716,43 @@ export function Experience() {
           title="Experience & Milestones"
           subtitle="Career timeline · education · certifications · achievements."
         />
-        <div className="relative mt-12 pl-10 sm:pl-14">
-          {/* Vertical rail — centered under icons (icon w-6, centered at 12px from its box).
-              pl-10 = 40px content edge; icon left-[-28px] => icon-left = 12px absolute; center = 24px.
-              sm:pl-14 = 56px; icon-left sm:-left-[38px] => 18px absolute; center = 30px. */}
-          <div className="absolute left-[24px] top-2 bottom-2 w-px bg-gradient-to-b from-[#FF1801] via-[#00E5FF] to-transparent sm:left-[30px]" />
-          {timeline.map((t, i) => {
-            const Icon = t.i;
-            return (
-              <motion.div
-                key={t.t + i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="relative mb-8 last:mb-0"
-              >
-                <div
-                  className="absolute top-1 -left-[28px] grid h-6 w-6 place-items-center rounded-full border-2 bg-[#0a0a0a] sm:-left-[38px]"
-                  style={{ borderColor: t.c, boxShadow: `0 0 16px ${t.c}88` }}
+        <div className="relative mt-12">
+          {/* Vertical rail — sits at x=12px (center of the 24px icon column) */}
+          <div className="absolute left-3 top-3 bottom-3 w-px bg-gradient-to-b from-[#FF1801] via-[#00E5FF] to-transparent" aria-hidden />
+          <ul className="space-y-8">
+            {timeline.map((t, i) => {
+              const Icon = t.i;
+              return (
+                <motion.li
+                  key={t.t + i}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className="relative flex items-start gap-5 pl-10 sm:pl-12"
                 >
-                  <Icon className="h-3 w-3" style={{ color: t.c }} />
-                </div>
-                <div className="glass p-5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: t.c }}>
-                      {t.y}
-                    </span>
-                    <span className="text-[11px] text-white/40">·</span>
-                    <span className="text-xs text-white/60">{t.o}</span>
+                  {/* Icon — absolutely positioned so its 24px width sits on x=0..24 (center=12) matching the rail */}
+                  <div
+                    className="absolute left-0 top-1 grid h-6 w-6 place-items-center rounded-full border-2 bg-[#0a0a0a]"
+                    style={{ borderColor: t.c, boxShadow: `0 0 16px ${t.c}88` }}
+                  >
+                    <Icon className="h-3 w-3" style={{ color: t.c }} />
                   </div>
-                  <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{t.d}</p>
-                </div>
-              </motion.div>
-            );
-          })}
+                  <div className="glass w-full p-5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: t.c }}>
+                        {t.y}
+                      </span>
+                      <span className="text-[11px] text-white/40">·</span>
+                      <span className="text-xs text-white/60">{t.o}</span>
+                    </div>
+                    <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-white/65">{t.d}</p>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
