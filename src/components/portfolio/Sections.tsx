@@ -602,7 +602,8 @@ export function Projects() {
               </div>
               </div>
             </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
