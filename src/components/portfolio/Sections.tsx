@@ -448,14 +448,20 @@ export function Projects() {
           ))}
         </div>
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-          {projects.map((p, i) => (
+          {projects.map((p, i) => {
+            // Featured cards or orphan last card should span both columns to avoid empty right space.
+            const regularCount = projects.filter((x) => !x.featured).length;
+            const isLastRegularOrphan =
+              !p.featured && i === projects.length - 1 && regularCount % 2 === 1;
+            const spanFull = p.featured || isLastRegularOrphan;
+            return (
             <motion.article
               key={p.t}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.06 }}
-              className={`glass group relative flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${p.featured ? "lg:col-span-2" : ""}`}
+              className={`glass group relative flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${spanFull ? "lg:col-span-2" : ""}`}
               style={{ "--project-accent": p.accent } as React.CSSProperties}
             >
               {p.featured && (
