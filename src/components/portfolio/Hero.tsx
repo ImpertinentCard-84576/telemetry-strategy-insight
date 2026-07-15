@@ -55,8 +55,10 @@ export function Hero() {
               [Your Name]
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
-              Data Analyst specializing in <span className="text-white">SQL, Python, Power BI, and Excel</span>.
-              I clean messy data, build clear dashboards, and turn numbers into business insights teams can act on.
+              Entry-level Data Analyst with hands-on experience in{" "}
+              <span className="text-white">SQL, Python, Power BI, and Excel</span>.
+              I transform raw data into clean dashboards, sharp reports, and business
+              insights teams can act on with confidence.
             </p>
           </motion.div>
 
