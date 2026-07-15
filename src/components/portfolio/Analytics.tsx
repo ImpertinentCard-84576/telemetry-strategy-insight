@@ -197,7 +197,8 @@ export function Dashboards() {
           <ChartCard title="Activity Heatmap" badge="7D" badgeColor="#00FF88">
             <div className="grid grid-cols-12 gap-1.5 p-2">
               {Array.from({ length: 84 }).map((_, i) => {
-                const v = Math.random();
+                // Deterministic pseudo-random so SSR and client render identically.
+                const v = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
                 const a = 0.1 + v * 0.85;
                 const c = v > 0.7 ? "0,229,255" : v > 0.4 ? "59,130,246" : "255,24,1";
                 return (
