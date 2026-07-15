@@ -145,7 +145,7 @@ export function Dashboards() {
                 <CartesianGrid stroke="rgba(255,255,255,0.05)" />
                 <XAxis dataKey="m" stroke="rgba(255,255,255,0.4)" fontSize={11} />
                 <YAxis stroke="rgba(255,255,255,0.4)" fontSize={11} />
-                <Tooltip contentStyle={tipStyle} />
+                <Tooltip contentStyle={tipStyle} itemStyle={tipItemStyle} labelStyle={tipLabelStyle} cursor={{ stroke: "rgba(255,255,255,0.15)" }} />
                 <Line type="monotone" dataKey="rev" stroke="#FF1801" strokeWidth={2.5} dot={false} />
                 <Line type="monotone" dataKey="pred" stroke="#00E5FF" strokeWidth={2} strokeDasharray="4 4" dot={false} />
               </LineChart>
@@ -175,7 +175,7 @@ export function Dashboards() {
                 <CartesianGrid stroke="rgba(255,255,255,0.05)" />
                 <XAxis dataKey="q" stroke="rgba(255,255,255,0.4)" fontSize={11} />
                 <YAxis stroke="rgba(255,255,255,0.4)" fontSize={11} />
-                <Tooltip contentStyle={tipStyle} />
+                <Tooltip contentStyle={tipStyle} itemStyle={tipItemStyle} labelStyle={tipLabelStyle} cursor={{ stroke: "rgba(255,255,255,0.15)" }} />
                 <Bar dataKey="v" fill="#00E5FF" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -188,7 +188,7 @@ export function Dashboards() {
                 <XAxis type="number" dataKey="x" stroke="rgba(255,255,255,0.4)" fontSize={11} />
                 <YAxis type="number" dataKey="y" stroke="rgba(255,255,255,0.4)" fontSize={11} />
                 <ZAxis type="number" dataKey="z" range={[40, 200]} />
-                <Tooltip contentStyle={tipStyle} />
+                <Tooltip contentStyle={tipStyle} itemStyle={tipItemStyle} labelStyle={tipLabelStyle} cursor={{ stroke: "rgba(255,255,255,0.15)" }} />
                 <Scatter data={scatter} fill="#3B82F6" />
               </ScatterChart>
             </ResponsiveContainer>
@@ -223,6 +223,8 @@ const tipStyle: React.CSSProperties = {
   fontSize: 12,
   color: "white",
 };
+const tipItemStyle: React.CSSProperties = { color: "white" };
+const tipLabelStyle: React.CSSProperties = { color: "rgba(255,255,255,0.6)" };
 
 function ChartCard({
   children, title, badge, badgeColor, className = "",
