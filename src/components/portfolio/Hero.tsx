@@ -15,9 +15,9 @@ const techs = [
 ];
 
 const socialLinks = [
-  { icon: Linkedin, label: "LinkedIn", href: "#", color: "hover:border-[#0A66C2]/50" },
-  { icon: Github, label: "GitHub", href: "#", color: "hover:border-white/25" },
-  { icon: Mail, label: "hello@missionctrl.io", href: "mailto:hello@missionctrl.io", color: "hover:border-ferrari/50" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/", color: "hover:border-[#0A66C2]/50", external: true },
+  { icon: Github, label: "GitHub", href: "https://github.com/", color: "hover:border-white/25", external: true },
+  { icon: Mail, label: "hello@missionctrl.io", href: "mailto:hello@missionctrl.io", color: "hover:border-ferrari/50", external: false },
 ];
 
 export function Hero() {
@@ -123,6 +123,7 @@ export function Hero() {
               <a
                 key={s.label}
                 href={s.href}
+                {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className={`inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/20 hover:text-white ${s.color}`}
               >
                 <s.icon className="h-4 w-4" />
