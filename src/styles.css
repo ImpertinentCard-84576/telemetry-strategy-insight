@@ -363,6 +363,25 @@ h1 { line-height: 1.02; }
 h2 { line-height: 1.08; }
 h3 { line-height: 1.15; }
 
+/* Perf: skip rendering work for below-the-fold sections until near viewport.
+   Uses content-visibility + a reserved intrinsic size to prevent CLS.
+   Excludes the hero (#home) so the LCP paints immediately. */
+main > section:not(#home) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
+}
+
+/* Promote drifting glows to their own layer to keep animations on the GPU */
+.animate-drift,
+.animate-spin-slow,
+.animate-spin-slower,
+.animate-spin-reverse,
+.animate-pulse-glow,
+.animate-ring-pulse {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
