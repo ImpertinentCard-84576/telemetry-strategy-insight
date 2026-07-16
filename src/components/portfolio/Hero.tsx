@@ -174,8 +174,12 @@ function ProfileCard() {
               alt="Data Analyst portrait"
               width={768}
               height={768}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
               className="h-full w-full rounded-full object-cover"
             />
+
           </div>
           {/* Subtle ring accent */}
           <div className="absolute -inset-1.5 rounded-full border border-ferrari/20" />
