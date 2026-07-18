@@ -38,7 +38,7 @@ export function Navbar() {
           scrolled ? "border-white/15" : "border-white/10"
         }`}
       >
-        <a href="#home" className="flex items-center gap-2.5">
+        <a href="#home" aria-label="Mission Control — go to top" className="flex items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF1801] to-[#7a0a00] text-xs font-display font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_8px_rgba(0,0,0,0.4)]">
             DA
           </span>
@@ -52,7 +52,7 @@ export function Navbar() {
             <li key={it.id}>
               <a
                 href={`#${it.id}`}
-                className="relative rounded-md px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/65 transition-colors hover:text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-px after:scale-x-0 after:bg-white/60 after:transition-transform hover:after:scale-x-100"
+                className="relative rounded-md px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-1 after:h-px after:scale-x-0 after:bg-white/60 after:transition-transform hover:after:scale-x-100"
               >
                 {it.label}
               </a>
@@ -72,8 +72,10 @@ export function Navbar() {
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 bg-white/5 text-white lg:hidden"
-            aria-label="Toggle menu"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-white/10 bg-white/5 text-white lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -82,6 +84,7 @@ export function Navbar() {
 
       {open && (
         <motion.div
+          id="mobile-nav"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="glass-strong absolute top-full mt-2 w-[calc(100%-1.5rem)] max-w-6xl rounded-2xl p-3 lg:hidden"
@@ -92,7 +95,7 @@ export function Navbar() {
                 <a
                   onClick={() => setOpen(false)}
                   href={`#${it.id}`}
-                  className="block rounded-lg px-3 py-2 text-xs uppercase tracking-wider text-white/80 hover:bg-white/5 hover:text-white"
+                  className="block rounded-lg px-3 py-2.5 text-xs uppercase tracking-wider text-white/85 hover:bg-white/5 hover:text-white"
                 >
                   {it.label}
                 </a>
