@@ -49,7 +49,7 @@ export function LiveAnalytics() {
         <SectionHeading
           eyebrow="LIVE TELEMETRY"
           title="Live Analytics Panel"
-          subtitle="Real-time performance metrics from the data engineering pit wall."
+          subtitle="Portfolio metrics at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
