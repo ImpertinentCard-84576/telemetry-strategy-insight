@@ -925,7 +925,7 @@ export function Contact() {
               onChange={update("message")}
               aria-invalid={!!errors.message}
               placeholder="Tell me about the race you're trying to win…"
-              className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+              className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
                 errors.message ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_30px_rgba(255,24,1,0.2)]"
               }`}
             />
@@ -972,7 +972,7 @@ function Field({
         name={name}
         aria-invalid={!!error}
         {...rest}
-        className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+        className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
           error ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_24px_rgba(255,24,1,0.2)]"
         }`}
       />
