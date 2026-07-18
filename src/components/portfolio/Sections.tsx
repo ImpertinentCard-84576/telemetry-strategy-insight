@@ -629,12 +629,12 @@ function CaseRow({
   icon: Icon, label, color, children,
 }: { icon: typeof Target; label: string; color: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[80px_1fr] items-start gap-3">
-      <dt className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-        <Icon className="h-3 w-3" style={{ color }} />
-        {label}
+    <div className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[80px_minmax(0,1fr)]">
+      <dt className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
+        <Icon className="h-3 w-3 shrink-0" style={{ color }} />
+        <span className="truncate">{label}</span>
       </dt>
-      <dd className="text-[13px] leading-snug text-white/75">{children}</dd>
+      <dd className="min-w-0 break-words text-[13px] leading-snug text-white/80">{children}</dd>
     </div>
   );
 }
