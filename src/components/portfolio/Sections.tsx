@@ -727,7 +727,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="STINT HISTORY"
           title="Experience & Milestones"
-          subtitle="Career timeline · education · certifications · achievements."
+          subtitle="Timeline, education, and certifications."
         />
         <div className="relative mt-12">
           {/* Vertical rail — sits at x=12px (center of the 24px icon column) */}
