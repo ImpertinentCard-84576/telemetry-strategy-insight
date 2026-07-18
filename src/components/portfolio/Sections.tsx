@@ -629,12 +629,12 @@ function CaseRow({
   icon: Icon, label, color, children,
 }: { icon: typeof Target; label: string; color: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[80px_1fr] items-start gap-3">
-      <dt className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
-        <Icon className="h-3 w-3" style={{ color }} />
-        {label}
+    <div className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[80px_minmax(0,1fr)]">
+      <dt className="flex items-center gap-1.5 pt-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
+        <Icon className="h-3 w-3 shrink-0" style={{ color }} />
+        <span className="truncate">{label}</span>
       </dt>
-      <dd className="text-[13px] leading-snug text-white/75">{children}</dd>
+      <dd className="min-w-0 break-words text-[13px] leading-snug text-white/80">{children}</dd>
     </div>
   );
 }
@@ -925,7 +925,7 @@ export function Contact() {
               onChange={update("message")}
               aria-invalid={!!errors.message}
               placeholder="Tell me about the race you're trying to win…"
-              className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+              className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
                 errors.message ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_30px_rgba(255,24,1,0.2)]"
               }`}
             />
@@ -972,7 +972,7 @@ function Field({
         name={name}
         aria-invalid={!!error}
         {...rest}
-        className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none transition-all focus:bg-white/10 ${
+        className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
           error ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_24px_rgba(255,24,1,0.2)]"
         }`}
       />
