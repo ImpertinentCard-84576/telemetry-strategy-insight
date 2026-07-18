@@ -55,10 +55,9 @@ export function Hero() {
               [Your Name]
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
-              Entry-level Data Analyst with hands-on experience in{" "}
+              Entry-level Data Analyst skilled in{" "}
               <span className="text-white">SQL, Python, Power BI, and Excel</span>.
-              I transform raw data into clean dashboards, sharp reports, and business
-              insights teams can act on with confidence.
+              I turn raw data into clean dashboards and clear business insights.
             </p>
           </motion.div>
 

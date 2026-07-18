@@ -48,7 +48,7 @@ export function About() {
         <SectionHeading
           eyebrow="DRIVER PROFILE"
           title="Analytics Profile"
-          subtitle="Professional summary and technical foundation for entry-level Data Analyst roles."
+          subtitle="Entry-level Data Analyst — profile, stack, and capability at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -175,7 +175,7 @@ export function QuickFacts() {
         <SectionHeading
           eyebrow="RECRUITER BRIEF"
           title="Quick Facts"
-          subtitle="Everything a hiring team needs to evaluate fit — in five seconds."
+          subtitle="Everything a hiring team needs to evaluate fit in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {quickFactsData.map((f) => (
@@ -216,7 +216,7 @@ export function Skills() {
         <SectionHeading
           eyebrow="CORE STACK"
           title="Skills by Discipline"
-          subtitle="Grouped by the practical work each tool delivers — not rated, but applied."
+          subtitle="Grouped by the work each tool delivers."
         />
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((g, i) => (
@@ -287,7 +287,7 @@ export function SkillsEvidence() {
         <SectionHeading
           eyebrow="TECHNICAL EVIDENCE"
           title="Skills Evidence"
-          subtitle="Demonstrated capabilities through the specific techniques, tools, and methods applied in production."
+          subtitle="Specific techniques and methods applied per tool."
         />
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {skillsEvidence.map((s, i) => {
@@ -727,7 +727,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="STINT HISTORY"
           title="Experience & Milestones"
-          subtitle="Career timeline · education · certifications · achievements."
+          subtitle="Timeline, education, and certifications."
         />
         <div className="relative mt-12">
           {/* Vertical rail — sits at x=12px (center of the 24px icon column) */}
@@ -872,7 +872,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="RADIO CHECK"
           title="Open the Comms"
-          subtitle="Have a project, role, or strategy challenge? Send a transmission or reach out directly."
+          subtitle="Available for full-time Data Analyst roles. Reply within 24 hours."
         />
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
