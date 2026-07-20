@@ -175,7 +175,7 @@ export function QuickFacts() {
         <SectionHeading
           eyebrow="RECRUITER BRIEF"
           title="Quick Facts"
-          subtitle="Everything a hiring team needs to evaluate fit in five seconds."
+          subtitle="Currently working as Associate — Data Analytics. Everything a hiring team needs in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {quickFactsData.map((f) => (
