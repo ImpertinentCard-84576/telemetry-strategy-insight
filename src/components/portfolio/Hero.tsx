@@ -39,7 +39,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/70"
           >
             <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
-            Available for Data & Analytics roles
+            Currently working as Associate — Data Analytics
           </motion.div>
 
           <motion.div
