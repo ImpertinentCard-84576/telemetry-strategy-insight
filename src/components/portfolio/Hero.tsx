@@ -3,8 +3,8 @@ import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "luc
 import profileImg from "@/assets/profile.jpg";
 
 const quickFacts = [
-  { label: "Role", value: "Data Analyst" },
-  { label: "Experience", value: "Fresher" },
+  { label: "Role", value: "Associate — Data Analytics" },
+  { label: "Status", value: "Full-Time" },
   { label: "Location", value: "Remote / Worldwide" },
   { label: "Focus", value: "BI · Reporting · EDA" },
 ];
