@@ -186,10 +186,10 @@ function ProfileCard() {
 
         <div className="mt-5 text-center">
           <h2 className="font-display text-lg font-semibold tracking-tight text-white">[Your Name]</h2>
-          <p className="mt-0.5 text-sm text-white/60">Data Analyst</p>
+          <p className="mt-0.5 text-sm text-white/60">Associate — Data Analytics</p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />
-            Open to opportunities
+            Currently full-time
           </div>
         </div>
       </div>
