@@ -708,10 +708,10 @@ function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string
 
 /* ============ Experience / Timeline ============ */
 const timeline = [
-  { y: "2024 — Now", t: "Senior Data Analyst", o: "Apex Analytics", i: Briefcase, c: "#FF1801",
-    d: "Leading data strategy for a $200M product portfolio. Built executive dashboards and ML revenue models." },
-  { y: "2022 — 2024", t: "Data Analyst II", o: "Northwind Group", i: Briefcase, c: "#00E5FF",
-    d: "Architected the central reporting warehouse. Cut weekly reporting cycles from 2 days to 90 minutes." },
+  { y: "Current", t: "Associate — Data Analytics", o: "Full-Time", i: Briefcase, c: "#FF1801",
+    d: "Working across SQL, Python, Power BI, and Excel to clean data, build dashboards, and turn analysis into business insights and reporting for stakeholders." },
+  { y: "Completed", t: "Data Analyst Intern", o: "7 Months · Completed", i: Briefcase, c: "#00E5FF",
+    d: "Delivered end-to-end analytics work: data cleaning, EDA, dashboards, and recurring business reports. Progressed from this role into the Associate — Data Analytics position." },
   { y: "2021", t: "MSc Data Science", o: "Imperial College", i: GraduationCap, c: "#3B82F6",
     d: "Distinction. Thesis on probabilistic forecasting in retail demand." },
   { y: "2023", t: "Google Advanced Data Analytics", o: "Certification", i: Award, c: "#00FF88",
