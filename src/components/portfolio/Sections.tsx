@@ -158,14 +158,14 @@ export function About() {
 
 /* ============ Recruiter Quick Facts ============ */
 const quickFactsData: { label: string; value: string; sub?: string; isStatus?: boolean }[] = [
-  { label: "Target Role", value: "Data Analyst", sub: "BI · Analytics · Reporting" },
-  { label: "Experience Level", value: "Fresher", sub: "Entry-level analyst" },
-  { label: "Internship", value: "7 Months", sub: "Data Analyst Intern" },
-  { label: "Previous Experience", value: "3 Years", sub: "Presentation Specialist" },
+  { label: "Current Role", value: "Associate — Data Analytics", sub: "BI · Analytics · Reporting" },
+  { label: "Employment", value: "Full-Time", sub: "Currently employed" },
+  { label: "Internship", value: "Completed", sub: "7 Months — Data Analyst Intern" },
+  { label: "Progression", value: "Intern → Associate", sub: "Data Analyst Intern → Associate" },
   { label: "Core Skills", value: "SQL · Python · Power BI", sub: "Excel · Pandas · NumPy" },
   { label: "Tools", value: "Excel · Power Query · DAX", sub: "Matplotlib · Jupyter" },
-  { label: "Availability", value: "Immediate", sub: "Remote · Hybrid · Onsite" },
-  { label: "Status", value: "Open to Work", sub: "Full-time opportunities", isStatus: true },
+  { label: "Location", value: "Remote / Hybrid", sub: "Worldwide" },
+  { label: "Status", value: "Full-Time", sub: "Associate — Data Analytics", isStatus: true },
 ];
 
 export function QuickFacts() {
