@@ -3,8 +3,8 @@ import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "luc
 import profileImg from "@/assets/profile.jpg";
 
 const quickFacts = [
-  { label: "Role", value: "Data Analyst" },
-  { label: "Experience", value: "Fresher" },
+  { label: "Role", value: "Associate — Data Analytics" },
+  { label: "Status", value: "Full-Time" },
   { label: "Location", value: "Remote / Worldwide" },
   { label: "Focus", value: "BI · Reporting · EDA" },
 ];
@@ -39,7 +39,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/70"
           >
             <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
-            Available for Data & Analytics roles
+            Currently working as Associate — Data Analytics
           </motion.div>
 
           <motion.div
@@ -49,15 +49,15 @@ export function Hero() {
             className="space-y-4"
           >
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">
-              Data Analyst · Open to Work
+              Associate — Data Analytics · Full-Time
             </p>
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-white">
               [Your Name]
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
-              Entry-level Data Analyst skilled in{" "}
-              <span className="text-white">SQL, Python, Power BI, and Excel</span>.
-              I turn raw data into clean dashboards and clear business insights.
+              Associate — Data Analytics working across{" "}
+              <span className="text-white">SQL, Python, Power BI, and Excel</span>{" "}
+              to clean data, build dashboards, and deliver business insights that drive decisions.
             </p>
           </motion.div>
 
@@ -170,7 +170,7 @@ function ProfileCard() {
           <div className="absolute inset-0 rounded-full border border-white/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]">
             <img
               src={profileImg}
-              alt="Data Analyst portrait"
+              alt="Associate — Data Analytics portrait"
               width={768}
               height={768}
               loading="eager"
@@ -186,10 +186,10 @@ function ProfileCard() {
 
         <div className="mt-5 text-center">
           <h2 className="font-display text-lg font-semibold tracking-tight text-white">[Your Name]</h2>
-          <p className="mt-0.5 text-sm text-white/60">Data Analyst</p>
+          <p className="mt-0.5 text-sm text-white/60">Associate — Data Analytics</p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />
-            Open to opportunities
+            Currently full-time
           </div>
         </div>
       </div>

@@ -8,10 +8,10 @@ import { About, QuickFacts, Skills, SkillsEvidence, Projects, Experience, Blog, 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mission Control — Data Analyst Portfolio" },
-      { name: "description", content: "Formula 1 telemetry-inspired portfolio of a Data Analyst turning raw data into winning business decisions." },
-      { property: "og:title", content: "Mission Control — Data Analyst Portfolio" },
-      { property: "og:description", content: "SQL, Python, Power BI, Tableau, and Machine Learning, engineered for clarity and speed." },
+      { title: "Mission Control — Associate Data Analytics Portfolio" },
+      { name: "description", content: "Portfolio of an Associate — Data Analytics working with SQL, Python, Power BI, and Excel to deliver dashboards, reports, and business insights." },
+      { property: "og:title", content: "Mission Control — Associate Data Analytics Portfolio" },
+      { property: "og:description", content: "Associate — Data Analytics. SQL, Python, Power BI, Excel — engineered for clarity and speed." },
     ],
   }),
   component: Index,

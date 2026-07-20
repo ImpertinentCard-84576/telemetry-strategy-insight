@@ -7,11 +7,11 @@ import {
 import { SectionHeading } from "./Analytics";
 
 const careerProfile = [
-  { icon: Target, label: "Target Role", value: "Data Analyst" },
-  { icon: User, label: "Experience Level", value: "Fresher" },
-  { icon: Briefcase, label: "Internship", value: "7 Months — Data Analyst Intern" },
-  { icon: Briefcase, label: "Previous Experience", value: "3 Years — Presentation Specialist" },
-  { icon: Award, label: "Status", value: "Open to Full-Time Opportunities", highlight: true },
+  { icon: Target, label: "Current Role", value: "Associate — Data Analytics" },
+  { icon: User, label: "Employment", value: "Full-Time" },
+  { icon: Briefcase, label: "Internship", value: "Completed — 7 Months as Data Analyst Intern" },
+  { icon: Briefcase, label: "Progression", value: "Data Analyst Intern → Associate — Data Analytics" },
+  { icon: Award, label: "Status", value: "Currently Employed Full-Time", highlight: true },
 ];
 
 const technicalStack = [
@@ -48,7 +48,7 @@ export function About() {
         <SectionHeading
           eyebrow="DRIVER PROFILE"
           title="Analytics Profile"
-          subtitle="Entry-level Data Analyst — profile, stack, and capability at a glance."
+          subtitle="Associate — Data Analytics: profile, stack, and capability at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -158,14 +158,14 @@ export function About() {
 
 /* ============ Recruiter Quick Facts ============ */
 const quickFactsData: { label: string; value: string; sub?: string; isStatus?: boolean }[] = [
-  { label: "Target Role", value: "Data Analyst", sub: "BI · Analytics · Reporting" },
-  { label: "Experience Level", value: "Fresher", sub: "Entry-level analyst" },
-  { label: "Internship", value: "7 Months", sub: "Data Analyst Intern" },
-  { label: "Previous Experience", value: "3 Years", sub: "Presentation Specialist" },
+  { label: "Current Role", value: "Associate — Data Analytics", sub: "BI · Analytics · Reporting" },
+  { label: "Employment", value: "Full-Time", sub: "Currently employed" },
+  { label: "Internship", value: "Completed", sub: "7 Months — Data Analyst Intern" },
+  { label: "Progression", value: "Intern → Associate", sub: "Data Analyst Intern → Associate" },
   { label: "Core Skills", value: "SQL · Python · Power BI", sub: "Excel · Pandas · NumPy" },
   { label: "Tools", value: "Excel · Power Query · DAX", sub: "Matplotlib · Jupyter" },
-  { label: "Availability", value: "Immediate", sub: "Remote · Hybrid · Onsite" },
-  { label: "Status", value: "Open to Work", sub: "Full-time opportunities", isStatus: true },
+  { label: "Location", value: "Remote / Hybrid", sub: "Worldwide" },
+  { label: "Status", value: "Full-Time", sub: "Associate — Data Analytics", isStatus: true },
 ];
 
 export function QuickFacts() {
@@ -175,7 +175,7 @@ export function QuickFacts() {
         <SectionHeading
           eyebrow="RECRUITER BRIEF"
           title="Quick Facts"
-          subtitle="Everything a hiring team needs to evaluate fit in five seconds."
+          subtitle="Currently working as Associate — Data Analytics. Everything a hiring team needs in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {quickFactsData.map((f) => (
@@ -708,10 +708,10 @@ function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string
 
 /* ============ Experience / Timeline ============ */
 const timeline = [
-  { y: "2024 — Now", t: "Senior Data Analyst", o: "Apex Analytics", i: Briefcase, c: "#FF1801",
-    d: "Leading data strategy for a $200M product portfolio. Built executive dashboards and ML revenue models." },
-  { y: "2022 — 2024", t: "Data Analyst II", o: "Northwind Group", i: Briefcase, c: "#00E5FF",
-    d: "Architected the central reporting warehouse. Cut weekly reporting cycles from 2 days to 90 minutes." },
+  { y: "Current", t: "Associate — Data Analytics", o: "Full-Time", i: Briefcase, c: "#FF1801",
+    d: "Working across SQL, Python, Power BI, and Excel to clean data, build dashboards, and turn analysis into business insights and reporting for stakeholders." },
+  { y: "Completed", t: "Data Analyst Intern", o: "7 Months · Completed", i: Briefcase, c: "#00E5FF",
+    d: "Delivered end-to-end analytics work: data cleaning, EDA, dashboards, and recurring business reports. Progressed from this role into the Associate — Data Analytics position." },
   { y: "2021", t: "MSc Data Science", o: "Imperial College", i: GraduationCap, c: "#3B82F6",
     d: "Distinction. Thesis on probabilistic forecasting in retail demand." },
   { y: "2023", t: "Google Advanced Data Analytics", o: "Certification", i: Award, c: "#00FF88",
@@ -872,7 +872,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="RADIO CHECK"
           title="Open the Comms"
-          subtitle="Available for full-time Data Analyst roles. Reply within 24 hours."
+          subtitle="Currently working as Associate — Data Analytics. Open to conversations, collaborations, and questions. Reply within 24 hours."
         />
 
         <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
