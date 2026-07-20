@@ -170,7 +170,7 @@ function ProfileCard() {
           <div className="absolute inset-0 rounded-full border border-white/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]">
             <img
               src={profileImg}
-              alt="Data Analyst portrait"
+              alt="Associate — Data Analytics portrait"
               width={768}
               height={768}
               loading="eager"
