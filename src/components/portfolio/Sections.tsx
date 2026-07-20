@@ -7,11 +7,11 @@ import {
 import { SectionHeading } from "./Analytics";
 
 const careerProfile = [
-  { icon: Target, label: "Target Role", value: "Data Analyst" },
-  { icon: User, label: "Experience Level", value: "Fresher" },
-  { icon: Briefcase, label: "Internship", value: "7 Months — Data Analyst Intern" },
-  { icon: Briefcase, label: "Previous Experience", value: "3 Years — Presentation Specialist" },
-  { icon: Award, label: "Status", value: "Open to Full-Time Opportunities", highlight: true },
+  { icon: Target, label: "Current Role", value: "Associate — Data Analytics" },
+  { icon: User, label: "Employment", value: "Full-Time" },
+  { icon: Briefcase, label: "Internship", value: "Completed — 7 Months as Data Analyst Intern" },
+  { icon: Briefcase, label: "Progression", value: "Data Analyst Intern → Associate — Data Analytics" },
+  { icon: Award, label: "Status", value: "Currently Employed Full-Time", highlight: true },
 ];
 
 const technicalStack = [
