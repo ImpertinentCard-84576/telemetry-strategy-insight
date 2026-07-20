@@ -49,15 +49,15 @@ export function Hero() {
             className="space-y-4"
           >
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">
-              Data Analyst · Open to Work
+              Associate — Data Analytics · Full-Time
             </p>
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-white">
               [Your Name]
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
-              Entry-level Data Analyst skilled in{" "}
-              <span className="text-white">SQL, Python, Power BI, and Excel</span>.
-              I turn raw data into clean dashboards and clear business insights.
+              Associate — Data Analytics working across{" "}
+              <span className="text-white">SQL, Python, Power BI, and Excel</span>{" "}
+              to clean data, build dashboards, and deliver business insights that drive decisions.
             </p>
           </motion.div>
 
