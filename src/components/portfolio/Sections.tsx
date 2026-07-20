@@ -48,7 +48,7 @@ export function About() {
         <SectionHeading
           eyebrow="DRIVER PROFILE"
           title="Analytics Profile"
-          subtitle="Entry-level Data Analyst — profile, stack, and capability at a glance."
+          subtitle="Associate — Data Analytics: profile, stack, and capability at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
