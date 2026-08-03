@@ -1,5 +1,5 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { memo, useRef, useState } from "react";
 import {
   Award, BarChart3, Briefcase, Code, Database, Download, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
   MapPin, Send, Table, Trophy, User, Linkedin, Twitter, ArrowUpRight, Target, Wrench,
@@ -639,7 +639,7 @@ function CaseRow({
   );
 }
 
-function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string }) {
+const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string }) {
   return (
     <div className="absolute inset-0">
       {/* grid */}
@@ -703,7 +703,7 @@ function DashboardPreview({ viz, accent }: { viz: Project["viz"]; accent: string
       </div>
     </div>
   );
-}
+});
 
 
 /* ============ Experience / Timeline ============ */

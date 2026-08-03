@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import profileImg from "@/assets/profile.jpg";
 import { MissionBackground } from "@/components/portfolio/Background";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
@@ -12,6 +13,11 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Portfolio of an Associate — Data Analytics working with SQL, Python, Power BI, and Excel to deliver dashboards, reports, and business insights." },
       { property: "og:title", content: "Mission Control — Associate Data Analytics Portfolio" },
       { property: "og:description", content: "Associate — Data Analytics. SQL, Python, Power BI, Excel — engineered for clarity and speed." },
+    ],
+    // Preload the hero portrait (the LCP candidate) so it starts downloading
+    // with the document instead of after the JS bundle evaluates.
+    links: [
+      { rel: "preload", as: "image", href: profileImg, fetchpriority: "high" },
     ],
   }),
   component: Index,
