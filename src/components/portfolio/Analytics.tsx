@@ -176,9 +176,11 @@ const kpis = [
 /* Precomputed once at module scope — deterministic so SSR and client match. */
 const heatmap: React.CSSProperties[] = Array.from({ length: 84 }).map((_, i) => {
   const v = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
-  const a = 0.1 + v * 0.85;
+  const a = (0.1 + v * 0.85).toFixed(3);
   const c = v > 0.7 ? "0,229,255" : v > 0.4 ? "59,130,246" : "255,24,1";
-  return { background: `rgba(${c},${a})` };
+  // backgroundColor (not the `background` shorthand) with a rounded alpha keeps
+  // the SSR string byte-identical to the client's computed value.
+  return { backgroundColor: `rgba(${c},${a})` };
 });
 
 /**
