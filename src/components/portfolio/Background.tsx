@@ -1,4 +1,6 @@
-export function MissionBackground() {
+import { memo } from "react";
+
+export const MissionBackground = memo(function MissionBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-carbon">
       {/* Fine carbon weave on top of base */}
@@ -58,4 +60,4 @@ export function MissionBackground() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,#000_110%)]" />
     </div>
   );
-}
+});
