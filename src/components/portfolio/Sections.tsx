@@ -152,14 +152,15 @@ export function About() {
 
 /* ============ Recruiter Quick Facts ============ */
 const quickFactsData: { label: string; value: string; sub?: string; isStatus?: boolean }[] = [
-  { label: "Current Role", value: "Associate — Data Analytics", sub: "BI · Analytics · Reporting" },
-  { label: "Employment", value: "Full-Time", sub: "Currently employed" },
-  { label: "Internship", value: "Completed", sub: "7 Months — Data Analyst Intern" },
-  { label: "Progression", value: "Intern → Associate", sub: "Data Analyst Intern → Associate" },
-  { label: "Core Skills", value: "SQL · Python · Power BI", sub: "Excel · Pandas · NumPy" },
-  { label: "Tools", value: "Excel · Power Query · DAX", sub: "Matplotlib · Jupyter" },
-  { label: "Location", value: "Remote / Hybrid", sub: "Worldwide" },
-  { label: "Status", value: "Full-Time", sub: "Associate — Data Analytics", isStatus: true },
+  { label: "Role", value: "Associate — Data Analytics", sub: "Full-time · reporting & BI" },
+  { label: "Analytics Experience", value: "1+ year", sub: "7-month internship → Associate" },
+  { label: "Primary Stack", value: "SQL · Python", sub: "Joins, CTEs, window functions, Pandas" },
+  { label: "BI & Reporting", value: "Power BI · Excel", sub: "DAX, Power Query, pivot models" },
+  { label: "Dashboards Built", value: "3 production dashboards", sub: "KPI, sales & operations reporting" },
+  { label: "Reporting Cadence", value: "Weekly & monthly packs", sub: "Delivered to business stakeholders" },
+  { label: "Location", value: "Remote / Hybrid", sub: "Open to relocation" },
+  { label: "Availability", value: "Open to opportunities", sub: "Currently employed full-time", isStatus: true },
+
 ];
 
 export function QuickFacts() {
