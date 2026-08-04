@@ -4,15 +4,16 @@ import profileImg from "@/assets/profile.jpg";
 
 const quickFacts = [
   { label: "Role", value: "Associate — Data Analytics" },
-  { label: "Status", value: "Full-Time" },
-  { label: "Location", value: "Remote / Worldwide" },
-  { label: "Focus", value: "BI · Reporting · EDA" },
+  { label: "Analytics Exp.", value: "1+ year (incl. 7-mo internship)" },
+  { label: "Core Stack", value: "SQL · Python · Power BI · Excel" },
+  { label: "Delivers", value: "Dashboards & KPI reporting" },
 ];
 
 const techs = [
   "SQL", "Python", "Power BI", "Excel",
-  "Pandas", "NumPy", "Data Visualization", "DAX",
+  "Pandas", "DAX", "Power Query", "Data Visualization",
 ];
+
 
 const socialLinks = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/", color: "hover:border-[#0A66C2]/50", external: true },
