@@ -552,11 +552,15 @@ export function Projects() {
                   <SectionLabel icon={Target} label="Business Case" />
                   <dl className="mt-2.5 space-y-2.5">
                     <CaseRow icon={Target} label="Problem" color={p.accent}>{p.problem}</CaseRow>
-                    <CaseRow icon={Database} label="Dataset" color={p.accent}>{p.dataset}</CaseRow>
-                    <CaseRow icon={Wrench} label="Analysis" color={p.accent}>{p.analysis}</CaseRow>
+                    <CaseRow icon={Wrench} label="Solution" color={p.accent}>{p.analysis}</CaseRow>
                     <CaseRow icon={Lightbulb} label="Insight" color={p.accent}>{p.insight}</CaseRow>
                   </dl>
+                  <div className="mt-2.5 flex items-start gap-1.5 font-mono text-[10px] leading-snug text-white/40">
+                    <Database className="mt-px h-3 w-3 shrink-0" />
+                    <span>{p.dataset}</span>
+                  </div>
                 </div>
+
 
                 {/* Tools */}
                 <div className="mt-5">
