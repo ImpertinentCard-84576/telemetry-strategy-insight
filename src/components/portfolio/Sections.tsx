@@ -772,6 +772,17 @@ export function Experience() {
                     </div>
                     <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-white/65">{t.d}</p>
+                    {t.a && (
+                      <ul className="mt-3 space-y-1.5 border-t border-white/5 pt-3">
+                        {t.a.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-white/75">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: t.c }} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                   </div>
                 </motion.li>
               );
