@@ -42,7 +42,7 @@ export function About() {
         <SectionHeading
           eyebrow="DRIVER PROFILE"
           title="Analytics Profile"
-          subtitle="Associate — Data Analytics: profile, stack, and capability at a glance."
+          subtitle="Role, stack, and the analytics work I deliver — at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -170,7 +170,7 @@ export function QuickFacts() {
         <SectionHeading
           eyebrow="RECRUITER BRIEF"
           title="Quick Facts"
-          subtitle="Currently working as Associate — Data Analytics. Everything a hiring team needs in five seconds."
+          subtitle="Everything a hiring team needs in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {quickFactsData.map((f) => (
@@ -427,7 +427,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="RACE LOG"
           title="Featured Case Studies"
-          subtitle="Problem · Dataset · Analysis · Insight · Business Impact."
+          subtitle="Business impact first — problem, solution, and measurable outcome."
         />
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
@@ -738,7 +738,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="STINT HISTORY"
           title="Experience & Milestones"
-          subtitle="Timeline, education, and certifications."
+          subtitle="Achievements by role, plus education and certifications."
         />
         <div className="relative mt-12">
           {/* Vertical rail — sits at x=12px (center of the 24px icon column) */}
