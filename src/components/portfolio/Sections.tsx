@@ -706,18 +706,30 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
 
 
 /* ============ Experience / Timeline ============ */
-const timeline = [
+const timeline: { y: string; t: string; o: string; i: typeof Briefcase; c: string; d: string; a?: string[] }[] = [
   { y: "Current", t: "Associate — Data Analytics", o: "Full-Time", i: Briefcase, c: "#FF1801",
-    d: "Working across SQL, Python, Power BI, and Excel to clean data, build dashboards, and turn analysis into business insights and reporting for stakeholders." },
-  { y: "Completed", t: "Data Analyst Intern", o: "7 Months · Completed", i: Briefcase, c: "#00E5FF",
-    d: "Delivered end-to-end analytics work: data cleaning, EDA, dashboards, and recurring business reports. Progressed from this role into the Associate — Data Analytics position." },
+    d: "Owns recurring business reporting and dashboard delivery for stakeholder teams.",
+    a: [
+      "Builds and maintains Power BI dashboards used for weekly and monthly business reviews",
+      "Writes SQL for reporting datasets — joins, CTEs and window functions",
+      "Automates recurring Excel reporting, cutting manual prep time each cycle",
+      "Translates analysis into clear recommendations for non-technical stakeholders",
+    ] },
+  { y: "Completed", t: "Data Analyst Intern", o: "7 Months", i: Briefcase, c: "#00E5FF",
+    d: "End-to-end analytics delivery; promoted into the Associate — Data Analytics role.",
+    a: [
+      "Cleaned and validated raw business datasets before analysis",
+      "Ran exploratory analysis in Python (Pandas) to surface trends and outliers",
+      "Delivered first dashboard set adopted by the reporting team",
+    ] },
   { y: "2021", t: "MSc Data Science", o: "Imperial College", i: GraduationCap, c: "#3B82F6",
     d: "Distinction. Thesis on probabilistic forecasting in retail demand." },
   { y: "2023", t: "Google Advanced Data Analytics", o: "Certification", i: Award, c: "#00FF88",
-    d: "Completed full specialization with hands-on capstone." },
+    d: "Full specialization completed with a hands-on analytics capstone." },
   { y: "2024", t: "Awwwards · Analytics Site of the Year", o: "Recognition", i: Trophy, c: "#FF1801",
-    d: "Honored for a public-sector transparency dashboard." },
+    d: "Recognized for a public-sector transparency dashboard." },
 ];
+
 
 export function Experience() {
   return (
