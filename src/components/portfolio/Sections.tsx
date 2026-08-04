@@ -134,7 +134,7 @@ export function About() {
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/60">
               <BarChart3 className="h-3.5 w-3.5" /> Portfolio Summary
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {portfolioSummary.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/20">
                   <Icon className="h-4 w-4 text-ferrari" />
