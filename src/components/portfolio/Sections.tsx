@@ -7,38 +7,32 @@ import {
 import { SectionHeading } from "./Analytics";
 
 const careerProfile = [
-  { icon: Target, label: "Current Role", value: "Associate — Data Analytics" },
-  { icon: User, label: "Employment", value: "Full-Time" },
-  { icon: Briefcase, label: "Internship", value: "Completed — 7 Months as Data Analyst Intern" },
-  { icon: Briefcase, label: "Progression", value: "Data Analyst Intern → Associate — Data Analytics" },
-  { icon: Award, label: "Status", value: "Currently Employed Full-Time", highlight: true },
+  { icon: Target, label: "Current Role", value: "Associate — Data Analytics · Full-Time" },
+  { icon: Briefcase, label: "Experience", value: "7-month Data Analyst Internship → Associate" },
+  { icon: BarChart3, label: "What I Own", value: "Dashboards, KPI reporting & stakeholder analysis" },
+  { icon: Award, label: "Availability", value: "Employed full-time · open to strong opportunities", highlight: true },
 ];
 
 const technicalStack = [
-  { category: "Programming", accent: "#FF1801", items: ["Python", "SQL"] },
-  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "Excel"] },
-  { category: "Data Analysis", accent: "#3B82F6", items: ["Pandas", "NumPy"] },
-  { category: "Visualization", accent: "#00FF88", items: ["Power BI", "Matplotlib"] },
+  { category: "Query & Programming", accent: "#FF1801", items: ["SQL", "Python", "Pandas"] },
+  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "DAX", "Power Query"] },
+  { category: "Spreadsheet Analysis", accent: "#3B82F6", items: ["Excel", "Pivot Tables", "XLOOKUP"] },
 ];
 
 const coreCapabilities = [
-  "Data Cleaning",
+  "SQL Reporting & Joins",
   "Exploratory Data Analysis",
-  "Dashboard Development",
-  "KPI Reporting",
-  "Data Visualization",
-  "Business Reporting",
-  "SQL Query Writing",
-  "Power Query",
-  "DAX",
+  "Power BI Dashboards",
+  "KPI & Business Reporting",
+  "Data Cleaning & Validation",
+  "Stakeholder Insight Delivery",
 ];
 
 const portfolioSummary = [
-  { icon: Trophy, label: "Projects Completed", value: "—" },
-  { icon: BarChart3, label: "Dashboards Created", value: "—" },
-  { icon: Database, label: "SQL Practice Projects", value: "—" },
-  { icon: Table, label: "Excel Analysis Projects", value: "—" },
-  { icon: Briefcase, label: "Business Case Studies", value: "—" },
+  { icon: Briefcase, label: "Business Case Studies", value: "4" },
+  { icon: BarChart3, label: "Dashboards Built", value: "3" },
+  { icon: Database, label: "Core Tools", value: "SQL · Python · Power BI" },
+  { icon: Trophy, label: "Documented Impact", value: "$3.6M+" },
 ];
 
 export function About() {
