@@ -7,38 +7,32 @@ import {
 import { SectionHeading } from "./Analytics";
 
 const careerProfile = [
-  { icon: Target, label: "Current Role", value: "Associate — Data Analytics" },
-  { icon: User, label: "Employment", value: "Full-Time" },
-  { icon: Briefcase, label: "Internship", value: "Completed — 7 Months as Data Analyst Intern" },
-  { icon: Briefcase, label: "Progression", value: "Data Analyst Intern → Associate — Data Analytics" },
-  { icon: Award, label: "Status", value: "Currently Employed Full-Time", highlight: true },
+  { icon: Target, label: "Current Role", value: "Associate — Data Analytics · Full-Time" },
+  { icon: Briefcase, label: "Experience", value: "7-month Data Analyst Internship → Associate" },
+  { icon: BarChart3, label: "What I Own", value: "Dashboards, KPI reporting & stakeholder analysis" },
+  { icon: Award, label: "Availability", value: "Employed full-time · open to strong opportunities", highlight: true },
 ];
 
 const technicalStack = [
-  { category: "Programming", accent: "#FF1801", items: ["Python", "SQL"] },
-  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "Excel"] },
-  { category: "Data Analysis", accent: "#3B82F6", items: ["Pandas", "NumPy"] },
-  { category: "Visualization", accent: "#00FF88", items: ["Power BI", "Matplotlib"] },
+  { category: "Query & Programming", accent: "#FF1801", items: ["SQL", "Python", "Pandas"] },
+  { category: "Business Intelligence", accent: "#00E5FF", items: ["Power BI", "DAX", "Power Query"] },
+  { category: "Spreadsheet Analysis", accent: "#3B82F6", items: ["Excel", "Pivot Tables", "XLOOKUP"] },
 ];
 
 const coreCapabilities = [
-  "Data Cleaning",
+  "SQL Reporting & Joins",
   "Exploratory Data Analysis",
-  "Dashboard Development",
-  "KPI Reporting",
-  "Data Visualization",
-  "Business Reporting",
-  "SQL Query Writing",
-  "Power Query",
-  "DAX",
+  "Power BI Dashboards",
+  "KPI & Business Reporting",
+  "Data Cleaning & Validation",
+  "Stakeholder Insight Delivery",
 ];
 
 const portfolioSummary = [
-  { icon: Trophy, label: "Projects Completed", value: "—" },
-  { icon: BarChart3, label: "Dashboards Created", value: "—" },
-  { icon: Database, label: "SQL Practice Projects", value: "—" },
-  { icon: Table, label: "Excel Analysis Projects", value: "—" },
-  { icon: Briefcase, label: "Business Case Studies", value: "—" },
+  { icon: Briefcase, label: "Business Case Studies", value: "4" },
+  { icon: BarChart3, label: "Dashboards Built", value: "3" },
+  { icon: Database, label: "Core Tools", value: "SQL · Python · Power BI" },
+  { icon: Trophy, label: "Documented Impact", value: "$3.6M+" },
 ];
 
 export function About() {
@@ -48,7 +42,7 @@ export function About() {
         <SectionHeading
           eyebrow="DRIVER PROFILE"
           title="Analytics Profile"
-          subtitle="Associate — Data Analytics: profile, stack, and capability at a glance."
+          subtitle="Role, stack, and the analytics work I deliver — at a glance."
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -140,7 +134,7 @@ export function About() {
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-white/60">
               <BarChart3 className="h-3.5 w-3.5" /> Portfolio Summary
             </div>
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {portfolioSummary.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-white/20">
                   <Icon className="h-4 w-4 text-ferrari" />
@@ -158,14 +152,15 @@ export function About() {
 
 /* ============ Recruiter Quick Facts ============ */
 const quickFactsData: { label: string; value: string; sub?: string; isStatus?: boolean }[] = [
-  { label: "Current Role", value: "Associate — Data Analytics", sub: "BI · Analytics · Reporting" },
-  { label: "Employment", value: "Full-Time", sub: "Currently employed" },
-  { label: "Internship", value: "Completed", sub: "7 Months — Data Analyst Intern" },
-  { label: "Progression", value: "Intern → Associate", sub: "Data Analyst Intern → Associate" },
-  { label: "Core Skills", value: "SQL · Python · Power BI", sub: "Excel · Pandas · NumPy" },
-  { label: "Tools", value: "Excel · Power Query · DAX", sub: "Matplotlib · Jupyter" },
-  { label: "Location", value: "Remote / Hybrid", sub: "Worldwide" },
-  { label: "Status", value: "Full-Time", sub: "Associate — Data Analytics", isStatus: true },
+  { label: "Role", value: "Associate — Data Analytics", sub: "Full-time · reporting & BI" },
+  { label: "Analytics Experience", value: "1+ year", sub: "7-month internship → Associate" },
+  { label: "Primary Stack", value: "SQL · Python", sub: "Joins, CTEs, window functions, Pandas" },
+  { label: "BI & Reporting", value: "Power BI · Excel", sub: "DAX, Power Query, pivot models" },
+  { label: "Dashboards Built", value: "3 production dashboards", sub: "KPI, sales & operations reporting" },
+  { label: "Reporting Cadence", value: "Weekly & monthly packs", sub: "Delivered to business stakeholders" },
+  { label: "Location", value: "Remote / Hybrid", sub: "Open to relocation" },
+  { label: "Availability", value: "Open to opportunities", sub: "Currently employed full-time", isStatus: true },
+
 ];
 
 export function QuickFacts() {
@@ -175,7 +170,7 @@ export function QuickFacts() {
         <SectionHeading
           eyebrow="RECRUITER BRIEF"
           title="Quick Facts"
-          subtitle="Currently working as Associate — Data Analytics. Everything a hiring team needs in five seconds."
+          subtitle="Everything a hiring team needs in five seconds."
         />
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {quickFactsData.map((f) => (
@@ -432,7 +427,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="RACE LOG"
           title="Featured Case Studies"
-          subtitle="Problem · Dataset · Analysis · Insight · Business Impact."
+          subtitle="Business impact first — problem, solution, and measurable outcome."
         />
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
@@ -557,11 +552,15 @@ export function Projects() {
                   <SectionLabel icon={Target} label="Business Case" />
                   <dl className="mt-2.5 space-y-2.5">
                     <CaseRow icon={Target} label="Problem" color={p.accent}>{p.problem}</CaseRow>
-                    <CaseRow icon={Database} label="Dataset" color={p.accent}>{p.dataset}</CaseRow>
-                    <CaseRow icon={Wrench} label="Analysis" color={p.accent}>{p.analysis}</CaseRow>
+                    <CaseRow icon={Wrench} label="Solution" color={p.accent}>{p.analysis}</CaseRow>
                     <CaseRow icon={Lightbulb} label="Insight" color={p.accent}>{p.insight}</CaseRow>
                   </dl>
+                  <div className="mt-2.5 flex items-start gap-1.5 font-mono text-[10px] leading-snug text-white/40">
+                    <Database className="mt-px h-3 w-3 shrink-0" />
+                    <span>{p.dataset}</span>
+                  </div>
                 </div>
+
 
                 {/* Tools */}
                 <div className="mt-5">
@@ -707,18 +706,30 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
 
 
 /* ============ Experience / Timeline ============ */
-const timeline = [
+const timeline: { y: string; t: string; o: string; i: typeof Briefcase; c: string; d: string; a?: string[] }[] = [
   { y: "Current", t: "Associate — Data Analytics", o: "Full-Time", i: Briefcase, c: "#FF1801",
-    d: "Working across SQL, Python, Power BI, and Excel to clean data, build dashboards, and turn analysis into business insights and reporting for stakeholders." },
-  { y: "Completed", t: "Data Analyst Intern", o: "7 Months · Completed", i: Briefcase, c: "#00E5FF",
-    d: "Delivered end-to-end analytics work: data cleaning, EDA, dashboards, and recurring business reports. Progressed from this role into the Associate — Data Analytics position." },
+    d: "Owns recurring business reporting and dashboard delivery for stakeholder teams.",
+    a: [
+      "Builds and maintains Power BI dashboards used for weekly and monthly business reviews",
+      "Writes SQL for reporting datasets — joins, CTEs and window functions",
+      "Automates recurring Excel reporting, cutting manual prep time each cycle",
+      "Translates analysis into clear recommendations for non-technical stakeholders",
+    ] },
+  { y: "Completed", t: "Data Analyst Intern", o: "7 Months", i: Briefcase, c: "#00E5FF",
+    d: "End-to-end analytics delivery; promoted into the Associate — Data Analytics role.",
+    a: [
+      "Cleaned and validated raw business datasets before analysis",
+      "Ran exploratory analysis in Python (Pandas) to surface trends and outliers",
+      "Delivered first dashboard set adopted by the reporting team",
+    ] },
   { y: "2021", t: "MSc Data Science", o: "Imperial College", i: GraduationCap, c: "#3B82F6",
     d: "Distinction. Thesis on probabilistic forecasting in retail demand." },
   { y: "2023", t: "Google Advanced Data Analytics", o: "Certification", i: Award, c: "#00FF88",
-    d: "Completed full specialization with hands-on capstone." },
+    d: "Full specialization completed with a hands-on analytics capstone." },
   { y: "2024", t: "Awwwards · Analytics Site of the Year", o: "Recognition", i: Trophy, c: "#FF1801",
-    d: "Honored for a public-sector transparency dashboard." },
+    d: "Recognized for a public-sector transparency dashboard." },
 ];
+
 
 export function Experience() {
   return (
@@ -727,7 +738,7 @@ export function Experience() {
         <SectionHeading
           eyebrow="STINT HISTORY"
           title="Experience & Milestones"
-          subtitle="Timeline, education, and certifications."
+          subtitle="Achievements by role, plus education and certifications."
         />
         <div className="relative mt-12">
           {/* Vertical rail — sits at x=12px (center of the 24px icon column) */}
@@ -761,6 +772,17 @@ export function Experience() {
                     </div>
                     <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-white/65">{t.d}</p>
+                    {t.a && (
+                      <ul className="mt-3 space-y-1.5 border-t border-white/5 pt-3">
+                        {t.a.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-white/75">
+                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ backgroundColor: t.c }} />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
                   </div>
                 </motion.li>
               );

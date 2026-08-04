@@ -4,15 +4,16 @@ import profileImg from "@/assets/profile.jpg";
 
 const quickFacts = [
   { label: "Role", value: "Associate — Data Analytics" },
-  { label: "Status", value: "Full-Time" },
-  { label: "Location", value: "Remote / Worldwide" },
-  { label: "Focus", value: "BI · Reporting · EDA" },
+  { label: "Analytics Exp.", value: "1+ year (incl. 7-mo internship)" },
+  { label: "Core Stack", value: "SQL · Python · Power BI · Excel" },
+  { label: "Delivers", value: "Dashboards & KPI reporting" },
 ];
 
 const techs = [
   "SQL", "Python", "Power BI", "Excel",
-  "Pandas", "NumPy", "Data Visualization", "DAX",
+  "Pandas", "DAX", "Power Query", "Data Visualization",
 ];
+
 
 const socialLinks = [
   { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/", color: "hover:border-[#0A66C2]/50", external: true },
@@ -39,7 +40,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white/70"
           >
             <span className="relative h-2 w-2 rounded-full bg-[#00FF88]" />
-            Currently working as Associate — Data Analytics
+            Associate — Data Analytics · Open to opportunities
           </motion.div>
 
           <motion.div
@@ -49,17 +50,21 @@ export function Hero() {
             className="space-y-4"
           >
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-white/50">
-              Associate — Data Analytics · Full-Time
+              Data Analyst · SQL · Python · Power BI · Excel
             </p>
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-white">
               [Your Name]
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
-              Associate — Data Analytics working across{" "}
-              <span className="text-white">SQL, Python, Power BI, and Excel</span>{" "}
-              to clean data, build dashboards, and deliver business insights that drive decisions.
+              I turn raw business data into decisions. I write{" "}
+              <span className="text-white">SQL</span> to build reporting datasets, analyse them in{" "}
+              <span className="text-white">Python</span>, and ship{" "}
+              <span className="text-white">Power BI</span> and{" "}
+              <span className="text-white">Excel</span> dashboards that leaders actually use — currently
+              full-time as an Associate — Data Analytics.
             </p>
           </motion.div>
+
 
           {/* Quick facts */}
           <motion.div
