@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
     // Preload the hero portrait (the LCP candidate) so it starts downloading
     // with the document instead of after the JS bundle evaluates.
     links: [
-      { rel: "preload", as: "image", href: profileImg, fetchpriority: "high" },
+      { rel: "preload", as: "image", href: profileImg, fetchPriority: "high" },
     ],
   }),
   component: Index,
