@@ -306,6 +306,11 @@
   background: linear-gradient(180deg, rgba(255,24,1,0.85), rgba(255,24,1,0.5));
 }
 
+/* Safe text wrapping — prevents long tokens forcing horizontal scroll */
+body {
+  overflow-wrap: break-word;
+}
+
 /* Focus visibility — calmer, consistent ring */
 :focus-visible {
   outline: 2px solid color-mix(in oklab, var(--telemetry) 85%, white);

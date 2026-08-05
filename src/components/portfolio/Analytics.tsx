@@ -227,7 +227,11 @@ const ChartCard = memo(function ChartCard({
           </span>
         )}
       </div>
-      <div className="transition-transform duration-500 ease-out group-hover:scale-[1.01]">
+      <div
+        role="img"
+        aria-label={`${title} chart`}
+        className="transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+      >
         {children}
       </div>
     </motion.div>
