@@ -722,12 +722,12 @@ const timeline: { y: string; t: string; o: string; i: typeof Briefcase; c: strin
       "Ran exploratory analysis in Python (Pandas) to surface trends and outliers",
       "Delivered first dashboard set adopted by the reporting team",
     ] },
-  { y: "2021", t: "MSc Data Science", o: "Imperial College", i: GraduationCap, c: "#3B82F6",
-    d: "Distinction. Thesis on probabilistic forecasting in retail demand." },
-  { y: "2023", t: "Google Advanced Data Analytics", o: "Certification", i: Award, c: "#00FF88",
-    d: "Full specialization completed with a hands-on analytics capstone." },
-  { y: "2024", t: "Awwwards · Analytics Site of the Year", o: "Recognition", i: Trophy, c: "#FF1801",
-    d: "Recognized for a public-sector transparency dashboard." },
+  { y: "Certified", t: "Microsoft Data Visualization with Power BI", o: "Certification", i: Award, c: "#00E5FF",
+    d: "Microsoft certification covering Power BI dashboard design, modeling, and reporting." },
+  { y: "Certified", t: "Microsoft Data Analysis with Excel", o: "Certification", i: Award, c: "#3B82F6",
+    d: "Microsoft certification covering Excel-based data analysis, pivots, and reporting." },
+  { y: "Graduated", t: "Bachelor of Engineering", o: "Degree", i: GraduationCap, c: "#00FF88",
+    d: "Undergraduate engineering degree — foundation in analytical and structured problem-solving." },
 ];
 
 
