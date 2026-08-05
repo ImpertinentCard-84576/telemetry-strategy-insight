@@ -64,7 +64,7 @@ export function About() {
                     <Icon className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase tracking-widest text-white/45">{label}</div>
+                    <div className="text-[10px] uppercase tracking-widest text-white/65">{label}</div>
                     <div className={`mt-0.5 text-sm font-medium leading-snug ${highlight ? "text-[#00FF88]" : "text-white"}`}>{value}</div>
                   </div>
                 </li>
@@ -178,7 +178,7 @@ export function QuickFacts() {
               key={f.label}
               className="rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-colors duration-300 hover:border-white/20"
             >
-              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/65">
                 {f.isStatus && <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />}
                 {f.label}
               </div>
@@ -538,7 +538,7 @@ export function Projects() {
                         >
                           {k.v}
                         </div>
-                        <div className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-white/45">
+                        <div className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-white/65">
                           {k.l}
                         </div>
                       </div>
@@ -555,7 +555,7 @@ export function Projects() {
                     <CaseRow icon={Wrench} label="Solution" color={p.accent}>{p.analysis}</CaseRow>
                     <CaseRow icon={Lightbulb} label="Insight" color={p.accent}>{p.insight}</CaseRow>
                   </dl>
-                  <div className="mt-2.5 flex items-start gap-1.5 font-mono text-[10px] leading-snug text-white/40">
+                  <div className="mt-2.5 flex items-start gap-1.5 font-mono text-[10px] leading-snug text-white/65">
                     <Database className="mt-px h-3 w-3 shrink-0" />
                     <span>{p.dataset}</span>
                   </div>
@@ -617,7 +617,7 @@ export function Projects() {
 
 function SectionLabel({ icon: Icon, label }: { icon: typeof Target; label: string }) {
   return (
-    <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">
+    <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-white/65">
       <Icon className="h-3 w-3" />
       {label}
     </div>
@@ -767,7 +767,7 @@ export function Experience() {
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-widest" style={{ color: t.c }}>
                         {t.y}
                       </span>
-                      <span className="text-[11px] text-white/40">·</span>
+                      <span className="text-[11px] text-white/55">·</span>
                       <span className="text-xs text-white/60">{t.o}</span>
                     </div>
                     <h3 className="mt-1 font-display text-lg font-bold text-white">{t.t}</h3>
@@ -817,7 +817,7 @@ export function Blog() {
             >
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-telemetry">Article {i + 1}</span>
-                <span className="text-[10px] text-white/40">{p.r} read</span>
+                <span className="text-[10px] text-white/65">{p.r} read</span>
               </div>
               <h3 className="mt-3 font-display text-base font-bold text-white">{p.t}</h3>
               <p className="mt-2 text-sm text-white/60">{p.d}</p>
