@@ -655,7 +655,7 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
       <div className="absolute bottom-8 left-6 top-12 w-px bg-white/25" />
 
       {viz === "line" && (
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <svg aria-hidden focusable="false" className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
           <path d="M30 170 L 70 150 L 110 155 L 150 120 L 190 130 L 230 95 L 270 100 L 310 70 L 350 60 L 380 45"
                 stroke="white" strokeOpacity="0.55" strokeWidth="1.5" fill="none" strokeDasharray="3 3" />
           <path d="M30 180 L 70 160 L 110 165 L 150 130 L 190 140 L 230 105 L 270 110 L 310 78 L 350 65 L 380 52"
@@ -663,7 +663,7 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
         </svg>
       )}
       {viz === "bar" && (
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <svg aria-hidden focusable="false" className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
           {[60, 90, 75, 120, 100, 145, 130, 170, 155, 190].map((h, i) => (
             <rect key={i} x={30 + i * 36} y={200 - h} width="22" height={h} rx="3"
                   fill={accent} fillOpacity={0.85} />
@@ -671,7 +671,7 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
         </svg>
       )}
       {viz === "area" && (
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <svg aria-hidden focusable="false" className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
           <defs>
             <linearGradient id={`a-${accent}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={accent} stopOpacity="0.55" />
@@ -685,7 +685,7 @@ const DashboardPreview = memo(function DashboardPreview({ viz, accent }: { viz: 
         </svg>
       )}
       {viz === "scatter" && (
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <svg aria-hidden focusable="false" className="absolute inset-0 h-full w-full" viewBox="0 0 400 220" preserveAspectRatio="none">
           {Array.from({ length: 28 }).map((_, i) => {
             const x = 40 + ((i * 53) % 330);
             const y = 40 + ((i * 91) % 150);
@@ -946,13 +946,14 @@ export function Contact() {
               value={values.message}
               onChange={update("message")}
               aria-invalid={!!errors.message}
+              aria-describedby={errors.message ? "message-error" : undefined}
               placeholder="Tell me about the race you're trying to win…"
               className={`mt-2 w-full resize-none rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
                 errors.message ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_30px_rgba(255,24,1,0.2)]"
               }`}
             />
             {errors.message && (
-              <p className="mt-1.5 text-xs text-ferrari" role="alert">{errors.message}</p>
+              <p id="message-error" className="mt-1.5 text-xs text-ferrari" role="alert">{errors.message}</p>
             )}
           </div>
           <div className="sm:col-span-2 flex flex-wrap items-center justify-end gap-4">
@@ -993,12 +994,13 @@ function Field({
         id={name}
         name={name}
         aria-invalid={!!error}
+        aria-describedby={error ? `${name}-error` : undefined}
         {...rest}
         className={`mt-2 w-full rounded-xl border bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/55 outline-none transition-all focus:bg-white/10 ${
           error ? "border-ferrari/60 focus:border-ferrari" : "border-white/10 focus:border-[#FF1801]/60 focus:shadow-[0_0_24px_rgba(255,24,1,0.2)]"
         }`}
       />
-      {error && <p className="mt-1.5 text-xs text-ferrari" role="alert">{error}</p>}
+      {error && <p id={`${name}-error`} className="mt-1.5 text-xs text-ferrari" role="alert">{error}</p>}
     </div>
   );
 }
@@ -1028,7 +1030,7 @@ export function Footer() {
               aria-label={l}
               {...(download ? { download } : {})}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
             >
               <Icon className="h-3.5 w-3.5" />
               {l}
