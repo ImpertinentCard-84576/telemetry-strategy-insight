@@ -167,12 +167,15 @@ function ProfileCard() {
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-      className="relative mx-auto w-full max-w-[380px] lg:max-w-[420px]"
+      className="group relative mx-auto w-full max-w-[380px] lg:max-w-[420px]"
+      whileHover={{ y: -3 }}
     >
-      <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
-        <div className="relative mx-auto aspect-square w-full max-w-[300px] lg:max-w-[340px]">
-          {/* Simple circular portrait */}
-          <div className="absolute inset-0 rounded-full border border-white/10 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)]">
+      {/* Cleaner card — lighter border, generous padding */}
+      <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 group-hover:border-white/20 group-hover:shadow-[0_22px_60px_-26px_rgba(0,0,0,0.8)]">
+        <div className="relative mx-auto aspect-square w-full max-w-[258px] lg:max-w-[290px]">
+          {/* 1px accent ring — subtle, not heavy */}
+          <div className="absolute -inset-1 rounded-full border border-ferrari/25" />
+          <div className="absolute inset-0 overflow-hidden rounded-full border border-white/12 shadow-[0_6px_22px_-14px_rgba(0,0,0,0.55)]">
             <img
               src={profileImg}
               alt="Associate — Data Analytics portrait"
@@ -183,16 +186,13 @@ function ProfileCard() {
               fetchPriority="high"
               className="h-full w-full rounded-full object-cover"
             />
-
           </div>
-          {/* Subtle ring accent */}
-          <div className="absolute -inset-1.5 rounded-full border border-ferrari/20" />
         </div>
 
-        <div className="mt-5 text-center">
-          <h2 className="font-display text-lg font-semibold tracking-tight text-white">[Your Name]</h2>
-          <p className="mt-0.5 text-sm text-white/60">Associate — Data Analytics</p>
-          <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/60">
+        <div className="mt-7 text-center">
+          <h2 className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
+          <p className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
+          <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />
             Currently full-time
           </div>
