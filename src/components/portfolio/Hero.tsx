@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
 import profileImg from "@/assets/profile.jpg";
 
@@ -162,6 +163,8 @@ export function Hero() {
 }
 
 function ProfileCard() {
+  const [loaded, setLoaded] = useState(false);
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.96 }}
@@ -176,6 +179,29 @@ function ProfileCard() {
           {/* 1px accent ring — subtle, not heavy */}
           <div className="absolute -inset-1 rounded-full border border-ferrari/25" />
           <div className="absolute inset-0 overflow-hidden rounded-full border border-white/12 shadow-[0_6px_22px_-14px_rgba(0,0,0,0.55)]">
+            {/* Skeleton/blur placeholder — shown until the portrait loads */}
+            <div
+              aria-hidden
+              className={`absolute inset-0 rounded-full bg-white/[0.04] transition-opacity duration-700 ${
+                loaded ? "opacity-0" : "opacity-100"
+              }`}
+            >
+              <div className="absolute inset-0 animate-pulse rounded-full bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-white/[0.06]" />
+            </div>
+            {/* Low-quality blur base — resolves instantly, fades under the real image */}
+            <img
+              src={profileImg}
+              alt=""
+              aria-hidden
+              width={768}
+              height={768}
+              decoding="async"
+              fetchPriority="high"
+              onLoad={() => setLoaded(true)}
+              className={`h-full w-full rounded-full object-cover transition-[opacity,filter] duration-700 ${
+                loaded ? "scale-100 blur-0 opacity-100" : "scale-105 blur-xl opacity-40"
+              }`}
+            />
             <img
               src={profileImg}
               alt="Associate — Data Analytics portrait"
@@ -184,7 +210,10 @@ function ProfileCard() {
               loading="eager"
               decoding="async"
               fetchPriority="high"
-              className="h-full w-full rounded-full object-cover"
+              onLoad={() => setLoaded(true)}
+              className={`absolute inset-0 h-full w-full rounded-full object-cover transition-opacity duration-700 ${
+                loaded ? "opacity-100" : "opacity-0"
+              }`}
             />
           </div>
         </div>
