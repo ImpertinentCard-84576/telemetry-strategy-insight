@@ -181,7 +181,7 @@ function ProfileCard() {
           <div className="absolute inset-0 overflow-hidden rounded-full border border-white/12 shadow-[0_6px_22px_-14px_rgba(0,0,0,0.55)]">
             {/* Skeleton/blur placeholder — shown until the portrait loads */}
             <div
-              aria-hidden
+              aria-hidden="true"
               className={`absolute inset-0 rounded-full bg-white/[0.04] transition-opacity duration-700 ${
                 loaded ? "opacity-0" : "opacity-100"
               }`}
@@ -192,7 +192,8 @@ function ProfileCard() {
             <img
               src={profileImg}
               alt=""
-              aria-hidden
+              aria-hidden="true"
+              role="presentation"
               width={768}
               height={768}
               decoding="async"
@@ -204,13 +205,14 @@ function ProfileCard() {
             />
             <img
               src={profileImg}
-              alt="Associate — Data Analytics portrait"
+              alt="Professional portrait"
               width={768}
               height={768}
               loading="eager"
               decoding="async"
               fetchPriority="high"
               onLoad={() => setLoaded(true)}
+              aria-describedby="profile-name profile-role"
               className={`absolute inset-0 h-full w-full rounded-full object-cover transition-opacity duration-700 ${
                 loaded ? "opacity-100" : "opacity-0"
               }`}
@@ -219,8 +221,8 @@ function ProfileCard() {
         </div>
 
         <div className="mt-7 text-center">
-          <h2 className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
-          <p className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
+          <h2 id="profile-name" className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
+          <p id="profile-role" className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />
             Currently full-time
