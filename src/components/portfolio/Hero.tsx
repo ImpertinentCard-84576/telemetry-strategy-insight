@@ -221,8 +221,8 @@ function ProfileCard() {
         </div>
 
         <div className="mt-7 text-center">
-          <h2 className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
-          <p className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
+          <h2 id="profile-name" className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
+          <p id="profile-role" className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />
             Currently full-time
