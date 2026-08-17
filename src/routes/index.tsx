@@ -9,9 +9,9 @@ import { About, QuickFacts, Skills, SkillsEvidence, Projects, Experience, Blog, 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mission Control — Associate Data Analytics Portfolio" },
+      { title: "Kiran Raja-Data Analytics Portfolio" },
       { name: "description", content: "Portfolio of an Associate — Data Analytics working with SQL, Python, Power BI, and Excel to deliver dashboards, reports, and business insights." },
-      { property: "og:title", content: "Mission Control — Associate Data Analytics Portfolio" },
+      { property: "og:title", content: "Kiran Raja-Data Analytics Portfolio" },
       { property: "og:description", content: "Associate — Data Analytics. SQL, Python, Power BI, Excel — engineered for clarity and speed." },
     ],
     // Preload the hero portrait (the LCP candidate) so it starts downloading

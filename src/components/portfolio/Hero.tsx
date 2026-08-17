@@ -17,9 +17,9 @@ const techs = [
 
 
 const socialLinks = [
-  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/", color: "hover:border-[#0A66C2]/50", external: true },
-  { icon: Github, label: "GitHub", href: "https://github.com/", color: "hover:border-white/25", external: true },
-  { icon: Mail, label: "hello@missionctrl.io", href: "mailto:hello@missionctrl.io", color: "hover:border-ferrari/50", external: false },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/kiran-raja-k-b91975179/", color: "hover:border-[#0A66C2]/50", external: true },
+  { icon: Github, label: "GitHub", href: "https://github.com/ImpertinentCard-84576", color: "hover:border-white/25", external: true },
+  { icon: Mail, label: "kiranraja164@gmail.com", href: "mailto:kiranraja164@gmail.com", color: "hover:border-ferrari/50", external: false },
 ];
 
 export function Hero() {
@@ -54,7 +54,7 @@ export function Hero() {
               Data Analyst · SQL · Python · Power BI · Excel
             </p>
             <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-tight text-white">
-              [Your Name]
+              Kiran Raja K
             </h1>
             <p className="max-w-xl text-[17px] leading-[1.55] text-white/85 sm:text-lg">
               I turn raw business data into decisions. I write{" "}
@@ -108,9 +108,10 @@ export function Hero() {
             </a>
             <a
               href="/resume.pdf"
-              download="Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
-              aria-label="Download resume"
+              aria-label="View resume"
             >
               <Download className="h-4 w-4" />
               Resume
@@ -221,7 +222,7 @@ function ProfileCard() {
         </div>
 
         <div className="mt-7 text-center">
-          <h2 id="profile-name" className="font-display text-xl font-bold tracking-tight text-white">[Your Name]</h2>
+          <h2 id="profile-name" className="font-display text-xl font-bold tracking-tight text-white">Kiran Raja K</h2>
           <p id="profile-role" className="mt-1.5 text-sm font-medium text-white/65">Associate — Data Analytics</p>
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-2.5 py-1 text-[9px] uppercase tracking-[0.14em] text-white/60">
             <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]" />

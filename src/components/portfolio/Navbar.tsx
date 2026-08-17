@@ -50,12 +50,12 @@ export function Navbar() {
           scrolled ? "border-white/15" : "border-white/10"
         }`}
       >
-        <a href="#home" aria-label="Mission Control — go to top" className="flex min-h-11 items-center gap-2.5">
+        <a href="#home" aria-label="Kiran Raja — go to top" className="flex min-h-11 items-center gap-2.5">
           <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#FF1801] to-[#7a0a00] text-xs font-display font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_2px_8px_rgba(0,0,0,0.4)]">
             DA
           </span>
           <span className="font-display text-sm font-bold tracking-[0.18em] text-white">
-            MISSION<span className="text-ferrari">.</span>CTRL
+            Kiran<span className="text-ferrari">.</span>Raja
           </span>
         </a>
 

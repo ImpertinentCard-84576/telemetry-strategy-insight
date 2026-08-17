@@ -833,14 +833,14 @@ export function Blog() {
 }
 
 /* ============ Contact ============ */
-const EMAIL = "hello@missionctrl.io";
+const EMAIL = "kiranraja164@gmail.com";
 
 const contactChannels: {
   icon: typeof Mail; label: string; value: string; href: string; download?: string; external?: boolean;
 }[] = [
   { icon: Mail, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
-  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/missionctrl", href: "https://www.linkedin.com/", external: true },
-  { icon: Github, label: "GitHub", value: "github.com/missionctrl", href: "https://github.com/", external: true },
+  { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/kiran-raja-k-b91975179", href: "https://www.linkedin.com/in/kiran-raja-k-b91975179/", external: true },
+  { icon: Github, label: "GitHub", value: "github.com/ImpertinentCard-84576", href: "https://github.com/ImpertinentCard-84576", external: true },
   { icon: Download, label: "Resume", value: "Download PDF", href: "/resume.pdf", download: "Resume.pdf" },
 ];
 
@@ -1018,10 +1018,10 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {[
-            { i: Linkedin, l: "LinkedIn", href: "https://www.linkedin.com/", external: true },
-            { i: Github, l: "GitHub", href: "https://github.com/", external: true },
+            { i: Linkedin, l: "LinkedIn", href: "https://www.linkedin.com/in/kiran-raja-k-b91975179/", external: true },
+            { i: Github, l: "GitHub", href: "https://github.com/ImpertinentCard-84576", external: true },
             { i: Twitter, l: "X", href: "https://x.com/", external: true },
-            { i: Mail, l: "Email", href: "mailto:hello@missionctrl.io" },
+            { i: Mail, l: "Email", href: "mailto:kiranraja164@gmail.com" },
             { i: Download, l: "Resume", href: "/resume.pdf", download: "Resume.pdf" },
           ].map(({ i: Icon, l, href, external, download }) => (
             <a
