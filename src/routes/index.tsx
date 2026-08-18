@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import profileImg from "@/assets/profile.jpg";
+import profileImg from "@/assets/profile.png";
 import { MissionBackground } from "@/components/portfolio/Background";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";

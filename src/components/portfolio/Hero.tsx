@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, Download, Github, Linkedin, Mail, MessageSquare } from "lucide-react";
-import profileImg from "@/assets/profile.jpg";
+import profileImg from "@/assets/profile.png";
 
 const quickFacts = [
   { label: "Role", value: "Associate — Data Analytics" },
