@@ -279,9 +279,6 @@
   30% { opacity: 0.5; }
   100% { opacity: 0; transform: translate3d(18vw, 0, 0) scaleX(1.1); }
 }
-@keyframes wheel-spin {
-  to { transform: rotate(720deg); }
-}
 
 @utility animate-spin-slow { animation: spin-slow 22s linear infinite; }
 @utility animate-spin-slower { animation: spin-slow 48s linear infinite; }
