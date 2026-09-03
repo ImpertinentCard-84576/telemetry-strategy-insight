@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import profileImg from "@/assets/profile.png";
 import { MissionBackground } from "@/components/portfolio/Background";
+import { RaceStartLoader } from "@/components/portfolio/RaceStartLoader";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { LiveAnalytics, Dashboards } from "@/components/portfolio/Analytics";
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="relative min-h-dvh text-white">
+      <RaceStartLoader />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-black"

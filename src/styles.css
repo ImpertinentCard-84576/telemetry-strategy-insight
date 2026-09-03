@@ -252,6 +252,10 @@
   0% { opacity: 0; transform: translate3d(0, 24px, 0); filter: blur(6px); }
   100% { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
 }
+@keyframes start-light-on {
+  0% { background-color: rgba(255,255,255,0.04); box-shadow: none; transform: scale(0.92); }
+  100% { background-color: #FF1801; box-shadow: 0 0 18px rgba(255,24,1,0.6); transform: scale(1); }
+}
 
 @utility animate-spin-slow { animation: spin-slow 22s linear infinite; }
 @utility animate-spin-slower { animation: spin-slow 48s linear infinite; }
