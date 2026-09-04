@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import carFront from "@/assets/race-car-front.png";
 
 type Phase = "lights" | "go" | "launch" | "done";
@@ -44,8 +44,10 @@ export function RaceStartLoader() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-carbon transition-opacity duration-[450ms] ease-out ${
-        launching ? "pointer-events-none opacity-0" : "opacity-100"
+      className={`fixed inset-0 z-[200] flex items-center justify-center overflow-hidden bg-carbon transition-opacity ease-out ${
+        launching
+          ? "pointer-events-none opacity-0 delay-[480ms] duration-[420ms]"
+          : "opacity-100 duration-[450ms]"
       }`}
     >
       {/* ambient track lighting */}
@@ -83,19 +85,55 @@ export function RaceStartLoader() {
         {isGo ? "Go" : "Mission Control"}
       </p>
 
-      {/* Tire smoke */}
-      <div className="pointer-events-none absolute bottom-[10%] left-1/2 z-10 -translate-x-1/2">
-        {[-1, 0, 1].map((o, i) => (
-          <span
-            key={i}
-            className="absolute h-40 w-40 rounded-full bg-white/25 blur-2xl sm:h-56 sm:w-56"
-            style={{
-              left: `${o * 90 - 80}px`,
-              animation: launching
-                ? `smoke-burst 0.8s ease-out ${i * 0.05}s both`
-                : `smoke-build 1.6s ease-out ${i * 0.12}s both`,
-            }}
-          />
+      {/* Tire smoke — layered clusters behind each rear wheel, below the car (z-10) */}
+      <div
+        className="pointer-events-none absolute left-1/2 z-10 w-[86vw] max-w-[760px] -translate-x-1/2"
+        style={{ bottom: "9%", height: "32%" }}
+      >
+        {[22, 78].map((wheelX, side) => (
+          <div
+            key={side}
+            className="absolute"
+            style={{ left: `${wheelX}%`, bottom: 0, transform: "translateX(-50%)" }}
+          >
+            {/* wide ground cloud */}
+            <span
+              className="absolute bottom-0 h-[70px] w-[260px] -translate-x-1/2 rounded-full bg-white/20 blur-2xl sm:h-[90px] sm:w-[340px]"
+              style={
+                {
+                  "--smoke-o": isGo ? 0.42 : 0.26,
+                  animation: launching
+                    ? `smoke-burst 0.9s ease-out ${side * 0.04}s both`
+                    : `smoke-ground ${isGo ? 1.1 : 1.8}s ease-in-out ${side * 0.3}s infinite`,
+                } as CSSProperties
+              }
+            />
+            {/* layered rising puffs */}
+            {[
+              { size: 130, blur: "blur-xl", o: 0.4, dx: side === 0 ? -46 : 46, delay: 0 },
+              { size: 90, blur: "blur-lg", o: 0.5, dx: side === 0 ? -26 : 26, delay: 0.18 },
+              { size: 60, blur: "blur-md", o: 0.55, dx: side === 0 ? 12 : -12, delay: 0.36 },
+              { size: 180, blur: "blur-2xl", o: 0.26, dx: side === 0 ? -70 : 70, delay: 0.5 },
+            ].map((p, i) => (
+              <span
+                key={i}
+                className={`absolute bottom-2 -translate-x-1/2 rounded-full bg-white/25 ${p.blur}`}
+                style={
+                  {
+                    width: p.size,
+                    height: p.size,
+                    "--smoke-o": launching ? 0.75 : isGo ? p.o + 0.15 : p.o * 0.7,
+                    "--smoke-x": `${p.dx}px`,
+                    animation: launching
+                      ? `smoke-burst 0.85s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
+                      : isGo
+                        ? `smoke-swell 0.7s ease-out ${p.delay * 0.4}s both`
+                        : `smoke-rev 1.5s ease-in-out ${p.delay + side * 0.2}s infinite`,
+                  } as CSSProperties
+                }
+              />
+            ))}
+          </div>
         ))}
       </div>
 
