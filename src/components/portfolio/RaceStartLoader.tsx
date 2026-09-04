@@ -118,24 +118,26 @@ export function RaceStartLoader() {
             launching ? "blur-[1.5px]" : ""
           }`}
         />
-        {/* rear-wheel rotation (spoke discs over tire faces) */}
-        {[16, 84].map((left, i) => (
+        {/* wheel rotation (spoke blur over tire faces) */}
+        {[26.5, 73.5].map((left, i) => (
           <span
             key={i}
-            className="absolute h-[16%] w-[11%] rounded-full opacity-45"
+            className="absolute h-[13%] w-[8.5%] rounded-full"
             style={{
               left: `${left}%`,
-              bottom: "9%",
+              bottom: "16%",
               transform: "translateX(-50%)",
+              opacity: launching ? 0.32 : 0.2,
               backgroundImage:
-                "conic-gradient(from 0deg, rgba(255,255,255,0.35) 0 8deg, transparent 8deg 45deg, rgba(255,255,255,0.28) 45deg 53deg, transparent 53deg 90deg)",
+                "conic-gradient(from 0deg, rgba(255,255,255,0.3) 0 10deg, transparent 10deg 60deg, rgba(255,255,255,0.22) 60deg 70deg, transparent 70deg 120deg)",
               animation: launching
-                ? "wheel-spin 0.12s linear infinite"
-                : "wheel-spin 0.4s linear infinite",
-              filter: launching ? "blur(2px)" : "blur(0.5px)",
+                ? "wheel-spin 0.1s linear infinite"
+                : "wheel-spin 0.45s linear infinite",
+              filter: launching ? "blur(3px)" : "blur(1.5px)",
             }}
           />
         ))}
+
         {/* ground reflection */}
         <div className="mx-auto mt-[-2%] h-6 w-3/4 rounded-full bg-white/10 blur-xl" />
       </div>
