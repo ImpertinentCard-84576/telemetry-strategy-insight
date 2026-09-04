@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import carFront from "@/assets/race-car-front.png";
 
 type Phase = "lights" | "go" | "launch" | "done";
