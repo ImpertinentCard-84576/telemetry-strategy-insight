@@ -103,7 +103,7 @@ export function RaceStartLoader() {
                   animation: launching
                     ? `smoke-burst 0.9s ease-out ${side * 0.04}s both`
                     : `smoke-ground ${isGo ? 1.1 : 1.8}s ease-in-out ${side * 0.3}s infinite`,
-                } as React.CSSProperties
+                } as CSSProperties
               }
             />
             {/* layered rising puffs */}
@@ -127,7 +127,7 @@ export function RaceStartLoader() {
                       : isGo
                         ? `smoke-swell 0.7s ease-out ${p.delay * 0.4}s both`
                         : `smoke-rev 1.5s ease-in-out ${p.delay + side * 0.2}s infinite`,
-                  } as React.CSSProperties
+                  } as CSSProperties
                 }
               />
             ))}
