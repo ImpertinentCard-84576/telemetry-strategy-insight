@@ -273,30 +273,30 @@
 @keyframes wheel-spin {
   to { transform: translateX(-50%) rotate(360deg); }
 }
-/* Idle rev: thin wisps rising from the tires, looping subtly */
+/* Idle rev: visible wisps rising from the tires, looping */
 @keyframes smoke-rev {
-  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.45); }
-  35% { opacity: var(--smoke-o, 0.22); }
-  100% { opacity: 0; transform: translate3d(var(--smoke-x, 0px), -26px, 0) scale(1.15); }
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.55); }
+  35% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate3d(var(--smoke-x, 0px), -30px, 0) scale(1.35); }
 }
 /* Pre-launch: smoke swells and thickens around the rear wheels */
 @keyframes smoke-swell {
-  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.4); }
-  45% { opacity: var(--smoke-o, 0.3); }
-  100% { opacity: calc(var(--smoke-o, 0.3) * 0.55); transform: translate3d(var(--smoke-x, 0px), -34px, 0) scale(1.6); }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.5); }
+  45% { opacity: 0.9; }
+  100% { opacity: 0.65; transform: translate3d(var(--smoke-x, 0px), -38px, 0) scale(1.8); }
 }
-/* Launch: dense burst racing outward/upward with the acceleration */
+/* Launch: dense burst expanding outward, lingering briefly as a trail */
 @keyframes smoke-burst {
-  0% { opacity: var(--smoke-o, 0.5); transform: translate3d(0, 0, 0) scale(1); }
-  30% { opacity: calc(var(--smoke-o, 0.5) * 1.3); transform: translate3d(calc(var(--smoke-x, 0px) * 0.6), -20px, 0) scale(2); }
-  70% { opacity: calc(var(--smoke-o, 0.5) * 0.7); transform: translate3d(var(--smoke-x, 0px), -48px, 0) scale(3.1); }
-  100% { opacity: 0; transform: translate3d(calc(var(--smoke-x, 0px) * 1.6), -80px, 0) scale(4); }
+  0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(1.2); }
+  25% { opacity: 1; transform: translate3d(calc(var(--smoke-x, 0px) * 0.5), -16px, 0) scale(2.3); }
+  60% { opacity: 0.75; transform: translate3d(var(--smoke-x, 0px), -40px, 0) scale(3.6); }
+  100% { opacity: 0; transform: translate3d(calc(var(--smoke-x, 0px) * 1.9), -72px, 0) scale(5); }
 }
 /* Wide low cloud hugging the ground behind the car */
 @keyframes smoke-ground {
-  0% { opacity: 0; transform: translate3d(0, 8px, 0) scaleX(0.6); }
-  40% { opacity: var(--smoke-o, 0.25); }
-  100% { opacity: 0; transform: translate3d(0, -10px, 0) scaleX(1.7); }
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scaleX(0.7); }
+  40% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate3d(0, -12px, 0) scaleX(1.8); }
 }
 @keyframes speed-streak {
   0% { opacity: 0; transform: translateX(-50%) scaleX(0.2); }
