@@ -85,57 +85,74 @@ export function RaceStartLoader() {
         {isGo ? "Go" : "Mission Control"}
       </p>
 
-      {/* Tire smoke — layered clusters behind each rear wheel, below the car (z-10) */}
-      <div
-        className="pointer-events-none absolute left-1/2 z-10 w-[86vw] max-w-[760px] -translate-x-1/2"
-        style={{ bottom: "9%", height: "32%" }}
-      >
-        {[22, 78].map((wheelX, side) => (
-          <div
-            key={side}
-            className="absolute"
-            style={{ left: `${wheelX}%`, bottom: 0, transform: "translateX(-50%)" }}
-          >
-            {/* wide ground cloud */}
-            <span
-              className="absolute bottom-0 h-[70px] w-[260px] -translate-x-1/2 rounded-full bg-white/20 blur-2xl sm:h-[90px] sm:w-[340px]"
-              style={
-                {
-                  "--smoke-o": isGo ? 0.42 : 0.26,
-                  animation: launching
-                    ? `smoke-burst 0.9s ease-out ${side * 0.04}s both`
-                    : `smoke-ground ${isGo ? 1.1 : 1.8}s ease-in-out ${side * 0.3}s infinite`,
-                } as CSSProperties
-              }
-            />
-            {/* layered rising puffs */}
-            {[
-              { size: 130, blur: "blur-xl", o: 0.4, dx: side === 0 ? -46 : 46, delay: 0 },
-              { size: 90, blur: "blur-lg", o: 0.5, dx: side === 0 ? -26 : 26, delay: 0.18 },
-              { size: 60, blur: "blur-md", o: 0.55, dx: side === 0 ? 12 : -12, delay: 0.36 },
-              { size: 180, blur: "blur-2xl", o: 0.26, dx: side === 0 ? -70 : 70, delay: 0.5 },
-            ].map((p, i) => (
-              <span
-                key={i}
-                className={`absolute bottom-2 -translate-x-1/2 rounded-full bg-white/25 ${p.blur}`}
-                style={
-                  {
-                    width: p.size,
-                    height: p.size,
-                    "--smoke-o": launching ? 0.75 : isGo ? p.o + 0.15 : p.o * 0.7,
-                    "--smoke-x": `${p.dx}px`,
-                    animation: launching
-                      ? `smoke-burst 0.85s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
-                      : isGo
-                        ? `smoke-swell 0.7s ease-out ${p.delay * 0.4}s both`
-                        : `smoke-rev 1.5s ease-in-out ${p.delay + side * 0.2}s infinite`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-          </div>
-        ))}
-      </div>
+      {/* Tire smoke — dense layered clusters streaming from each rear tire.
+          One layer behind the car (z-10) and puffs in front of the tires (z-[16])
+          so the smoke reads clearly against both track and bodywork. */}
+      {[10, 16].map((z) => (
+        <div
+          key={z}
+          className="pointer-events-none absolute left-1/2 w-[86vw] max-w-[760px] -translate-x-1/2"
+          style={{ bottom: "6%", height: "38%", zIndex: z }}
+        >
+          {[22, 78].map((wheelX, side) => (
+            <div
+              key={side}
+              className="absolute"
+              style={{ left: `${wheelX}%`, bottom: 0 }}
+            >
+              {/* wide ground cloud (back layer only) */}
+              {z === 10 && (
+                <span
+                  className="absolute block rounded-full"
+                  style={
+                    {
+                      bottom: -10,
+                      width: 320,
+                      height: 110,
+                      marginLeft: -160,
+                      background:
+                        "radial-gradient(ellipse at center, rgba(235,235,240,0.85) 0%, rgba(215,215,225,0.45) 45%, rgba(200,200,210,0) 72%)",
+                      filter: "blur(14px)",
+                      animation: launching
+                        ? `smoke-burst 1.2s ease-out ${side * 0.05}s both`
+                        : `smoke-ground ${isGo ? 1.1 : 1.9}s ease-in-out ${side * 0.3}s infinite`,
+                    } as CSSProperties
+                  }
+                />
+              )}
+              {/* layered rising puffs */}
+              {[
+                { size: 150, blur: 10, dx: side === 0 ? -50 : 50, dy: 6, delay: 0 },
+                { size: 105, blur: 7, dx: side === 0 ? -24 : 24, dy: 26, delay: 0.18 },
+                { size: 70, blur: 4, dx: side === 0 ? 14 : -14, dy: 12, delay: 0.36 },
+                { size: 200, blur: 16, dx: side === 0 ? -78 : 78, dy: 0, delay: 0.5 },
+              ].map((p, i) => (
+                <span
+                  key={i}
+                  className="absolute block rounded-full"
+                  style={
+                    {
+                      bottom: p.dy,
+                      width: p.size,
+                      height: p.size,
+                      marginLeft: -p.size / 2,
+                      background:
+                        "radial-gradient(circle, rgba(245,245,248,0.9) 0%, rgba(225,225,232,0.55) 40%, rgba(205,205,215,0) 70%)",
+                      filter: `blur(${p.blur + (z === 16 ? 1 : 0)}px)`,
+                      "--smoke-x": `${p.dx}px`,
+                      animation: launching
+                        ? `smoke-burst 1.1s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.07 + side * 0.04}s both`
+                        : isGo
+                          ? `smoke-swell 0.7s ease-out ${p.delay * 0.4}s both`
+                          : `smoke-rev 1.5s ease-in-out ${p.delay + side * 0.2}s infinite`,
+                    } as CSSProperties
+                  }
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      ))}
 
       {/* Single centered car */}
       <div
