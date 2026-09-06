@@ -96,23 +96,25 @@ export function RaceStartLoader() {
             : "car-idle 0.14s linear infinite",
         }}
       >
-        {/* Rear-tire smoke. Each puff is a direct child of the car container so
-            its %-based size resolves against the car width and it inherits the
-            launch transform. layer 0 sits behind the bodywork, layer 1 in front
-            of the tires so the plume reads over the car. */}
+        {/* Rear-tire smoke. Each wisp is a direct child of the car container so
+            it inherits the launch transform and stays glued to the car. Wheel
+            contact patches sit at ~9% from the container bottom (tire center
+            16% minus half the 13% tire height) — every wisp originates there.
+            Layer 0 sits behind the bodywork, layer 1 in front of the tires. */}
         {[0, 1].map((layer) =>
           [26.5, 73.5].map((wheelX, side) => {
             const out = side === 0 ? -1 : 1;
             return (layer === 0
               ? [
-                  { size: 22, blur: 14, ox: out * 3, dx: out * 34, dy: -2, a: 0.7, delay: 0 },
-                  { size: 15, blur: 10, ox: out * -2, dx: out * 16, dy: 3, a: 0.62, delay: 0.2 },
-                  { size: 30, blur: 20, ox: out * 7, dx: out * 54, dy: -4, a: 0.5, delay: 0.42 },
-                  { size: 18, blur: 12, ox: out * 9, dx: out * 44, dy: 5, a: 0.45, delay: 0.6 },
+                  // small wisps right at the contact patch
+                  { size: 9, blur: 7, ox: out * 2, dx: out * 18, dy: 0, a: 0.42, delay: 0 },
+                  { size: 6, blur: 5, ox: out * -3, dx: out * 8, dy: 1, a: 0.38, delay: 0.24 },
+                  { size: 12, blur: 10, ox: out * 6, dx: out * 30, dy: 0, a: 0.3, delay: 0.46 },
+                  { size: 7, blur: 6, ox: out * 9, dx: out * 22, dy: 1, a: 0.28, delay: 0.66 },
                 ]
               : [
-                  { size: 11, blur: 7, ox: out * 1, dx: out * 12, dy: 0, a: 0.55, delay: 0.1 },
-                  { size: 8, blur: 5, ox: out * -3, dx: out * -6, dy: 2, a: 0.45, delay: 0.34 },
+                  { size: 6, blur: 4, ox: out * 1, dx: out * 10, dy: 0, a: 0.4, delay: 0.12 },
+                  { size: 4.5, blur: 3, ox: out * -2, dx: out * -4, dy: 1, a: 0.32, delay: 0.36 },
                 ]
             ).map((p, i) => (
               <span
@@ -121,12 +123,13 @@ export function RaceStartLoader() {
                 style={
                   {
                     left: `calc(${wheelX}% + ${p.ox}px)`,
-                    bottom: `${14 + p.dy}%`,
+                    bottom: `${9 + p.dy}%`,
                     width: `${p.size}%`,
                     aspectRatio: "1 / 1",
                     marginLeft: `${-p.size / 2}%`,
                     zIndex: layer === 0 ? 1 : 20,
-                    background: `radial-gradient(circle, rgba(246,246,250,${p.a}) 0%, rgba(226,226,234,${p.a * 0.55}) 45%, rgba(206,206,216,0) 75%)`,
+                    // soft, diffuse smoke: no hot core, fades out by 70% radius
+                    background: `radial-gradient(circle, rgba(236,236,243,${p.a}) 0%, rgba(224,224,232,${p.a * 0.5}) 38%, rgba(212,212,222,0) 70%)`,
                     filter: `blur(${p.blur}px)`,
                     "--smoke-x": `${p.dx}px`,
                     animation: launching
