@@ -96,58 +96,50 @@ export function RaceStartLoader() {
             : "car-idle 0.14s linear infinite",
         }}
       >
-        {/* Rear-tire smoke emitters. layer 0 renders behind the bodywork,
-            layer 1 in front of the tires so the plume reads over the car. */}
+        {/* Rear-tire smoke. Each puff is a direct child of the car container so
+            its %-based size resolves against the car width and it inherits the
+            launch transform. layer 0 sits behind the bodywork, layer 1 in front
+            of the tires so the plume reads over the car. */}
         {[0, 1].map((layer) =>
-          [26.5, 73.5].map((wheelX, side) => (
-            <div
-              key={`${layer}-${side}`}
-              className="pointer-events-none absolute"
-              style={{
-                left: `${wheelX}%`,
-                bottom: "14%",
-                width: 0,
-                height: 0,
-                zIndex: layer === 0 ? 1 : 20,
-              }}
-            >
-              {(layer === 0
-                ? [
-                    { size: 26, blur: 1.4, dx: side === 0 ? -9 : 9, dy: -1, delay: 0 },
-                    { size: 18, blur: 1, dx: side === 0 ? -4 : 4, dy: 2, delay: 0.22 },
-                    { size: 34, blur: 2, dx: side === 0 ? -14 : 14, dy: -2, delay: 0.44 },
-                  ]
-                : [
-                    { size: 13, blur: 0.6, dx: side === 0 ? -3 : 3, dy: 0, delay: 0.1 },
-                    { size: 9, blur: 0.4, dx: side === 0 ? 2 : -2, dy: 1, delay: 0.34 },
-                  ]
-              ).map((p, i) => (
-                <span
-                  key={i}
-                  className="absolute block rounded-full"
-                  style={
-                    {
-                      bottom: `${p.dy}%`,
-                      width: `${p.size}%`,
-                      // square puffs relative to container width
-                      aspectRatio: "1 / 1",
-                      marginLeft: `${-p.size / 2}%`,
-                      background:
-                        "radial-gradient(circle, rgba(248,248,252,0.95) 0%, rgba(228,228,236,0.6) 42%, rgba(206,206,216,0) 72%)",
-                      filter: `blur(${p.blur}px)`,
-                      "--smoke-x": `${p.dx}px`,
-                      animation: launching
-                        ? `smoke-burst 1.05s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
-                        : isGo
-                          ? `smoke-swell 0.55s ease-out ${p.delay * 0.35}s both`
-                          : `smoke-rev 1.4s ease-in-out ${p.delay + side * 0.18}s infinite`,
-                    } as CSSProperties
-                  }
-                />
-              ))}
-            </div>
-          )),
+          [26.5, 73.5].map((wheelX, side) =>
+            (layer === 0
+              ? [
+                  { size: 26, blur: 8, dx: side === 0 ? -30 : 30, dy: -3, delay: 0 },
+                  { size: 18, blur: 6, dx: side === 0 ? -14 : 14, dy: 2, delay: 0.22 },
+                  { size: 34, blur: 12, dx: side === 0 ? -48 : 48, dy: -5, delay: 0.44 },
+                ]
+              : [
+                  { size: 13, blur: 4, dx: side === 0 ? -10 : 10, dy: 0, delay: 0.1 },
+                  { size: 9, blur: 3, dx: side === 0 ? 6 : -6, dy: 2, delay: 0.34 },
+                ]
+            ).map((p, i) => (
+              <span
+                key={`${layer}-${side}-${i}`}
+                className="pointer-events-none absolute block rounded-full"
+                style={
+                  {
+                    left: `${wheelX}%`,
+                    bottom: `${14 + p.dy}%`,
+                    width: `${p.size}%`,
+                    aspectRatio: "1 / 1",
+                    marginLeft: `${-p.size / 2}%`,
+                    zIndex: layer === 0 ? 1 : 20,
+                    background:
+                      "radial-gradient(circle, rgba(248,248,252,0.95) 0%, rgba(228,228,236,0.6) 42%, rgba(206,206,216,0) 72%)",
+                    filter: `blur(${p.blur}px)`,
+                    "--smoke-x": `${p.dx}px`,
+                    animation: launching
+                      ? `smoke-burst 1.05s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
+                      : isGo
+                        ? `smoke-swell 0.55s ease-out ${p.delay * 0.35}s both`
+                        : `smoke-rev 1.4s ease-in-out ${p.delay + side * 0.18}s infinite`,
+                  } as CSSProperties
+                }
+              />
+            )),
+          ),
         )}
+
 
         <img
           src={carFront}
