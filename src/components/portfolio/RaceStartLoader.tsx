@@ -101,16 +101,18 @@ export function RaceStartLoader() {
             launch transform. layer 0 sits behind the bodywork, layer 1 in front
             of the tires so the plume reads over the car. */}
         {[0, 1].map((layer) =>
-          [26.5, 73.5].map((wheelX, side) =>
-            (layer === 0
+          [26.5, 73.5].map((wheelX, side) => {
+            const out = side === 0 ? -1 : 1;
+            return (layer === 0
               ? [
-                  { size: 26, blur: 8, dx: side === 0 ? -30 : 30, dy: -3, delay: 0 },
-                  { size: 18, blur: 6, dx: side === 0 ? -14 : 14, dy: 2, delay: 0.22 },
-                  { size: 34, blur: 12, dx: side === 0 ? -48 : 48, dy: -5, delay: 0.44 },
+                  { size: 22, blur: 14, ox: out * 3, dx: out * 34, dy: -2, a: 0.7, delay: 0 },
+                  { size: 15, blur: 10, ox: out * -2, dx: out * 16, dy: 3, a: 0.62, delay: 0.2 },
+                  { size: 30, blur: 20, ox: out * 7, dx: out * 54, dy: -4, a: 0.5, delay: 0.42 },
+                  { size: 18, blur: 12, ox: out * 9, dx: out * 44, dy: 5, a: 0.45, delay: 0.6 },
                 ]
               : [
-                  { size: 13, blur: 4, dx: side === 0 ? -10 : 10, dy: 0, delay: 0.1 },
-                  { size: 9, blur: 3, dx: side === 0 ? 6 : -6, dy: 2, delay: 0.34 },
+                  { size: 11, blur: 7, ox: out * 1, dx: out * 12, dy: 0, a: 0.55, delay: 0.1 },
+                  { size: 8, blur: 5, ox: out * -3, dx: out * -6, dy: 2, a: 0.45, delay: 0.34 },
                 ]
             ).map((p, i) => (
               <span
@@ -118,14 +120,13 @@ export function RaceStartLoader() {
                 className="pointer-events-none absolute block rounded-full"
                 style={
                   {
-                    left: `${wheelX}%`,
+                    left: `calc(${wheelX}% + ${p.ox}px)`,
                     bottom: `${14 + p.dy}%`,
                     width: `${p.size}%`,
                     aspectRatio: "1 / 1",
                     marginLeft: `${-p.size / 2}%`,
                     zIndex: layer === 0 ? 1 : 20,
-                    background:
-                      "radial-gradient(circle, rgba(248,248,252,0.95) 0%, rgba(228,228,236,0.6) 42%, rgba(206,206,216,0) 72%)",
+                    background: `radial-gradient(circle, rgba(246,246,250,${p.a}) 0%, rgba(226,226,234,${p.a * 0.55}) 45%, rgba(206,206,216,0) 75%)`,
                     filter: `blur(${p.blur}px)`,
                     "--smoke-x": `${p.dx}px`,
                     animation: launching
@@ -136,9 +137,10 @@ export function RaceStartLoader() {
                   } as CSSProperties
                 }
               />
-            )),
-          ),
+            ));
+          }),
         )}
+
 
 
         <img
