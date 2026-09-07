@@ -129,6 +129,9 @@ export function RaceStartLoader() {
                       width: `${p.size}%`,
                       aspectRatio: "1 / 1",
                       marginLeft: `${-p.size / 2}%`,
+                      // grow upward from the ground so the burst never sinks
+                      // below the tire contact patch
+                      transformOrigin: "50% 100%",
                       zIndex: layer === 0 ? 1 : 20,
                       // soft, diffuse smoke: no hot core, fades out by 70% radius
                       background: `radial-gradient(circle, rgba(236,236,243,${p.a}) 0%, rgba(224,224,232,${p.a * 0.5}) 38%, rgba(212,212,222,0) 70%)`,
