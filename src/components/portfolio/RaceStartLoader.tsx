@@ -96,66 +96,70 @@ export function RaceStartLoader() {
             : "car-idle 0.14s linear infinite",
         }}
       >
-        {/* Rear-tire smoke. Each wisp is a direct child of the car container so
-            it inherits the launch transform and stays glued to the car. Wheel
-            contact patches sit at ~9% from the container bottom (tire center
-            16% minus half the 13% tire height) — every wisp originates there.
-            Layer 0 sits behind the bodywork, layer 1 in front of the tires. */}
-        {[0, 1].map((layer) =>
-          [26.5, 73.5].map((wheelX, side) => {
-            const out = side === 0 ? -1 : 1;
-            return (layer === 0
-              ? [
-                  // small wisps right at the contact patch
-                  { size: 9, blur: 7, ox: out * 2, dx: out * 18, dy: 0, a: 0.42, delay: 0 },
-                  { size: 6, blur: 5, ox: out * -3, dx: out * 8, dy: 1, a: 0.38, delay: 0.24 },
-                  { size: 12, blur: 10, ox: out * 6, dx: out * 30, dy: 0, a: 0.3, delay: 0.46 },
-                  { size: 7, blur: 6, ox: out * 9, dx: out * 22, dy: 1, a: 0.28, delay: 0.66 },
-                ]
-              : [
-                  { size: 6, blur: 4, ox: out * 1, dx: out * 10, dy: 0, a: 0.4, delay: 0.12 },
-                  { size: 4.5, blur: 3, ox: out * -2, dx: out * -4, dy: 1, a: 0.32, delay: 0.36 },
-                ]
-            ).map((p, i) => (
-              <span
-                key={`${layer}-${side}-${i}`}
-                className="pointer-events-none absolute block rounded-full"
-                style={
-                  {
-                    left: `calc(${wheelX}% + ${p.ox}px)`,
-                    bottom: `${9 + p.dy}%`,
-                    width: `${p.size}%`,
-                    aspectRatio: "1 / 1",
-                    marginLeft: `${-p.size / 2}%`,
-                    zIndex: layer === 0 ? 1 : 20,
-                    // soft, diffuse smoke: no hot core, fades out by 70% radius
-                    background: `radial-gradient(circle, rgba(236,236,243,${p.a}) 0%, rgba(224,224,232,${p.a * 0.5}) 38%, rgba(212,212,222,0) 70%)`,
-                    filter: `blur(${p.blur}px)`,
-                    "--smoke-x": `${p.dx}px`,
-                    animation: launching
-                      ? `smoke-burst 1.05s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
-                      : isGo
-                        ? `smoke-swell 0.55s ease-out ${p.delay * 0.35}s both`
-                        : `smoke-rev 1.4s ease-in-out ${p.delay + side * 0.18}s infinite`,
-                  } as CSSProperties
-                }
-              />
-            ));
-          }),
-        )}
+        {/* Car image + tire smoke share one wrapper so smoke positions resolve
+            against the IMAGE height — the rear-tire contact patches sit at the
+            image's bottom edge (~2%), and the smoke stays glued to the tires. */}
+        <div className="relative">
+          {/* Rear-tire smoke. Layer 0 sits behind the bodywork (z-1), layer 1
+              in front of the tires (z-20). Every wisp originates at the contact
+              patch directly under each rear wheel. */}
+          {[0, 1].map((layer) =>
+            [26.5, 73.5].map((wheelX, side) => {
+              const out = side === 0 ? -1 : 1;
+              return (layer === 0
+                ? [
+                    // small wisps right at the contact patch
+                    { size: 9, blur: 7, ox: out * 2, dx: out * 18, dy: 0, a: 0.42, delay: 0 },
+                    { size: 6, blur: 5, ox: out * -3, dx: out * 8, dy: 1, a: 0.38, delay: 0.24 },
+                    { size: 12, blur: 10, ox: out * 6, dx: out * 30, dy: 0, a: 0.3, delay: 0.46 },
+                    { size: 7, blur: 6, ox: out * 9, dx: out * 22, dy: 1, a: 0.28, delay: 0.66 },
+                  ]
+                : [
+                    { size: 6, blur: 4, ox: out * 1, dx: out * 10, dy: 0, a: 0.4, delay: 0.12 },
+                    { size: 4.5, blur: 3, ox: out * -2, dx: out * -4, dy: 1, a: 0.32, delay: 0.36 },
+                  ]
+              ).map((p, i) => (
+                <span
+                  key={`${layer}-${side}-${i}`}
+                  className="pointer-events-none absolute block rounded-full"
+                  style={
+                    {
+                      left: `calc(${wheelX}% + ${p.ox}px)`,
+                      bottom: `${21.5 + p.dy}%`,
+                      width: `${p.size}%`,
+                      aspectRatio: "1 / 1",
+                      marginLeft: `${-p.size / 2}%`,
+                      // grow upward from the ground so the burst never sinks
+                      // below the tire contact patch
+                      transformOrigin: "50% 100%",
+                      zIndex: layer === 0 ? 1 : 20,
+                      // soft, diffuse smoke: no hot core, fades out by 70% radius
+                      background: `radial-gradient(circle, rgba(236,236,243,${p.a}) 0%, rgba(224,224,232,${p.a * 0.5}) 38%, rgba(212,212,222,0) 70%)`,
+                      filter: `blur(${p.blur}px)`,
+                      "--smoke-x": `${p.dx}px`,
+                      animation: launching
+                        ? `smoke-burst 1.05s cubic-bezier(0.2,0.6,0.3,1) ${i * 0.06 + side * 0.03}s both`
+                        : isGo
+                          ? `smoke-swell 0.55s ease-out ${p.delay * 0.35}s both`
+                          : `smoke-rev 1.4s ease-in-out ${p.delay + side * 0.18}s infinite`,
+                    } as CSSProperties
+                  }
+                />
+              ));
+            }),
+          )}
 
-
-
-        <img
-          src={carFront}
-          alt=""
-          role="presentation"
-          width={760}
-          height={507}
-          className={`relative z-10 w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.85)] ${
-            launching ? "blur-[1.5px]" : ""
-          }`}
-        />
+          <img
+            src={carFront}
+            alt=""
+            role="presentation"
+            width={760}
+            height={507}
+            className={`relative z-10 w-full drop-shadow-[0_30px_60px_rgba(0,0,0,0.85)] ${
+              launching ? "blur-[1.5px]" : ""
+            }`}
+          />
+        </div>
         {/* wheel rotation (spoke blur over tire faces) */}
         {[26.5, 73.5].map((left, i) => (
           <span
@@ -163,7 +167,7 @@ export function RaceStartLoader() {
             className="absolute z-[15] h-[13%] w-[8.5%] rounded-full"
             style={{
               left: `${left}%`,
-              bottom: "16%",
+              bottom: "20.5%",
               transform: "translateX(-50%)",
               opacity: launching ? 0.32 : 0.2,
               backgroundImage:
