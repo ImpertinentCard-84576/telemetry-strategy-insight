@@ -125,7 +125,7 @@ export function RaceStartLoader() {
                   style={
                     {
                       left: `calc(${wheelX}% + ${p.ox}px)`,
-                      bottom: `${1.5 + p.dy}%`,
+                      bottom: `${21.5 + p.dy}%`,
                       width: `${p.size}%`,
                       aspectRatio: "1 / 1",
                       marginLeft: `${-p.size / 2}%`,
