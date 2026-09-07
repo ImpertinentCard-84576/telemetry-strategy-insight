@@ -167,7 +167,7 @@ export function RaceStartLoader() {
             className="absolute z-[15] h-[13%] w-[8.5%] rounded-full"
             style={{
               left: `${left}%`,
-              bottom: "16%",
+              bottom: "20.5%",
               transform: "translateX(-50%)",
               opacity: launching ? 0.32 : 0.2,
               backgroundImage:
