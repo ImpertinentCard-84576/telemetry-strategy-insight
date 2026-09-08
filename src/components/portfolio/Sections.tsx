@@ -1,4 +1,4 @@
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { memo, useRef, useState } from "react";
 import {
   Award, BarChart3, Briefcase, Code, Database, Download, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
