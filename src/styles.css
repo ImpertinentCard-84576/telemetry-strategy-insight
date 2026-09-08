@@ -303,6 +303,13 @@
   30% { opacity: 0.5; }
   100% { opacity: 0; transform: translateX(-50%) scaleX(1.15); }
 }
+@keyframes lane-sweep {
+  0% { transform: translateY(-120%); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.5; }
+  100% { transform: translateY(1400%); opacity: 0; }
+}
+@utility animate-lane-sweep { animation: lane-sweep 6.5s linear infinite; }
 
 @utility animate-spin-slow { animation: spin-slow 22s linear infinite; }
 @utility animate-spin-slower { animation: spin-slow 48s linear infinite; }
