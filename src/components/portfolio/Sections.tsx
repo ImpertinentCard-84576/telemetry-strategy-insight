@@ -551,8 +551,8 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-70px" }}
         transition={{ duration: 0.55, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className={`glass group relative flex flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${
-          p.featured ? "" : "lg:ml-10 lg:max-w-[860px]"
+        className={`glass group relative flex w-full flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${
+          p.featured ? "lg:min-h-[620px]" : "lg:ml-10 lg:min-h-[580px] lg:max-w-[920px]"
         }`}
         style={{ "--project-accent": p.accent } as React.CSSProperties}
       >
@@ -561,11 +561,17 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
           className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70 transition-opacity duration-500 group-hover:opacity-100"
           style={{ background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)` }}
         />
-        <div className={p.featured ? "flex flex-col lg:flex-row" : "contents"}>
+        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
           {/* Dashboard preview */}
-          <div className={`relative p-2.5 ${p.featured ? "lg:w-1/2 lg:shrink-0" : ""}`}>
+          <div
+            className={`relative shrink-0 p-2.5 ${
+              p.featured ? "lg:w-[48%]" : "lg:w-[42%]"
+            }`}
+          >
             <div
-              className={`relative w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-14px_rgba(0,0,0,0.75)] ${p.featured ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[360px]" : "aspect-[16/9]"}`}
+              className={`relative w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-14px_rgba(0,0,0,0.75)] ${
+                p.featured ? "aspect-[16/10] lg:aspect-auto lg:h-full" : "aspect-[16/9] lg:aspect-auto lg:h-full"
+              }`}
               style={{ background: p.g }}
             >
               <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
@@ -600,11 +606,11 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
           </div>
 
           {/* Body */}
-          <div className={`flex flex-1 flex-col px-6 pb-6 pt-1 ${p.featured ? "lg:pt-5" : ""}`}>
+          <div className="flex min-w-0 flex-1 flex-col px-5 pb-5 pt-2 sm:px-6 sm:pb-6 lg:p-6">
             {/* Title */}
             <div>
               <h3
-                className={`font-display font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[var(--project-accent)] ${p.featured ? "text-2xl" : "text-lg"}`}
+                className={`font-display font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[var(--project-accent)] ${p.featured ? "text-2xl" : "text-xl"}`}
               >
                 {p.t}
               </h3>
