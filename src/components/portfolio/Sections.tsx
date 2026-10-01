@@ -1,10 +1,11 @@
-import { motion, useInView, useScroll, useSpring, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { memo, useRef, useState } from "react";
 import {
   Award, BarChart3, Briefcase, Code, Database, Download, ExternalLink, Github, GraduationCap, Lightbulb, Mail,
   MapPin, Send, Table, Trophy, User, Linkedin, Twitter, ArrowUpRight, Target, Wrench,
 } from "lucide-react";
 import { SectionHeading } from "./Analytics";
+import { Button } from "@/components/ui/button";
 
 const careerProfile = [
   { icon: Target, label: "Current Role", value: "Associate — Data Analytics · Full-Time" },
@@ -421,14 +422,7 @@ const projects: Project[] = [
 ];
 
 export function Projects() {
-  const laneRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: laneRef,
-    offset: ["start 85%", "end 60%"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 30, mass: 0.4 });
-
   const featured = projects.filter((p) => p.featured);
   const regular = projects.filter((p) => !p.featured);
   const ordered = [...featured, ...regular];
@@ -455,38 +449,13 @@ export function Projects() {
           ))}
         </div>
 
-        {/* ===== Pit lane ===== */}
-        <div ref={laneRef} className="relative mt-12 pl-8 sm:pl-12 lg:pl-16">
-          {/* Track */}
-          <div aria-hidden className="pointer-events-none absolute inset-y-0 left-2 w-[14px] sm:left-3 lg:left-4">
-            {/* Asphalt */}
-            <div className="absolute inset-y-0 left-1/2 w-[14px] -translate-x-1/2 rounded-full bg-gradient-to-b from-white/[0.07] via-white/[0.04] to-transparent ring-1 ring-inset ring-white/[0.06]" />
-            {/* Dashed centre line */}
-            <div
-              className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 opacity-40"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(to bottom, rgba(255,255,255,0.5) 0 10px, transparent 10px 24px)",
-              }}
-            />
-            {/* Scroll-driven progress line */}
-            <motion.div
-              className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 origin-top rounded-full"
-              style={{
-                scaleY: reduce ? 1 : progress,
-                background: "linear-gradient(to bottom, #FF1801, #00E5FF)",
-                boxShadow: "0 0 10px rgba(255,24,1,0.35)",
-              }}
-            />
-            {/* Moving track-line accent */}
-            {!reduce && (
-              <div className="absolute inset-y-0 left-1/2 w-[2px] -translate-x-1/2 overflow-hidden">
-                <div className="animate-lane-sweep absolute left-0 h-24 w-full bg-gradient-to-b from-transparent via-white/70 to-transparent" />
-              </div>
-            )}
+        {/* ===== Self-contained pit garages ===== */}
+        <div className="relative mt-12">
+          <div aria-hidden className="pointer-events-none absolute inset-0 hidden lg:block">
+            <div className="absolute left-1/2 top-[24%] h-[52%] w-px -translate-x-1/2 border-l border-dashed border-accent/15" />
+            <div className="absolute left-[24%] top-1/2 h-px w-[52%] -translate-y-1/2 border-t border-dashed border-accent/15" />
           </div>
-
-          <div className="flex flex-col gap-8 lg:gap-10">
+          <div className="relative grid items-stretch gap-8 lg:grid-cols-2">
             {ordered.map((p, i) => (
               <PitStop key={p.t} p={p} index={projects.indexOf(p)} order={i} reduce={!!reduce} />
             ))}
@@ -498,216 +467,112 @@ export function Projects() {
 }
 
 function PitStop({ p, index, order, reduce }: { p: Project; index: number; order: number; reduce: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [18, -18]);
-
   return (
     <motion.div
-      ref={ref}
-      style={{ y }}
-      className="relative"
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.5, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      className="relative flex min-h-0"
     >
-      {/* Station marker */}
-      <div aria-hidden className="pointer-events-none absolute top-8 -left-8 sm:-left-12 lg:-left-16">
-        <div className="relative flex items-center" style={{ height: 0 }}>
-          <span
-            className={`absolute left-[9px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:left-[12px] lg:left-[16px] ${
-              p.featured ? "h-4 w-4" : "h-2.5 w-2.5"
-            }`}
-            style={{
-              background: p.accent,
-              boxShadow: `0 0 0 3px rgba(5,5,5,0.9), 0 0 12px ${p.accent}66`,
-            }}
-          />
-          <span
-            className="absolute left-[9px] h-px -translate-y-1/2 sm:left-[12px] lg:left-[16px]"
-            style={{
-              width: p.featured ? 34 : 26,
-              background: `linear-gradient(90deg, ${p.accent}99, transparent)`,
-            }}
-          />
-        </div>
-      </div>
+      {/* Short entry and exit markings keep the journey secondary to the station. */}
+      <div aria-hidden className="pointer-events-none absolute -left-4 top-14 hidden h-px w-4 bg-accent/35 sm:block" />
+      <div aria-hidden className="pointer-events-none absolute -right-4 bottom-14 hidden h-px w-4 bg-accent/35 sm:block" />
 
-      {/* Station label */}
-      <motion.div
-        initial={{ opacity: 0, x: -10 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.4, delay: order * 0.05 }}
-        className="mb-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/45"
-      >
-        <span style={{ color: p.accent }}>PIT {String(index + 1).padStart(2, "0")}</span>
-        <span className="h-px w-6 bg-white/15" />
-        <span>{p.featured ? "Main Stop" : "Secondary Stop"}</span>
-      </motion.div>
-
-      <motion.article
-        initial={{ opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-70px" }}
-        transition={{ duration: 0.55, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
-        className={`glass group relative flex w-full flex-col overflow-hidden p-0 transition-all duration-500 hover:-translate-y-1 hover:border-white/18 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] ${
-          p.featured ? "lg:min-h-[620px]" : "lg:ml-10 lg:min-h-[580px] lg:max-w-[920px]"
-        }`}
+      <article
+        className="group relative flex min-h-[720px] w-full flex-col overflow-hidden rounded-sm border border-white/10 bg-surface shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_30px_80px_-36px_rgba(0,184,204,0.18)] lg:min-h-[760px]"
         style={{ "--project-accent": p.accent } as React.CSSProperties}
       >
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-70 transition-opacity duration-500 group-hover:opacity-100"
-          style={{ background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)` }}
-        />
-        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-          {/* Dashboard preview */}
-          <div
-            className={`relative shrink-0 p-2.5 ${
-              p.featured ? "lg:w-[48%]" : "lg:w-[42%]"
-            }`}
-          >
-            <div
-              className={`relative w-full overflow-hidden rounded-xl ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-14px_rgba(0,0,0,0.75)] ${
-                p.featured ? "aspect-[16/10] lg:aspect-auto lg:h-full" : "aspect-[16/9] lg:aspect-auto lg:h-full"
-              }`}
-              style={{ background: p.g }}
-            >
+        {/* Garage lintel / bay identity */}
+        <div className="relative flex min-h-12 items-center justify-between gap-3 border-b border-white/10 bg-white/[0.025] px-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-7 shrink-0 items-center border border-accent/40 bg-accent/10 px-2 font-mono text-[10px] font-bold text-accent">
+              BAY {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="truncate font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">{p.domain}</span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1" aria-label={p.featured ? "Featured main station" : "Case study station"}>
+            {[0, 1, 2].map((light) => (
+              <span key={light} className={`h-3 w-1 ${light === 2 ? "bg-accent/80" : "bg-white/15"}`} />
+            ))}
+          </div>
+        </div>
+
+        {/* Individual pit-box apron */}
+        <div aria-hidden className="relative h-9 overflow-hidden border-b border-white/[0.06] bg-background">
+          <div className="absolute left-0 top-1/2 h-px w-[38%] bg-gradient-to-r from-transparent via-white/25 to-accent/60" />
+          <div className="absolute right-0 top-1/2 h-px w-[38%] bg-gradient-to-l from-transparent via-white/25 to-accent/60" />
+          <div className="absolute left-1/2 top-1/2 h-5 w-20 -translate-x-1/2 -translate-y-1/2 border-x border-accent/35 bg-accent/[0.025]" />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[8px] uppercase tracking-[0.22em] text-accent/70">Pit box</span>
+        </div>
+
+        <div className="grid flex-1 grid-rows-[auto_1fr]">
+          {/* Analytics monitor */}
+          <div className="relative p-3 sm:p-4">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-white/10 bg-background shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]" style={{ background: p.g }}>
               <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
                 <DashboardPreview viz={p.viz} accent={p.accent} />
               </div>
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
-              {/* Top chrome */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background/80 to-transparent" />
               <div className="absolute inset-x-2.5 top-2.5 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 rounded-md border border-white/15 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/90 backdrop-blur">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#00FF88]/80" />
-                  {p.domain}
+                <div className="flex items-center gap-1.5 border border-white/15 bg-background/70 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white/80 backdrop-blur">
+                  <span className="h-1.5 w-1.5 rounded-full bg-neon/80" />
+                  Live analysis
                 </div>
-                <div className="flex items-center gap-1.5">
-                  {p.featured && (
-                    <div
-                      className="rounded-md border px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest backdrop-blur"
-                      style={{
-                        borderColor: `${p.accent}66`,
-                        background: `${p.accent}1f`,
-                        color: p.accent,
-                      }}
-                    >
-                      ★ Featured
-                    </div>
-                  )}
-                  <div className="rounded-md border border-white/15 bg-black/50 px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-white/60 backdrop-blur">
-                    Case {String(index + 1).padStart(2, "0")}
-                  </div>
+                <div className="border border-white/15 bg-background/70 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white/55 backdrop-blur">
+                  {p.featured ? "Featured" : `Case ${String(index + 1).padStart(2, "0")}`}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Body */}
-          <div className="flex min-w-0 flex-1 flex-col px-5 pb-5 pt-2 sm:px-6 sm:pb-6 lg:p-6">
-            {/* Title */}
-            <div>
-              <h3
-                className={`font-display font-bold tracking-tight text-white transition-colors duration-300 group-hover:text-[var(--project-accent)] ${p.featured ? "text-2xl" : "text-xl"}`}
-              >
-                {p.t}
-              </h3>
+          {/* Professional analytics workspace */}
+          <div className="grid min-h-0 grid-rows-[auto_auto_1fr_auto] gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
+            <div className="border-l-2 border-accent/65 pl-3">
+              <h3 className="font-display text-xl font-bold text-white transition-colors duration-300 group-hover:text-accent sm:text-2xl">{p.t}</h3>
               <p className="mt-1 text-sm leading-snug text-white/55">{p.tagline}</p>
-              {p.headline && (
-                <p
-                  className="mt-3 rounded-lg border-l-2 bg-white/[0.02] px-3 py-2 text-sm font-medium leading-snug text-white/85"
-                  style={{ borderColor: p.accent }}
-                >
-                  {p.headline}
-                </p>
-              )}
+              {p.headline && <p className="mt-2 text-sm font-medium leading-snug text-white/85">{p.headline}</p>}
             </div>
 
-            {/* Impact */}
-            <div className="mt-5">
-              <SectionLabel icon={Trophy} label="Business Impact" />
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
+            <div className="border-y border-white/[0.07] py-3">
+              <SectionLabel icon={Trophy} label="Impact console" />
+              <div className="mt-2 grid grid-cols-3 divide-x divide-white/[0.07]">
                 {p.impact.map((k, ki) => (
-                  <div
-                    key={k.l}
-                    className={`rounded-lg border px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${ki === 0 ? "" : "border-white/10 bg-white/[0.03]"}`}
-                    style={ki === 0 ? { borderColor: `${p.accent}55`, background: `${p.accent}12` } : undefined}
-                  >
-                    <div
-                      className={`font-display font-black tabular-nums leading-none ${ki === 0 ? (p.featured ? "text-xl" : "text-lg") : "text-lg"}`}
-                      style={{ color: p.accent }}
-                    >
-                      {k.v}
-                    </div>
-                    <div className="mt-1.5 font-mono text-[9px] uppercase tracking-widest text-white/65">
-                      {k.l}
-                    </div>
+                  <div key={k.l} className="min-w-0 px-2 first:pl-0 last:pr-0">
+                    <div className={`font-display font-black tabular-nums leading-none ${ki === 0 ? "text-xl text-accent" : "text-lg text-white"}`}>{k.v}</div>
+                    <div className="mt-1.5 break-words font-mono text-[8px] uppercase tracking-[0.12em] text-white/50">{k.l}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Business case */}
-            <div className="mt-5 border-t border-white/5 pt-5">
+            <div className="min-h-0">
               <SectionLabel icon={Target} label="Business Case" />
-              <dl className="mt-2.5 space-y-2.5">
+              <dl className="mt-2.5 space-y-2">
                 <CaseRow icon={Target} label="Problem" color={p.accent}>{p.problem}</CaseRow>
                 <CaseRow icon={Wrench} label="Solution" color={p.accent}>{p.analysis}</CaseRow>
                 <CaseRow icon={Lightbulb} label="Insight" color={p.accent}>{p.insight}</CaseRow>
               </dl>
-              <div className="mt-2.5 flex items-start gap-1.5 font-mono text-[10px] leading-snug text-white/65">
+              <div className="mt-2.5 flex items-start gap-1.5 border-t border-white/[0.05] pt-2.5 font-mono text-[9px] leading-snug text-white/55">
                 <Database className="mt-px h-3 w-3 shrink-0" />
                 <span>{p.dataset}</span>
               </div>
             </div>
 
-            {/* Tools */}
-            <div className="mt-5">
-              <SectionLabel icon={Wrench} label="Tools" />
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {p.tools.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] font-medium tracking-wide text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.08]"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            <div className="grid gap-3 border-t border-white/[0.07] pt-4">
+              <div className="flex flex-wrap gap-1.5">
+                {p.tools.map((tag) => <span key={tag} className="rounded-sm border border-white/10 bg-white/[0.025] px-2 py-1 font-mono text-[9px] font-medium text-white/65">{tag}</span>)}
               </div>
-            </div>
-
-            {/* CTAs — disabled until real destinations are wired up */}
-            <div className="mt-auto flex items-center gap-2 border-t border-white/5 pt-5">
-              <button
-                type="button"
-                disabled
-                title="Code repository coming soon"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 text-xs font-semibold text-white/40 cursor-not-allowed"
-              >
-                <Github className="h-3.5 w-3.5" /> Code
-              </button>
-              <button
-                type="button"
-                disabled
-                title="Live demo coming soon"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.02] px-3 text-xs font-semibold text-white/40 cursor-not-allowed"
-              >
-                <ExternalLink className="h-3.5 w-3.5" /> Live
-              </button>
-              <button
-                type="button"
-                disabled
-                title="Case study coming soon"
-                className="ml-auto inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-semibold text-white/40 cursor-not-allowed"
-              >
-                Case Study <ArrowUpRight className="h-3.5 w-3.5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <Button type="button" variant="outline" size="sm" disabled title="Code repository coming soon" className="rounded-sm border-white/10 bg-transparent text-white/45"><Github /> Code</Button>
+                <Button type="button" variant="outline" size="sm" disabled title="Live demo coming soon" className="rounded-sm border-white/10 bg-transparent text-white/45"><ExternalLink /> Live</Button>
+                <Button type="button" size="sm" disabled title="Case study coming soon" className="ml-auto rounded-sm bg-accent text-accent-foreground">Case Study <ArrowUpRight /></Button>
+              </div>
             </div>
           </div>
         </div>
-      </motion.article>
+        <div aria-hidden className="h-1 w-full bg-gradient-to-r from-accent/80 via-accent/30 to-transparent" />
+      </article>
     </motion.div>
   );
 }
