@@ -480,7 +480,7 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
       <div aria-hidden className="pointer-events-none absolute -right-4 bottom-14 hidden h-px w-4 bg-accent/35 sm:block" />
 
       <article
-        className="group relative flex min-h-[720px] w-full flex-col overflow-hidden rounded-sm border border-white/10 bg-surface shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_30px_80px_-36px_rgba(0,184,204,0.18)] lg:min-h-[760px]"
+        className="group relative flex min-h-[970px] w-full flex-col overflow-hidden rounded-sm border border-white/10 bg-surface shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_30px_80px_-36px_rgba(0,184,204,0.18)] sm:min-h-[900px] lg:min-h-[930px]"
         style={{ "--project-accent": p.accent } as React.CSSProperties}
       >
         {/* Garage lintel / bay identity */}
