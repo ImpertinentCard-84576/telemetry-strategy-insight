@@ -467,12 +467,16 @@ export function Projects() {
 }
 
 function PitStop({ p, index, order, reduce }: { p: Project; index: number; order: number; reduce: boolean }) {
+  const stationNumber = String(index + 1).padStart(2, "0");
+  const titleId = `pit-stop-title-${stationNumber}`;
+  const summaryId = `pit-stop-summary-${stationNumber}`;
+
   return (
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      transition={reduce ? { duration: 0 } : { duration: 0.5, delay: order * 0.07, ease: [0.16, 1, 0.3, 1] }}
       className="relative flex min-h-0"
     >
       {/* Short entry and exit markings keep the journey secondary to the station. */}
@@ -480,14 +484,17 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
       <div aria-hidden className="pointer-events-none absolute -right-4 bottom-14 hidden h-px w-4 bg-accent/35 sm:block" />
 
       <article
-        className="group relative flex min-h-[970px] w-full flex-col overflow-hidden rounded-sm border border-white/10 bg-surface shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_30px_80px_-36px_rgba(0,184,204,0.18)] sm:min-h-[900px] lg:min-h-[930px]"
+        tabIndex={0}
+        aria-labelledby={titleId}
+        aria-describedby={summaryId}
+        className="group relative flex min-h-[970px] w-full flex-col overflow-hidden rounded-sm border border-white/10 bg-surface shadow-[0_24px_70px_-38px_rgba(0,0,0,0.9)] transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_30px_80px_-36px_rgba(0,184,204,0.18)] focus-visible:border-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:min-h-[900px] lg:min-h-[930px] motion-reduce:transform-none motion-reduce:transition-none motion-reduce:hover:transform-none"
         style={{ "--project-accent": p.accent } as React.CSSProperties}
       >
         {/* Garage lintel / bay identity */}
         <div className="relative flex min-h-12 items-center justify-between gap-3 border-b border-white/10 bg-white/[0.025] px-3 sm:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-7 shrink-0 items-center border border-accent/40 bg-accent/10 px-2 font-mono text-[10px] font-bold text-accent">
-              BAY {String(index + 1).padStart(2, "0")}
+              BAY {stationNumber}
             </span>
             <span className="truncate font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">{p.domain}</span>
           </div>
@@ -510,7 +517,7 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
           {/* Analytics monitor */}
           <div className="relative p-3 sm:p-4">
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-white/10 bg-background shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]" style={{ background: p.g }}>
-              <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+              <div className="absolute inset-0 scale-100 transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none">
                 <DashboardPreview viz={p.viz} accent={p.accent} />
               </div>
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background/80 to-transparent" />
@@ -520,7 +527,7 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
                   Live analysis
                 </div>
                 <div className="border border-white/15 bg-background/70 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-white/55 backdrop-blur">
-                  {p.featured ? "Featured" : `Case ${String(index + 1).padStart(2, "0")}`}
+                  {p.featured ? "Featured" : `Case ${stationNumber}`}
                 </div>
               </div>
             </div>
@@ -529,9 +536,9 @@ function PitStop({ p, index, order, reduce }: { p: Project; index: number; order
           {/* Professional analytics workspace */}
           <div className="grid min-h-0 grid-rows-[auto_auto_1fr_auto] gap-4 px-4 pb-4 sm:px-5 sm:pb-5">
             <div className="border-l-2 border-accent/65 pl-3">
-              <h3 className="font-display text-xl font-bold text-white transition-colors duration-300 group-hover:text-accent sm:text-2xl">{p.t}</h3>
+              <h3 id={titleId} className="font-display text-xl font-bold text-white transition-colors duration-300 group-hover:text-accent sm:text-2xl motion-reduce:transition-none">{p.t}</h3>
               <p className="mt-1 text-sm leading-snug text-white/55">{p.tagline}</p>
-              {p.headline && <p className="mt-2 text-sm font-medium leading-snug text-white/85">{p.headline}</p>}
+              {p.headline && <p id={summaryId} className="mt-2 text-sm font-medium leading-snug text-white/85">{p.headline}</p>}
             </div>
 
             <div className="border-y border-white/[0.07] py-3">
