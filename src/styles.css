@@ -434,6 +434,10 @@ main > section:not(#home) {
   contain-intrinsic-size: 1px 900px;
 }
 
+main > section[id] {
+  scroll-margin-top: 7rem;
+}
+
 /* Promote drifting glows to their own layer to keep animations on the GPU */
 .animate-drift,
 .animate-spin-slow,

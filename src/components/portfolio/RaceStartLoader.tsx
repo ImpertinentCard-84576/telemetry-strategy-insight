@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import { useReducedMotion } from "framer-motion";
 import carFront from "@/assets/race-car-front.png";
 
 type Phase = "lights" | "go" | "launch" | "done";
@@ -16,8 +17,13 @@ const T_FALLBACK = 3400;
  */
 export function RaceStartLoader() {
   const [phase, setPhase] = useState<Phase>("lights");
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (reduceMotion) {
+      setPhase("done");
+      return;
+    }
     document.documentElement.style.overflow = "hidden";
     const timers = [
       window.setTimeout(() => setPhase("go"), T_GO),
@@ -30,7 +36,7 @@ export function RaceStartLoader() {
       timers.forEach(window.clearTimeout);
       document.documentElement.style.overflow = "";
     };
-  }, []);
+  }, [reduceMotion]);
 
   useEffect(() => {
     if (phase === "done") document.documentElement.style.overflow = "";

@@ -75,7 +75,7 @@ const StatCard = memo(function StatCard({
       initial={hidden}
       animate={inView ? shown : empty}
       transition={{ duration: 0.6, delay, ease: "easeOut" }}
-      className="glass group relative overflow-hidden p-5 transition-all hover:-translate-y-1 hover:border-[#FF1801]/30 hover:shadow-[0_0_40px_rgba(255,24,1,0.15)]"
+      className="glass group relative overflow-hidden p-5 transition-all hover:-translate-y-1 hover:border-[#FF1801]/30 hover:shadow-[0_0_40px_rgba(255,24,1,0.15)] motion-reduce:transform-none motion-reduce:transition-none"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
       <div className="flex items-start justify-between">
@@ -207,7 +207,7 @@ const ChartCard = memo(function ChartCard({
       initial={hidden}
       animate={inView ? shown : empty}
       transition={{ duration: 0.6 }}
-      className={`glass group p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] ${className}`}
+      className={`glass group p-5 transition-all duration-500 hover:-translate-y-1 hover:border-white/15 hover:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] motion-reduce:transform-none motion-reduce:transition-none ${className}`}
     >
       <div className="mb-3 flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
@@ -230,7 +230,7 @@ const ChartCard = memo(function ChartCard({
       <div
         role="img"
         aria-label={`${title} chart`}
-        className="transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+        className="transition-transform duration-500 ease-out group-hover:scale-[1.01] motion-reduce:transform-none motion-reduce:transition-none"
       >
         {children}
       </div>
