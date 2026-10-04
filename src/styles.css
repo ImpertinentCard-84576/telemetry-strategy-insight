@@ -434,6 +434,10 @@ main > section:not(#home) {
   contain-intrinsic-size: 1px 900px;
 }
 
+main > section[id] {
+  scroll-margin-top: 7rem;
+}
+
 /* Promote drifting glows to their own layer to keep animations on the GPU */
 .animate-drift,
 .animate-spin-slow,
@@ -451,5 +455,12 @@ main > section:not(#home) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Scroll-triggered motion can remain at its initial hidden state when a
+     visitor jumps directly to a deep section. Keep all content available. */
+  main [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

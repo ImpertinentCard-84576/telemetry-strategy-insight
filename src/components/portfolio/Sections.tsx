@@ -879,7 +879,7 @@ export function Contact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="glass flex flex-col p-4 transition-all hover:-translate-y-0.5 hover:border-white/20"
+              className="glass flex flex-col p-4 transition-all hover:-translate-y-0.5 hover:border-white/20 focus-visible:border-telemetry focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-telemetry focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest text-white/50">
                   <Icon className="h-3.5 w-3.5 text-ferrari" />
@@ -936,14 +936,14 @@ export function Contact() {
                 Something went wrong. Please email {EMAIL} directly.
               </p>
             )}
-            <button
+            <Button
               type="submit"
               disabled={status === "submitting"}
-              className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-10px_rgba(255,24,1,0.55)] transition-all duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+              className="group h-auto rounded-xl bg-gradient-to-b from-[#FF2818] to-[#c01400] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_10px_24px_-10px_rgba(255,24,1,0.55)] transition-all duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-telemetry focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
             >
               <Send className={`h-4 w-4 transition-transform ${status === "submitting" ? "animate-pulse" : "group-hover:translate-x-0.5"}`} />
               {status === "submitting" ? "Sending…" : "Send Message"}
-            </button>
+            </Button>
           </div>
         </motion.form>
       </div>
@@ -999,7 +999,7 @@ export function Footer() {
               aria-label={l}
               {...(download ? { download } : {})}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white/70 transition-all hover:-translate-y-0.5 hover:border-[#FF1801]/40 hover:text-white hover:shadow-[0_0_20px_rgba(255,24,1,0.35)] focus-visible:border-telemetry focus-visible:text-white motion-reduce:transform-none motion-reduce:transition-none"
             >
               <Icon className="h-3.5 w-3.5" />
               {l}

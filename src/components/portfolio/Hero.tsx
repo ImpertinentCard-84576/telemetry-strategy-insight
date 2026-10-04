@@ -94,14 +94,14 @@ import { motion } from "framer-motion";
             >
               <a
                 href="#projects"
-                className="group inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg active:translate-y-0"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-telemetry focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-none"
               >
                 View Projects
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#contact"
-                className="group inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] focus-visible:border-telemetry motion-reduce:transform-none motion-reduce:transition-none"
               >
                 <MessageSquare className="h-4 w-4" />
                 Contact Me
@@ -110,7 +110,7 @@ import { motion } from "framer-motion";
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex h-10 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] focus-visible:border-telemetry motion-reduce:transform-none motion-reduce:transition-none"
                 aria-label="View resume"
               >
                 <Download className="h-4 w-4" />
@@ -130,7 +130,7 @@ import { motion } from "framer-motion";
                   key={s.label}
                   href={s.href}
                   {...(s.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/20 hover:text-white ${s.color}`}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-semibold text-white/80 transition-all hover:-translate-y-0.5 hover:border-white/20 hover:text-white focus-visible:border-telemetry motion-reduce:transform-none motion-reduce:transition-none ${s.color}`}
                 >
                   <s.icon className="h-4 w-4" />
                   {s.label}
