@@ -456,4 +456,11 @@ main > section[id] {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+
+  /* Scroll-triggered motion can remain at its initial hidden state when a
+     visitor jumps directly to a deep section. Keep all content available. */
+  main [style*="opacity: 0"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
