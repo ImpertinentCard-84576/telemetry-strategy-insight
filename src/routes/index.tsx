@@ -6,6 +6,7 @@ import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { LiveAnalytics, Dashboards } from "@/components/portfolio/Analytics";
 import { About, QuickFacts, Skills, SkillsEvidence, Projects, Experience, Blog, Contact, Footer } from "@/components/portfolio/Sections";
+import { AskAssistant } from "@/components/portfolio/AskAssistant";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,6 +51,7 @@ function Index() {
         <Contact />
       </main>
       <Footer />
+      <AskAssistant />
     </div>
   );
 }

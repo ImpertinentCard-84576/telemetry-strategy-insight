@@ -116,6 +116,15 @@ import { motion } from "framer-motion";
                 <Download className="h-4 w-4" />
                 Resume
               </a>
+              <a
+                href="/portfolio.pdf"
+                download="Kiran-Raja-Portfolio.pdf"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] focus-visible:border-telemetry motion-reduce:transform-none motion-reduce:transition-none"
+                aria-label="Download portfolio and case studies as PDF"
+              >
+                <Download className="h-4 w-4" />
+                Portfolio PDF
+              </a>
             </motion.div>
 
             {/* Social links */}
