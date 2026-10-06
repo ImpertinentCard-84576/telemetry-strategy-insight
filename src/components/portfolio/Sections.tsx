@@ -84,7 +84,7 @@ export function About() {
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-telemetry">
               <Database className="h-3.5 w-3.5" /> Technical Stack
             </div>
-            <div className="mt-5 flex-1 space-y-4">
+            <div className="mt-5 flex flex-1 flex-col justify-center space-y-4">
               {technicalStack.map((g) => (
                 <div key={g.category}>
                   <div className="flex items-center gap-2">
@@ -114,7 +114,7 @@ export function About() {
             <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-[#00FF88]">
               <Target className="h-3.5 w-3.5" /> Core Capabilities
             </div>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-1 flex-wrap content-center gap-2">
               {coreCapabilities.map((cap) => (
                 <span key={cap} className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-[12px] font-medium text-white/80 transition-colors hover:border-white/20 hover:bg-white/[0.08]">
                   <span className="h-1 w-1 rounded-full bg-[#00FF88]" />
@@ -222,7 +222,7 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.45, delay: i * 0.05 }}
-              className="glass p-5 transition-colors duration-300 hover:border-white/15"
+              className="glass flex flex-col p-5 transition-colors duration-300 hover:border-white/15"
             >
               <div className="flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: g.accent }} />
@@ -230,7 +230,7 @@ export function Skills() {
                   {g.category}
                 </h3>
               </div>
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-4 flex flex-1 flex-wrap content-center gap-1.5">
                 {g.items.map((item) => (
                   <span
                     key={item}
